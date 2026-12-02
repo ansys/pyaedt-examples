@@ -11,16 +11,41 @@
 # (amplitude and phase). The parametric analysis is carried out using the Maxwell Optimetrics feature to enable parallel
 # simulations.
 #
-# The procedure is divided into two main steps:
+# The procedure is divided into the following steps:
 #
-# - **Current-Driven Simulations**. Every operating point selected for PWM analysis is first analysed with a current
+# - **Define the operating points**. The operating points have to be defined in the proper table later in the procedure,
+# specifying the stator current amplitude, phase advance and speed.
+#
+# - **Current-Driven Simulations**. Every operating point selected for PWM analysis is first analyzed with a current
 # driven simulation. The stator current (amplitude and phase advance) and speed are imposed to derive the voltage
-# required to apply the reference current.
+# required to apply the reference current. The current driven simulation post-processing is carried out to compute the
+# first harmonic of the voltage, which will be the reference voltage to create the PWM waveform.
+#
+#   - The current driven simulation is carried out and the d- and q-axis flux linkage ($\Lambda_{\text{d,2D}}$ and $\Lambda_{\text{q,2D}}$)
+#   is derived as well as the average
+#   value. Knowing the stator resistance ($R_{\text{s}}$) and end-winding inductance ($L_{\text{ew}}$),
+#   the stator voltage ($V_{\text{d}}$, $V_{\text{q}}$) is computed (see the picture below).
+#   - The voltage ($V_{\text{d}}$, $V_{\text{q}}$) is elaborated (computation of $V_{\text{peak}}$ and $\varphi_{\text{V}}$)
+#   to get the reference voltage for the PWM simulation,
+#   using the expression: $v_{\text{ref}}(t) = V_{\text{peak}} \sin \left(\Omega_{\text{s}}t - \varphi_{\text{V}} + \dfrac{\pi}{2}\right)$.
+#
+# <img src="_static/motor_pwm_workflow/CurrentDrivenPost.png" alt="" width="600">
 #
 # - **PWM Simulations**. The current driven analysis, carried out in the previous step, derives the amplitude and phase
 # of the voltage first harmonic required in each operating point. The voltage definition is used to generate the PWM
-# voltage. The simulations are repeated in each operating point, supplying the machine with the PWM and extracting
-# the machine losses.
+# voltage. This approach is intended to reduce as much as possible the electrical transient during the PWM voltage
+# driven simulation. The simulations are repeated in each operating point, supplying the machine with the PWM and
+# extracting the machine losses.
+#
+#   - In the first figure, the PWM voltage is compared to the reference.
+#   - In the second figure, the current in the PWM voltage driven simulation is compared to sinusoidal current.
+#   The PWM current does not show a significant transient behavior, meaning that the voltage applied and the
+#   initialization current are consistent and well setup.
+#   - In the third the torque from the PWM voltage simulation and the sinusoidal current simulation are compared.
+#
+# <img src="_static/motor_pwm_workflow/PWMPost.png" alt="" width="900">
+#
+#
 
 # Keywords: **Maxwell 2D**, **transient**, **motor**
 
@@ -103,9 +128,6 @@ aedt_file = download_file(
     local_path=temp_folder.name,
 )
 
-OPERATING_POINTS_FILENAME = "OperatingPoints"
-OPERATING_POINTS_FILE = os.path.join(temp_folder.name, OPERATING_POINTS_FILENAME + ".csv")
-
 # #### Model constants
 
 # Stator winding total resistance [Ohm]:
@@ -164,14 +186,14 @@ CD_DESIGN_NAME = "Sinusoidal_Current"
 
 # The winding definition must be done using the PWM option:
 
-# <img src="_static/motor_pwm_workflow/winding_setting.png" alt="" width="500">
+# <img src="_static/motor_pwm_workflow/winding_setting.png" alt="" width="600">
 
 # - "BusDC" = PWM_BUS_DC_VOLTAGE * PWM_BUS_DC_MULTIPLIER.
 # - "PhaseVoltagePeak" is the amplitude of the fundamental voltage to generate. Changed for each operating point as a
 # variable in the Optimetrics.
 # - "PhaseVoltageAngle" is the phase of the reference voltage. Changed for each operating point as a  variable in the
 # Optimetrics.
-# - The reference voltage equation is: <img src="_static/motor_pwm_workflow/reference_voltage_equation.svg" alt="" width="200">
+# - The reference voltage equation is: $v_{\text{ref}}(t) = V_{\text{peak}} \sin \left(\Omega_{\text{s}}t - \phi_{\text{V}}\right)$
 # - "StatorFrequency" is changed for each operating point as a variable in the Optimetrics.
 # - SwitchingFrequency = PWM_SWITCHING_FREQUENCY
 # - Tmin = PWM_TMIN is the minimum time step used to sample the PWM voltage. The software automatically applies it in
@@ -181,6 +203,14 @@ CD_DESIGN_NAME = "Sinusoidal_Current"
 # the voltage is constant after the switching event. This variable time step approach allows to reduce the simulation
 # time, still applying carefully the PWM voltage. In this example, the maximum time step is 3 times the minimum time
 # step.
+# - In the winding definition, the stator current is defined by the amplitude of the fundamental "IPeak" and the
+# phase advance "PhaseAdvance".
+# - "StatorResistance" is the winding DC resistance and "EndWindingInductance" is the end-winding analytical inductance.
+
+# The properties above are already defined in the Maxwell file, model "PWM_Voltage" in Maxwell 2D --> Design Properties.
+# As described below, some of the properties will be changed during the Optimetrics analyses.
+#
+# <img src="_static/motor_pwm_workflow/properties_1.png" alt="" width="600">
 
 # Switching Frequency [Hz]:
 
@@ -240,16 +270,29 @@ OUTPUT_PWM_CSV_PATH = os.path.join(temp_folder.name, OUTPUT_PWM_CSV_FILE)
 
 # #### Define common output variables for both current driven and PWM simulations
 #
-# - "ThetaED" is the dq reference frame position in electric degrees.
-# - "PsiD" is the d-axis flux linkage.
-# - "PsiQ" is the d-axis flux linkage.
-# - "TorqueDQ" is the torque calculated from the d- and q- axis current and flux linkage.
-# - "ThetaED" is the dq reference frame position in electric degrees.
+# - "ThetaED" is the dq reference frame position in electric degrees: $\vartheta_{\text{ED}} = \Omega_{s}t + \pi$
+# - "PsiD" is the d-axis flux linkage: $\lambda_{\text{d}} = \dfrac{2}{3}\left(
+# \lambda_{\text{A}}\cos\left(\vartheta_{\text{ED}}\right) +
+# \lambda_{\text{B}}\cos\left(\vartheta_{\text{ED}}-\dfrac{2\pi}{3}\right) +
+# \lambda_{\text{C}}\cos\left(\vartheta_{\text{ED}}-\dfrac{4\pi}{3}\right) \right)$
+# - "PsiQ" is the d-axis flux linkage: $\lambda_{\text{q}} = -\dfrac{2}{3}\left(
+# \lambda_{\text{A}}\sin\left(\vartheta_{\text{ED}}\right) +
+# \lambda_{\text{B}}\sin\left(\vartheta_{\text{ED}}-\dfrac{2\pi}{3}\right) +
+# \lambda_{\text{C}}\sin\left(\vartheta_{\text{ED}}-\dfrac{4\pi}{3}\right) \right)$
+# - "TorqueDQ" is the torque calculated from the d- and q- axis current and flux linkage:
+# $T_{\text{dq}} = \dfrac{3}{2}p\left(\lambda_{\text{d}}i_{\text{q}} - \lambda_{\text{q}}i_{\text{d}}\right)$,
+# with $p$ the number of pole pairs.
 # - "StatorHy" is the stator hysteresis losses. Every portion of the stator must be added in the definition
 # - "StatorEddy" is the stator eddy current losses. Every portion of the stator must be added in the definition
 # - "RotorEddy" is the rotor eddy current losses. Every portion of the rotor must be added in the definition
 # - "MagLoss" is the magnet losses. Every magnet must be added in the definition.
 # - "WindingLoss" is the solid winding losses.
+#
+# > **Note**: the electrical angle for the transformation ABC to dq, defined in the first output variable
+# > $\vartheta_{\text{ED}} = \Omega_{s}t + \pi$, needs $\pi$ added, since the d-axis is aligned with the negative
+# > phase-A magnetic axis.
+# >
+# > <img src="_static/motor_pwm_workflow/alignement.png" alt="" width="400">
 
 output_vars = {
     "ThetaED": "((pi * MachineRPM/1rpm*NumPoles / 60*time)) + pi",
@@ -266,6 +309,9 @@ output_vars = {
 
 # ## Define The Operating Points
 
+# The operating points are defined in the following table. The rotor speed and stator current phase advance and
+# amplitude must be defined. For this example, two operating points are considered.
+
 OPERATING_POINTS = [
     ['MachineRPM', 'PhaseAdvance', 'IPeak'],
     ['15000', '79.41244351', '231.129587'],
@@ -277,8 +323,7 @@ OPERATING_POINTS = [
 
 # ## Run the Current Driven Optimetrics
 
-# ### Write the csv file containing the operating points for the current driven optimetrics, with teh correct format to
-# be imported in Maxwell:
+# ### Write the csv file containing the operating points to define the current driven Optimetrics.
 
 rows = OPERATING_POINTS[1:]  # skip header
 speed_str_vec, phase_advance_str_vec, peak_current_str_vec = map(list, zip(*rows))
@@ -319,7 +364,7 @@ m2d = ansys.aedt.core.Maxwell2d(
     non_graphical=NG_MODE,
 )
 
-# The current driven optimetrics will be carried out using the model "Sinusoidal_Current":
+# The current driven Optimetrics is carried out using the model "Sinusoidal_Current":
 
 # <img src="_static/motor_pwm_workflow/model.png" alt="" width="750">
 
@@ -333,15 +378,22 @@ m2d["PeriodMultiplier"] = CD_PERIOD_MULTIPLIER
 
 m2d["NumTorquePointsPerCycle"] = CD_NUM_TORQUE_POINTS_PER_CYCLE
 
-# The following variables are defined with their expression, since they will be changed at each iteration of the
+# The following variables are defined with their expressions, since they will be changed at each iteration of the
 # Optimetrics analysis.
-# - The stator frequency is defined according to the machine speed, which changes at every iteration.
-# - The stop time is defined according to the stator frequency and the number of periods to simulate.
-# - The time step is here defined as an example. It will be overwritten by the SVPWM feature automatically.
+# - The stator frequency is defined according to the machine speed, which changes at every iteration:
+# $F_{\text{s}} = \dfrac{p}{2}\dfrac{n}{60}$, with $n$ the rotor speed in rpm.
+# - The stop time is defined according to the stator current period $\dfrac{1}{F_{\text{s}}}$
+# and the number of periods to simulate.
+# - The time step for the current driven simulation depends on the number of points per cycle, specified above.
 
 m2d.variable_manager["StatorFrequency"].expression = "NumPoles/2*MachineRPM/1rpm/60" + "*1Hz"
 CD_StopTimeExp = "1/StatorFrequency*1Hz*1s*PeriodMultiplier"
 CD_TimeStepExp = "1/StatorFrequency*1Hz*1s/NumTorquePointsPerCycle"
+
+# Below, the Design Properties relevant for the current driven Optimetrics, defined above. "MachineRPM",
+# "IPeak", "PhaseAdvance" will be directly changed in teh parametric analyis:
+
+# <img src="_static/motor_pwm_workflow/properties_2.png" alt="" width="600">
 
 # ### Define the simulation setup
 
@@ -354,17 +406,29 @@ setup.props["OutputPerObjectCoreLoss"] = True
 setup.props["OutputPerObjectSolidLoss"] = True
 setup.update()
 
+# <img src="_static/motor_pwm_workflow/Setup_CD.png" alt="" width="600">
+
 # ### Define output variables
 
 for k, v in output_vars.items():
     m2d.create_output_variable(k, v)
 
-# Define the transformation from ABC to dq currents. In the current driven simulation, use the command "InputCurrent":
+# Define the transformation from ABC to dq currents:
+# - $i_{\text{d}} = \dfrac{2}{3}\left(
+# i_{\text{A}}\cos\left(\vartheta_{\text{ED}}\right) +
+# i_{\text{B}}\cos\left(\vartheta_{\text{ED}}-\dfrac{2\pi}{3}\right) +
+# i_{\text{C}}\cos\left(\vartheta_{\text{ED}}-\dfrac{4\pi}{3}\right) \right)$
+# - $i_{\text{q}} = -\dfrac{2}{3}\left(
+# i_{\text{A}}\sin\left(\vartheta_{\text{ED}}\right) +
+# i_{\text{B}}\sin\left(\vartheta_{\text{ED}}-\dfrac{2\pi}{3}\right) +
+# i_{\text{C}}\sin\left(\vartheta_{\text{ED}}-\dfrac{4\pi}{3}\right) \right)$
+
+# In the current driven simulation, use the command "InputCurrent" for the current driven simulation:
 
 m2d.create_output_variable("Id_peak", "2/3*(InputCurrent(WG_Ph1_P1)*cos(ThetaED)+InputCurrent(WG_Ph2_P1)*cos(ThetaED - 120deg)+InputCurrent(WG_Ph3_P1)*cos(ThetaED - 240deg))")
 m2d.create_output_variable("Iq_peak", "2/3*(InputCurrent(WG_Ph1_P1)*-sin(ThetaED)+InputCurrent(WG_Ph2_P1)*-sin(ThetaED - 120deg)+InputCurrent(WG_Ph3_P1)*-sin(ThetaED - 240deg))")
 
-# ### Import the optimetrics csv setup file and run the optimetrics analysis:
+# ### Import the optimetrics csv setup file and run the Optimetrics analysis
 
 # Import the csv file:
 
@@ -375,9 +439,10 @@ param_sweep = m2d.parametrics.add_from_file(CD_OPTIMETRICS_CSV_PATH, name=CD_OPT
 # <img src="_static/motor_pwm_workflow/OptimetricsDC_Maxwell.png" alt="" width="400">
 
 # Run the parametric analysis:
-
+#
 # - NUM_CORES is the number of cores to specify in the HPC options.
 # - NUM_TASKS is the number of models analyzed in parallel during the Optimetrics.
+# It has to be no more than NUM_CORES - 1, since one core will be the head of the process..
 
 param_sweep.analyze(cores=NUM_CORES, tasks=NUM_TASKS, use_auto_settings=False)
 
@@ -442,17 +507,18 @@ for OPidx in range(n_OPpoints):
 
     data_Id.active_variation = data_Id.variations[OPidx]
 
-# Load the time array (x axis) from data_Id:
+# Load the time array (x-axis) from data_Id:
 
-    time = data_Id.get_expression_data(formula="magnitude")[0]  # get the X axis (time)
+    time = data_Id.get_expression_data(formula="magnitude")[0]
 
-# Determine the index of the start and end point of teh time window to make the average of teh output quantities:
+# Determine the index of the start and end point of the time window to make the average of the output quantities
+# on the last 1/6th of the electric period:
 
     time_last_index = len(time)  # last simulated time instant
     time_frame = time[-1] * CD_PERIOD_MULTIPLIER_START / CD_PERIOD_MULTIPLIER_END
     time_frame_index = np.abs(time - time_frame).argmin()  # index for the time frame
 
-# Retreive tha array of Id (y axis) from data_Id:
+# Retreive tha array of Id (y-axis) from data_Id:
 
     Id_values = data_Id.get_expression_data(formula="real")[1]
 
@@ -517,17 +583,31 @@ for Idx in range(n_OPpoints):
     Fs = POLE_PAIRS * speed / 60
     Ws = Fs * 2 * np.pi
 
-# Determine voltage d- and q-axis components:
+# Determine voltage d- and q-axis components, using the equations:
+#
+# $V_{\text{d}} = R_{\text{s}}I_{\text{d}} - \Omega_{\text{s}}\left(\Lambda_{\text{q,2D}} + L_{\text{ew}}I_{\text{q}}\right)$
+#
+# $V_{\text{q}} = R_{\text{s}}I_{\text{d}} + \Omega_{\text{s}}\left(\Lambda_{\text{d,2D}} + L_{\text{ew}}I_{\text{d}}\right)$
 
     vd = STATOR_RESISTANCE * isd - Ws * (fq + END_WINDING_INDUCTANCE * isq)
     vq = STATOR_RESISTANCE * isq + Ws * (fd + END_WINDING_INDUCTANCE * isd)
 
 # Calculate the voltage fundamental amplitude and phase:
+#
+# $V_{\text{peak}} = \sqrt{V_{\text{d}}^2 + V_{\text{q}}^2}; \,\,\,\, \varphi_{\text{V}} = -\arctan\left(\dfrac{V_{\text{q}}}{V_{\text{d}}}\right)$
 
     voltage_peak_vec[Idx] = np.hypot(vd, vq)
     voltage_angle_vec[Idx] = np.atan2(vq, -vd) * 180 / np.pi
 
-# ### Write the csv file containing the points for the PWM voltage optimetrics, including the voltage amplitude and phase.
+# To verify that the reference voltage equation is correct (amplitude and phase), let us compare the two following
+# equations:
+# - $v(t) = V_{\text{d}}\cos\left(\Omega_{\text{s}}t - \pi\right) -
+# V_{\text{q}}\sin\left(\Omega_{\text{s}}t - \pi\right)$ ($-\pi$ is needed due to the d-axis alignment with the axis -A).
+# - $v(t) = V_{\text{peak}}\sin\left(\Omega_{\text{s}}t - \varphi_{\text{V}} + \dfrac{\pi}{2}\right)$
+#
+# <img src="_static/motor_pwm_workflow/v_ref_comp.png" alt="" width="400">
+
+# ### Write the .csv file containing the points for the PWM voltage optimetrics, including the voltage amplitude and phase.
 
 voltage_peak_str_vec = [str(x) for x in voltage_peak_vec]
 voltage_angle_str_vec = [str(x) for x in voltage_angle_vec]
@@ -546,7 +626,14 @@ optimetrics_pwm_list = [
 ]
 write_csv(PWM_OPTIMETRICS_CSV_PATH, optimetrics_pwm_list)
 
-# The PWM voltage Optimetrics csv is the following:
+# Each operating point is now defined by the following variables:
+# - "MachineRPM": rotor speed.
+# - "PhaseAdvance": stator initial current phase advance.
+# - "IPeak": stator initial current peak.
+# - "PhaseVoltagePeak": peak of the refence sinusoidal voltage.
+# - "phiV": initial angle of the refence sinusoidal voltage.
+
+# The PWM voltage Optimetrics .csv file is the following:
 
 # <img src="_static/motor_pwm_workflow/OptimetricsPWM.png" alt="" width="600">
 
@@ -555,14 +642,6 @@ write_csv(PWM_OPTIMETRICS_CSV_PATH, optimetrics_pwm_list)
 # <img src="_static/motor_pwm_workflow/winding_init_current.png" alt="" width="600">
 
 # ## Run the PWM Optimetrics
-
-# The variables "PhaseVoltagePeak" and "PhaseVoltageAngle" related to the PWM voltage definition:
-
-# <img src="_static/motor_pwm_workflow/PWM_UI_Maxwell.png" alt="" width="400">
-
-# will be changed in every iteration of the Optimetrics, according to the operating point as well as "StatorFrequency".
-# The variables "BusDC", "SwitchingFrequency", "Tmin" and "Tmax" will be defined before the Optimetrics and they are
-# fixed.
 
 # Switch to the model used for the PWM analysis:
 
@@ -605,12 +684,31 @@ m2d.create_output_variable("Iq_peak", "2/3*(Current(WG_Ph1_P1)*-sin(ThetaED)+Cur
 
 # The current driven Optimetrics is automatically setup in Maxwell:
 
-# <img src="_static/motor_pwm_workflow/OptimetricsPWM_Maxwell.png" alt="" width="400">
+# <img src="_static/motor_pwm_workflow/OptimetricsPWM_Maxwell.png" alt="" width="600">
+
+# The variable "PhaseVoltageAngle" represents the phase angle in this reference equation, used by Maxwell: $v(t) = \hat{V}\sin\left(\omega t - \phi_{\text{V}}\right)$.
+# Considering that the refence voltage equation defined above is $v(t) = V_{\text{peak}}\sin\left(\Omega_{\text{s}}t - \varphi_{\text{V}} + \dfrac{\pi}{2}\right)$,
+# let us define the phase voltage angle to be setup in Maxwell as: $\phi_{\text{V}} = \varphi_{\text{V}} - \dfrac{\pi}{2}$.
+# Looking at the model properties below:
+#
+# <img src="_static/motor_pwm_workflow/PhaseVoltageAngle.png" alt="" width="600">
+#
+# the variable "phiV" corresponds to $\varphi_{\text{V}}$ and it is specified as an
+# Optimetrics variable. The variable "PhaseVoltageAngle" corresponds to $\phi_{\text{V}}$ and it is linked to the PWM
+# voltage definition.
+
+# The variables "PhaseVoltagePeak" and "PhaseVoltageAngle" related to the PWM voltage definition:
+
+# <img src="_static/motor_pwm_workflow/PWM_UI_Maxwell.png" alt="" width="400">
+
+# will be changed in every iteration of the Optimetrics, according to the operating point as well as "StatorFrequency".
+# The variables "BusDC", "SwitchingFrequency", "Tmin" and "Tmax" will be defined before the Optimetrics and they are
+# fixed.
 
 param_sweep = m2d.parametrics.add_from_file(PWM_OPTIMETRICS_CSV_PATH, name=PWM_OPTIMETRICS_CSV_FILENAME)
 
 # Run the parametric analysis:
-
+#
 # - NUM_CORES is the number of cores to specify in the HPC options.
 # - NUM_TASKS is the number of models analyzed in parallel during the Optimetrics.
 
