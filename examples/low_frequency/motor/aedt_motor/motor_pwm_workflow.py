@@ -391,9 +391,11 @@ CD_StopTimeExp = "1/StatorFrequency*1Hz*1s*PeriodMultiplier"
 CD_TimeStepExp = "1/StatorFrequency*1Hz*1s/NumTorquePointsPerCycle"
 
 # Below, the Design Properties relevant for the current driven Optimetrics, defined above. "MachineRPM",
-# "IPeak", "PhaseAdvance" will be directly changed in teh parametric analyis:
+# "IPeak", "PhaseAdvance" will be directly changed in the parametric analyis:
 
 # <img src="_static/motor_pwm_workflow/properties_2.png" alt="" width="600">
+
+# <img src="_static/motor_pwm_workflow/Winding_CD.png" alt="" width="600">
 
 # ### Define the simulation setup
 
@@ -438,6 +440,9 @@ param_sweep = m2d.parametrics.add_from_file(CD_OPTIMETRICS_CSV_PATH, name=CD_OPT
 
 # <img src="_static/motor_pwm_workflow/OptimetricsDC_Maxwell.png" alt="" width="400">
 
+# Each operating point is defined by the variables "MachineRPM", "PhaseAdvance" and "IPeak", which will be changed in
+# the Design Properties.
+
 # Run the parametric analysis:
 #
 # - NUM_CORES is the number of cores to specify in the HPC options.
@@ -450,9 +455,12 @@ param_sweep.analyze(cores=NUM_CORES, tasks=NUM_TASKS, use_auto_settings=False)
 
 # ### Load the simulation data and results
 
+# Define the variations for the current driven Optimetrics variables "MachineRPM", "PhaseAdvance" and "IPeak". Set them
+# all to "All" to read and store the results data related to veery operating point.
+
 variations = {"MachineRPM": "All", "PhaseAdvance": "All", "IPeak": "All"}
 
-# Load d-axis current data:
+# Load d-axis current data ("Id_peak" is a user defined output variable):
 
 data_Id = m2d.post.get_solution_data(
     expressions=["Id_peak"],
@@ -462,7 +470,7 @@ data_Id = m2d.post.get_solution_data(
     primary_sweep_variable="Time",
 )
 
-# Load q-axis current data:
+# Load q-axis current data ("Iq_peak" is a user defined output variable):
 
 data_Iq = m2d.post.get_solution_data(
     expressions=["Iq_peak"],
@@ -472,7 +480,7 @@ data_Iq = m2d.post.get_solution_data(
     primary_sweep_variable="Time",
 )
 
-# Load d-axis flux linkage data:
+# Load d-axis flux linkage data ("PsiD" is a user defined output variable):
 
 data_Fd = m2d.post.get_solution_data(
     expressions=["PsiD"],
@@ -482,7 +490,7 @@ data_Fd = m2d.post.get_solution_data(
     primary_sweep_variable="Time",
 )
 
-# Load q-axis flux linkage data:
+# Load q-axis flux linkage data ("PsiQ" is a user defined output variable):
 
 data_Fq = m2d.post.get_solution_data(
     expressions=["PsiQ"],
@@ -672,6 +680,7 @@ setup.props["OutputPerObjectSolidLoss"] = True
 setup.update()
 
 # ### Import output variables
+
 for k, v in output_vars.items():
     m2d.create_output_variable(k, v)
 
@@ -714,14 +723,33 @@ param_sweep = m2d.parametrics.add_from_file(PWM_OPTIMETRICS_CSV_PATH, name=PWM_O
 
 param_sweep.analyze(cores=NUM_CORES, tasks=NUM_TASKS, use_auto_settings=False)
 
-# # ---------- PWM OPTIMETRICS POST-PROCESSING ---------- ##
+# ## Perform The PWM Optimetrics Post-Processing
+
+# Define the variations for the PWM Optimetrics variables "MachineRPM", "PhaseAdvance", "IPeak", "PhaseVoltagePeak" and
+# "phiV". Set them all to "All" to read and store the results data related to veery operating point.
 
 variations = {"MachineRPM": "All", "PhaseAdvance": "All", "IPeak": "All", "PhaseVoltagePeak": "All", "phiV": "All"}
 
+# Define the output variables to write in the results file:
+# - *Torque*, *Speed*, *Id*, *Iq* are reported to easily identify the operating point.
+# - *Winding Losses 2D Tot*: is the total winding Joule losses due to the overall current (DC + AC), including the PWM
+# effects.
+# - *Winding Losses 2D DC*: is the 2D winding DC Joule losses, due to the fundamental of the stator current.
+# - *Magnet Losses*.
+# - *Stator Eddy Currents Losses*.
+# - *Rotor Eddy Currents Losses*.
+
 PWM_output_variables = ["Torque", "Speed", "Id", "Iq", "Winding Losses 2D Tot", "Winding Losses 2D DC", "Magnet Losses",
                         "Stator Eddy Currents Losses", "Rotor Eddy Currents Losses"]
+
+# Make the necessary initializations. *PWM_output_vec* is the array with the results for a single operating points.
+# *PWM_output_mat* is the table containing all the operating points results, which will be eventually saved in the
+# output file.
+
 PWM_output_vec = np.zeros(len(PWM_output_variables))
 PWM_output_mat = np.zeros((n_OPpoints, len(PWM_output_variables)))
+
+# Load the total solid loss data ("SolidLoss" is a variable automatically created by Maxwell):
 
 data_SolidLoss = m2d.post.get_solution_data(
     expressions=["SolidLoss"],
@@ -731,6 +759,8 @@ data_SolidLoss = m2d.post.get_solution_data(
     primary_sweep_variable="Time",
 )
 
+# Load the stator iron eddy current loss data ("StatorEddy" is a user defined output variable):
+
 data_StatorEddy = m2d.post.get_solution_data(
     expressions=["StatorEddy"],
     setup_sweep_name=m2d.nominal_sweep,
@@ -738,6 +768,8 @@ data_StatorEddy = m2d.post.get_solution_data(
     variations=variations,
     primary_sweep_variable="Time",
 )
+
+# Load the rotor iron eddy current loss data ("RotorEddy" is a user defined output variable):
 
 data_RotorEddy = m2d.post.get_solution_data(
     expressions=["RotorEddy"],
@@ -747,6 +779,8 @@ data_RotorEddy = m2d.post.get_solution_data(
     primary_sweep_variable="Time",
 )
 
+# Load the torque data ("Moving1.Torque" is a variable created by Maxwell):
+
 data_torque = m2d.post.get_solution_data(
     expressions=["Moving1.Torque"],
     setup_sweep_name=m2d.nominal_sweep,
@@ -754,6 +788,8 @@ data_torque = m2d.post.get_solution_data(
     variations=variations,
     primary_sweep_variable="Time",
 )
+
+# Load the d-axis current data ("Id_peak" is a user defined output variable):
 
 data_Id = m2d.post.get_solution_data(
     expressions=["Id_peak"],
@@ -763,6 +799,8 @@ data_Id = m2d.post.get_solution_data(
     primary_sweep_variable="Time",
 )
 
+# Load the d-axis current data ("Iq_peak" is a user defined output variable):
+
 data_Iq = m2d.post.get_solution_data(
     expressions=["Iq_peak"],
     setup_sweep_name=m2d.nominal_sweep,
@@ -770,6 +808,8 @@ data_Iq = m2d.post.get_solution_data(
     variations=variations,
     primary_sweep_variable="Time",
 )
+
+#  Load the winding total loss data ("WindingLoss" is a user defined output variable):
 
 data_WindingLoss = m2d.post.get_solution_data(
     expressions=["WindingLoss"],
@@ -779,61 +819,153 @@ data_WindingLoss = m2d.post.get_solution_data(
     primary_sweep_variable="Time",
 )
 
+# ### For each operating point, do the necessary post-processing, perform the average in the selected time window and store the results:
+
+# Following, all the graphs related to the post-processed quantities are referred to a random operating point at 5000
+# rpm. They are reported to visualize the quantities behaviors and help the explanation.
+
 for OPidx in range(n_OPpoints):
+
+# Load the speed value for the current operating point:
+
     speed = speed_str_vec[OPidx]
 
-    ## ---------- GET TORQUE DATA ---------- ##
-    torque_uom = data_torque.units_data["Moving1.Torque"]  # get the variable uom
-    data_torque.active_variation = data_torque.variations[OPidx]  # determine current variation (sets of variable applied)
+# #### Post-process torque data:
 
-    time = data_torque.get_expression_data(formula="magnitude")[0]  # get the X axis (time)
+# Obtain the torque unit of measure used by Maxwell from "data_torque":
+
+    torque_uom = data_torque.units_data["Moving1.Torque"]
+
+# Load the current variation (operating point):
+
+    data_torque.active_variation = data_torque.variations[OPidx]
+
+# Get the x-axis of the resulting torque array, the time:
+
+    time = data_torque.get_expression_data(formula="magnitude")[0]
+
+# Define the array index related to first and last time instant to perform the average. In this case, the average is
+# performed considering the second period (PWM_PERIOD_MULTIPLIER_START = 1 and PWM_PERIOD_MULTIPLIER_END = 2):
+
     time_last_index = len(time)  # last simulated time instant
     time_frame = time[-1] * PWM_PERIOD_MULTIPLIER_START / PWM_PERIOD_MULTIPLIER_END
     time_frame_index = np.abs(time - time_frame).argmin()  # index for the time frame
 
+# Retreive the torque data from data_torque and define the array related to the selected time window (second period):
+
     torque_values = data_torque.get_expression_data(formula="magnitude")[1]  # get Y axis
     torque_vec = torque_values[time_frame_index:time_last_index]
+
+# The torque data to elaborate:
+
+# <img src="_static/motor_pwm_workflow/TorquePWM.png" alt="" width="600">
+
+# Compute the average torque and use Quantity command to connect the number to the unit of measure used by Maxwell:
+
     Torque_mean = Quantity(sum(torque_vec) / len(torque_vec), torque_uom)
+
+# Convert to [N m], if the original unit of measure is different from [N m]:
+
     Torque_mean = Torque_mean.to("NewtonMeter")
 
-    ## ---------- GET CURRENT DATA ---------- ##
+# #### Post-process current data:
+
+# Load the data related to current operating point variation; get the d-axis current array related to the selected time
+# window and perform the average:
+
     data_Id.active_variation = data_Id.variations[OPidx]
     Id_values = data_Id.get_expression_data(formula="magnitude")[1]
     Id_vec = Id_values[time_frame_index:time_last_index]
     Id_mean = sum(Id_vec) / len(Id_vec)
+
+# Load the data related to current operating point variation; get the q-axis current array related to the selected time
+# window and perform the average:
 
     data_Iq.active_variation = data_Iq.variations[OPidx]
     Iq_values = data_Iq.get_expression_data(formula="magnitude")[1]
     Iq_vec = Iq_values[time_frame_index:time_last_index]
     Iq_mean = sum(Iq_vec) / len(Iq_vec)
 
+# The d- and q-axis current data to elaborate:
+
+# <img src="_static/motor_pwm_workflow/CurrentDQ_PWM.png" alt="" width="600">
+
+# The average value of $I_{\text{d}}$ and $I_{\text{q}}$ are considered the d- and q-axis components of the current
+# fundamental harmonic.
+
+# Calculate the peak of the first harmonic of the current using the average d- and q-axis currents:
+
     I_peak = np.sqrt(Id_mean**2 + Iq_mean**2)
 
-    ## ---------- GET WINDING LOSS DATA ---------- ##
-    WindingLoss_uom = data_WindingLoss.units_data["WindingLoss"]  # get the variable uom
+# #### Post-process winding loss data:
+
+# Check the definition of the output variable "WindingLoss" in the dictionary "output_vars".
+
+# Obtain the unit of measure used by Maxwell from "data_WindingLoss":
+
+    WindingLoss_uom = data_WindingLoss.units_data["WindingLoss"]
+
+# Load the current variation (operating point):
 
     data_WindingLoss.active_variation = data_WindingLoss.variations[OPidx]
 
+# Define the array index related to first and last time instant to perform the average. In this case, the average is
+# performed considering the second period (PWM_PERIOD_MULTIPLIER_START = 1 and PWM_PERIOD_MULTIPLIER_END = 2):
+
     WindingLoss_values = data_WindingLoss.get_expression_data(formula="magnitude")[1]
     WindingLoss_vec = WindingLoss_values[time_frame_index:time_last_index]
+
+# Compute the average of the winding loss and convert the value to [W] if a different unit of measure is used:
+
     WindingLoss_mean = Quantity(sum(WindingLoss_vec) / len(WindingLoss_vec), WindingLoss_uom)
     WindingLoss_mean = WindingLoss_mean.to("W")
 
+# Compute the winding DC Joule losses in the active length (2D component), using the d- and q-axis currents from the PWM
+# simulation:
+
     ActiveLengthLosses = 3 / 2 * STATOR_RESISTANCE_2D * (Id_mean**2 + Iq_mean**2)
 
-    ## ---------- GET SOLID LOSS DATA ---------- ##
+# Below, in red the total solid winding losses, the black solid line is the active length losses:
+
+# <img src="_static/motor_pwm_workflow/WindingLoss.png" alt="" width="600">
+
+# The offset is due to the AC losses due to the fundamental and the (DC + AC) winding losses due to the PWM currents.
+# The difference will represent the total additional winding losses with respect the DC fundamental current component.
+
+# #### Post-process solid loss data:
+
+# Calculate the average value of the total solid losses (winding + magnet losses), using the same approach as above:
+# - Determine the usit of measure used by Maxwell.
+# - Calculate the average value, based on the selected time window.
+# - Convert the unit of measure to [W], if needed.
+
     SolidLoss_uom = data_SolidLoss.units_data["SolidLoss"]  # get the variable uom
 
     data_SolidLoss.active_variation = data_SolidLoss.variations[OPidx]
     SolidLoss_values = data_SolidLoss.get_expression_data(formula="magnitude")[1]
     SolidLoss_vec = SolidLoss_values[time_frame_index:time_last_index]
+
     SolidLoss_mean = Quantity(sum(SolidLoss_vec) / len(SolidLoss_vec), SolidLoss_uom)
     SolidLoss_mean = SolidLoss_mean.to("W")
 
-    ## ---------- GET MAGNET LOSS DATA ---------- ##
+# #### Compute the magnet loss:
+
+# Compute the average magnet loss:
+
     MagLoss_mean = SolidLoss_mean - WindingLoss_mean
 
-    ## ---------- GET STATOR EDDY LOSS DATA ---------- ##
+# Below, the possible behavior of the magnet losses. The graph is created by making the output variable
+# MagLoss = SolidLoss - WindingLoss (not used in this procedure, only for documentation purpose).
+
+# <img src="_static/motor_pwm_workflow/MagnetLossesPWM.png" alt="" width="600">
+
+# #### Post-process stator eddy-current iron loss:
+
+# Calculate the average value of the total solid losses (winding + magnet losses), using the same approach as above:
+# - Determine the unit of measure used by Maxwell.
+# - Calculate the average value, based on the selected time window.
+# - Convert the unit of measure to [W], if needed.
+
     StatorEddy_uom = data_StatorEddy.units_data["StatorEddy"]  # get the variable uom
 
     data_StatorEddy.active_variation = data_StatorEddy.variations[OPidx]
@@ -843,7 +975,15 @@ for OPidx in range(n_OPpoints):
     StatorEddy_mean = Quantity(sum(StatorEddy_vec) / len(StatorEddy_vec), StatorEddy_uom)
     StatorEddy_mean = StatorEddy_mean.to("W")
 
-    ## ---------- GET ROTOR EDDY LOSS DATA ---------- ##
+# <img src="_static/motor_pwm_workflow/StatorEddyPWM.png" alt="" width="600">
+
+# #### Post-process rotor eddy-current iron loss:
+
+# Calculate the average value of the total solid losses (winding + magnet losses), using the same approach as above:
+# - Determine the unit of measure used by Maxwell.
+# - Calculate the average value, based on the selected time window.
+# - Convert the unit of measure to [W], if needed.
+
     RotorEddy_uom = data_RotorEddy.units_data["RotorEddy"]  # get the variable uom
 
     data_RotorEddy.active_variation = data_RotorEddy.variations[OPidx]
@@ -853,10 +993,14 @@ for OPidx in range(n_OPpoints):
     RotorEddy_mean = Quantity(sum(RotorEddy_vec) / len(RotorEddy_vec), RotorEddy_uom)
     RotorEddy_mean = RotorEddy_mean.to("W")
 
-    ## ---------- STORE RESULTS ---------- ##
+# <img src="_static/motor_pwm_workflow/RotorEddyPWM.png" alt="" width="600">
+
+# #### Store the results in the output array:
+
     PWM_output_vec = [Torque_mean, data_torque.active_variation["MachineRPM"], Id_mean, Iq_mean, WindingLoss_mean, ActiveLengthLosses, MagLoss_mean, StatorEddy_mean, RotorEddy_mean]
     PWM_output_mat[OPidx, 0: len(PWM_output_vec)] = PWM_output_vec
 
+# ### Save the output .csv file
 
 output_pwm_list = [PWM_output_variables] + PWM_output_mat.tolist()
 write_csv(OUTPUT_PWM_CSV_PATH, output_pwm_list)
