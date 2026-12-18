@@ -193,7 +193,8 @@ CD_DESIGN_NAME = "Sinusoidal_Current"
 # - SwitchingFrequency = PWM_SWITCHING_FREQUENCY
 # - Tmin = PWM_TMIN is the minimum time step used to sample the PWM voltage. The software automatically applies it in
 # proximity of the switching event to have high points density around the voltage variation. In this example, it  is
-# defined as 1/100th of the switching period.
+# defined as 1/20th of the switching period. This value can be properly reduced to obtain a better sampling of the PWM
+# voltage. The authors suggest to modify the value to 1/100.
 # - Tmax = PWM_TMAX is the maximum time step used to sample the PWM voltage. The software automatically applies it when
 # the voltage is constant after the switching event. This variable time step approach allows to reduce the simulation
 # time, still applying carefully the PWM voltage. In this example, the maximum time step is 3 times the minimum time
@@ -818,58 +819,24 @@ rotor_eddy_uom = data_rotor_eddy.units_data["RotorEddy"]
 # Following, all the graphs related to the post-processed quantities are referred to a random operating point at 5000
 # rpm. They are reported to visualize the quantities behaviors and help the explanation.
 
-for op_idx in range(n_op_points):
-
 # #### Post-process torque data:
 
-# Load the current variation (operating point):
-
-    data_torque.active_variation = data_torque.variations[op_idx]
-
-# Get the x-axis of the resulting torque array, the time:
-
-    time_values = data_torque.get_expression_data(formula="magnitude")[0]
-
-# Define the array index related to first and last time instant to perform the average. In this case, the average is
-# performed considering the second period (PWM_PERIOD_MULTIPLIER_START = 1 and PWM_PERIOD_MULTIPLIER = 2):
-
-    time_frame = time_values[-1] * PWM_PERIOD_MULTIPLIER_START / PWM_PERIOD_MULTIPLIER
-    time_frame_index = np.abs(time_values - time_frame).argmin()  # index for the time frame
-
-# Retrieve the torque data from data_torque and define the array related to the selected time window (second period):
-
-    torque_values = data_torque.get_expression_data(formula="magnitude")[1]  # get Y axis
-    torque_window = torque_values[time_frame_index:]
-
-# The torque data to elaborate:
+# The following operation are repeated within the for loop for each operating point.
+# - Load the current variation (operating point).
+# - Get the x-axis of the resulting torque array, the time.
+# - Define the array index related to first and last time instant to perform the average. In this case, the average is
+# performed considering the second period (PWM_PERIOD_MULTIPLIER_START = 1 and PWM_PERIOD_MULTIPLIER = 2).
+# - The torque data to elaborate (only the second period is selected):
 
 # <img src="_static/motor_pwm_workflow/TorquePWM.png" alt="" width="600">
 
-# Compute the average torque and use Quantity command to connect the number to the unit of measure used by Maxwell:
-
-    torque_mean = Quantity(sum(torque_window) / len(torque_window), torque_uom)
-
-# Convert to [N m], if the original unit of measure is different from [N m]:
-
-    torque_mean = torque_mean.to("NewtonMeter")
+# - Compute the average torque and use Quantity command to connect the number to the unit of measure used by Maxwell.
+# - Convert to [N m], if the original unit of measure is different from [N m].
 
 # #### Post-process current data:
 
-# Load the data related to current operating point variation; get the d-axis current array related to the selected time
-# window and perform the average:
-
-    data_id.active_variation = data_id.variations[op_idx]
-    id_values = data_id.get_expression_data(formula="magnitude")[1]
-    id_window = id_values[time_frame_index:]
-    id_mean = sum(id_window) / len(id_window)
-
-# Load the data related to current operating point variation; get the q-axis current array related to the selected time
-# window and perform the average:
-
-    data_iq.active_variation = data_iq.variations[op_idx]
-    iq_values = data_iq.get_expression_data(formula="magnitude")[1]
-    iq_window = iq_values[time_frame_index:]
-    iq_mean = sum(iq_window) / len(iq_window)
+# Load the data related to current operating point variation; get the d- and q-axis current array related to the
+# selected time window and perform the average.
 
 # The d- and q-axis current data to elaborate:
 
@@ -880,27 +847,13 @@ for op_idx in range(n_op_points):
 
 # #### Post-process winding loss data:
 
-# Check the definition of the output variable "WindingLoss" in the dictionary "output_vars".
-
-# Load the current variation (operating point):
-
-    data_winding_loss.active_variation = data_winding_loss.variations[op_idx]
-
-# Define the array index related to first and last time instant to perform the average. In this case, the average is
-# performed considering the second period (PWM_PERIOD_MULTIPLIER_START = 1 and PWM_PERIOD_MULTIPLIER = 2):
-
-    winding_loss_values = data_winding_loss.get_expression_data(formula="magnitude")[1]
-    winding_loss_window = winding_loss_values[time_frame_index:]
-
-# Compute the average of the winding loss and convert the value to [W] if a different unit of measure is used:
-
-    winding_loss_mean = Quantity(sum(winding_loss_window) / len(winding_loss_window), winding_loss_uom)
-    winding_loss_mean = winding_loss_mean.to("W")
-
-# Compute the winding DC Joule losses in the active length (2D component), using the d- and q-axis currents from the PWM
-# simulation:
-
-    active_length_loss = 3 / 2 * STATOR_RESISTANCE_2D * (id_mean**2 + iq_mean**2)
+# - Check the definition of the output variable "WindingLoss" in the dictionary "output_vars".
+# - Load the current variation (operating point).
+# - Define the array index related to first and last time instant to perform the average. In this case, the average is
+# performed considering the second period (PWM_PERIOD_MULTIPLIER_START = 1 and PWM_PERIOD_MULTIPLIER = 2).
+# - Compute the average of the winding loss and convert the value to [W] if a different unit of measure is used:
+# - Compute the winding DC Joule losses in the active length (2D component), using the d- and q-axis currents from the PWM
+# simulation.
 
 # Below, in red the total solid winding losses, the black solid line is the active length losses:
 
@@ -915,18 +868,9 @@ for op_idx in range(n_op_points):
 # - Calculate the average value, based on the selected time window.
 # - Convert the unit of measure to [W], if needed.
 
-    data_solid_loss.active_variation = data_solid_loss.variations[op_idx]
-    solid_loss_values = data_solid_loss.get_expression_data(formula="magnitude")[1]
-    solid_loss_window = solid_loss_values[time_frame_index:]
-
-    solid_loss_mean = Quantity(sum(solid_loss_window) / len(solid_loss_window), solid_loss_uom)
-    solid_loss_mean = solid_loss_mean.to("W")
-
 # #### Compute the magnet loss:
 
-# Compute the average magnet loss:
-
-    magnet_loss_mean = solid_loss_mean - winding_loss_mean
+# Compute the average magnet loss by subtracting the winding losses from the total solid losses.
 
 # Below, the possible behavior of the magnet losses. The graph is created by making the output variable
 # MagLoss = SolidLoss - WindingLoss (not used in this procedure, only for documentation purpose).
@@ -939,13 +883,6 @@ for op_idx in range(n_op_points):
 # - Calculate the average value, based on the selected time window.
 # - Convert the unit of measure to [W], if needed.
 
-    data_stator_eddy.active_variation = data_stator_eddy.variations[op_idx]
-
-    stator_eddy_values = data_stator_eddy.get_expression_data(formula="magnitude")[1]
-    stator_eddy_window = stator_eddy_values[time_frame_index:]
-    stator_eddy_mean = Quantity(sum(stator_eddy_window) / len(stator_eddy_window), stator_eddy_uom)
-    stator_eddy_mean = stator_eddy_mean.to("W")
-
 # <img src="_static/motor_pwm_workflow/StatorEddyPWM.png" alt="" width="600">
 
 # #### Post-process rotor eddy-current iron loss:
@@ -954,19 +891,75 @@ for op_idx in range(n_op_points):
 # - Calculate the average value, based on the selected time window.
 # - Convert the unit of measure to [W], if needed.
 
-    data_rotor_eddy.active_variation = data_rotor_eddy.variations[op_idx]
-
-    rotor_eddy_values = data_rotor_eddy.get_expression_data(formula="magnitude")[1]
-    rotor_eddy_window = rotor_eddy_values[time_frame_index:]
-    rotor_eddy_mean = Quantity(sum(rotor_eddy_window) / len(rotor_eddy_window), rotor_eddy_uom)
-    rotor_eddy_mean = rotor_eddy_mean.to("W")
-
 # <img src="_static/motor_pwm_workflow/RotorEddyPWM.png" alt="" width="600">
 
-# #### Store the results in the output array:
+for op_idx in range(n_op_points):
+
+    data_torque.active_variation = data_torque.variations[op_idx] # load torque data current variation
+
+    time_values = data_torque.get_expression_data(formula="magnitude")[0] # obtain the time array
+
+    time_frame = time_values[-1] * PWM_PERIOD_MULTIPLIER_START / PWM_PERIOD_MULTIPLIER
+    time_frame_index = np.abs(time_values - time_frame).argmin()  # index for the time frame
+
+    torque_values = data_torque.get_expression_data(formula="magnitude")[1]  # get torque data array
+    torque_window = torque_values[time_frame_index:] # extract the values in the target time window
+
+    torque_mean = Quantity(sum(torque_window) / len(torque_window), torque_uom) # compute the average torque
+
+    torque_mean = torque_mean.to("NewtonMeter") # convert to the SI unit of measure ([N m]).
+
+
+    data_id.active_variation = data_id.variations[op_idx] # get the d-axis current data variation
+    id_values = data_id.get_expression_data(formula="magnitude")[1] # get d-axis current data array
+    id_window = id_values[time_frame_index:] # extract the values in the target time window
+    id_mean = sum(id_window) / len(id_window) # compute the average d-axis current
+
+    data_iq.active_variation = data_iq.variations[op_idx] # get the q-axis current data variation
+    iq_values = data_iq.get_expression_data(formula="magnitude")[1] # get d-axis current data array
+    iq_window = iq_values[time_frame_index:] # extract the values in the target time window
+    iq_mean = sum(iq_window) / len(iq_window) # compute the average q-axis current
+
+
+    data_winding_loss.active_variation = data_winding_loss.variations[op_idx] # load winding loss data current variation
+
+    winding_loss_values = data_winding_loss.get_expression_data(formula="magnitude")[1] # get winding loss data array
+    winding_loss_window = winding_loss_values[time_frame_index:] # extract the values in the target time window
+
+    winding_loss_mean = Quantity(sum(winding_loss_window) / len(winding_loss_window), winding_loss_uom) # compute the average
+
+    winding_loss_mean = winding_loss_mean.to("W") # convert to the SI unit of measure ([W]).
+
+    active_length_loss = 3 / 2 * STATOR_RESISTANCE_2D * (id_mean**2 + iq_mean**2) # compute DC loss component.
+
+
+    data_solid_loss.active_variation = data_solid_loss.variations[op_idx] # load solid loss current variation
+    solid_loss_values = data_solid_loss.get_expression_data(formula="magnitude")[1] # solid loss data array
+    solid_loss_window = solid_loss_values[time_frame_index:] # extract the values in the target time window
+
+    solid_loss_mean = Quantity(sum(solid_loss_window) / len(solid_loss_window), solid_loss_uom) # compute the average
+    solid_loss_mean = solid_loss_mean.to("W") # convert to the SI unit of measure ([W]).
+
+
+    magnet_loss_mean = solid_loss_mean - winding_loss_mean
+
+
+    data_stator_eddy.active_variation = data_stator_eddy.variations[op_idx] # load stator EC loss current variation
+    stator_eddy_values = data_stator_eddy.get_expression_data(formula="magnitude")[1] # stator EC loss data array
+    stator_eddy_window = stator_eddy_values[time_frame_index:] # extract the values in the target time window
+    stator_eddy_mean = Quantity(sum(stator_eddy_window) / len(stator_eddy_window), stator_eddy_uom) # compute the average
+    stator_eddy_mean = stator_eddy_mean.to("W") # convert to the SI unit of measure ([W]).
+
+
+    data_rotor_eddy.active_variation = data_rotor_eddy.variations[op_idx] # load rotor EC loss current variation
+    rotor_eddy_values = data_rotor_eddy.get_expression_data(formula="magnitude")[1] # rotor EC loss data array
+    rotor_eddy_window = rotor_eddy_values[time_frame_index:] # extract the values in the target time window
+    rotor_eddy_mean = Quantity(sum(rotor_eddy_window) / len(rotor_eddy_window), rotor_eddy_uom) # compute the average
+    rotor_eddy_mean = rotor_eddy_mean.to("W") # convert to the SI unit of measure ([W]).
+
 
     pwm_output_row = [torque_mean, data_torque.active_variation["MachineRPM"], id_mean, iq_mean, winding_loss_mean, active_length_loss, magnet_loss_mean, stator_eddy_mean, rotor_eddy_mean]
-    pwm_output_mat[op_idx, 0: len(pwm_output_row)] = pwm_output_row
+    pwm_output_mat[op_idx, 0: len(pwm_output_row)] = pwm_output_row # store the results in the output array
 
 # ### Save the output .csv file
 
