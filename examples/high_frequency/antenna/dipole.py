@@ -45,7 +45,7 @@ from ansys.aedt.core import Hfss
 # ### Define constants
 # Constants help ensure consistency and avoid repetition throughout the example.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NUM_CORES = 4
 NG_MODE = True  # Open AEDT UI when it is launched.
 

@@ -25,7 +25,7 @@ from ansys.aedt.core.examples.downloads import download_sbr_time
 
 # Define constants.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NUM_CORES = 4
 NG_MODE = False  # Open AEDT UI when it is launched.
 
