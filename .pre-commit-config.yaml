@@ -44,7 +44,7 @@ repos:
     - id: trailing-whitespace
 
 - repo: https://github.com/ansys/pre-commit-hooks
-  rev: 55c5b6a5439abd847613579c6924da750e8b78b2  # frozen: v0.8.0
+  rev: 096d4a2ef2adf0a1613adad22cea9bcb0c4ec21f  # frozen: v0.8.5
   hooks:
   - id: add-license-headers
     args:
