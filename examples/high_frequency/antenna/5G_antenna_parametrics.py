@@ -211,7 +211,7 @@ print(f"EDB saved to {aedb_path}. It is ready to be imported into AEDT.")
 # AEDT user interface opens so you can monitor each step interactively.
 
 h3d = ansys.aedt.core.Hfss(
-    project="Demo_3DComp",
+    project=os.path.join(temp_folder.name, "Demo_3DComp.aedt"),
     design="Linear_Array",
     version=AEDT_VERSION,
     new_desktop=True,
@@ -273,15 +273,41 @@ sweep1.update()
 
 # Solve the project.
 
-h3d.analyze()
+
+def print_aedt_messages():
+    messages = h3d.logger.get_messages(aedt_messages=True)
+    for level in ("info", "warning", "error", "debug", "unknown"):
+        for message in getattr(messages, f"{level}_level"):
+            print(f"AEDT {level}: {message}")
+
+
+analysis_succeeded = h3d.analyze()
 h3d.save_project()
+print(f"Analysis succeeded: {analysis_succeeded}")
+print(f"Project file: {h3d.project_file}")
+print(f"Setup: {setup.name}")
+print_aedt_messages()
+print(f"Nominal adaptive solution: {h3d.nominal_adaptive}")
+print(f"Available analysis sweeps: {h3d.existing_analysis_sweeps}")
+if not analysis_succeeded:
+    raise RuntimeError("HFSS analysis failed; inspect the AEDT and PyAEDT logs.")
 
 # ## Plot S-parameter results outside AEDT
 #
 # Plot the first available trace with Matplotlib.
 
 trace = h3d.get_traces_for_plot()
+print(f"Available traces: {trace}")
+if not trace:
+    raise RuntimeError("HFSS returned no traces for the solved design.")
 solution = h3d.post.get_solution_data(trace[0])
+if not solution:
+    print_aedt_messages()
+    raise RuntimeError(
+        f"No solution data for trace {trace[0]!r}; "
+        f"nominal adaptive solution: {h3d.nominal_adaptive!r}; "
+        f"available sweeps: {h3d.existing_analysis_sweeps!r}."
+    )
 _ = solution.plot()
 
 # ## Create a 2D far-field report in AEDT

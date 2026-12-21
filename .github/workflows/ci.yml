@@ -221,6 +221,7 @@ jobs:
         env:
           MPLBACKEND: Agg
           PYANSYS_VISUALIZER_HTML_BACKEND: "true"
+          PYAEDT_LOCAL_SETTINGS_PATH: doc/pyaedt_settings_diagnostic.yaml
         run: |
           .venv\Scripts\python.exe -u examples\high_frequency\antenna\5G_antenna_parametrics.py
           exit $LASTEXITCODE
