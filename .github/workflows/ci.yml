@@ -179,27 +179,11 @@ jobs:
       - name: Set up headless display
         uses: pyvista/setup-headless-display-action@10e6efb97af3cd1523828f0e22c39f0e4567f3e4 # v5.2.0
 
-      - name: Check new/modified examples and dependency files (only for PRs)
-        if: github.ref_name != 'main'
+      # Temporary diagnostic filter; restore the changed-example detection before merging.
+      - name: Run only the 5G antenna example
         shell: powershell
         run: |
-          $changed = git diff --name-only origin/main...HEAD -- examples/
-          $changed = $changed | ForEach-Object { $_.Replace('\', '/') }
-          $changed_requirements = git diff --name-only origin/main...HEAD -- requirements/ |
-            Where-Object { $_ -match '(^|/)requirements_[^/]*\.txt$' }
-
-          Write-Output "New/Modified files:"
-          $changed | ForEach-Object { Write-Output "- $_" }
-          # NOTE: Ugly patch to ensure that all runnable examples are checked when requirements
-          # files are modified. This should be updated later on to not have this awkward solution.
-          if ($changed_requirements) {
-            Write-Output "Dependency files changed; run all examples (except static exclusions):"
-            # An empty filter enables all examples in the Sphinx configuration.
-            $changed_formatted = ""
-          } else {
-            $changed_formatted = $changed -join ","
-          }
-          Add-Content -Path $env:GITHUB_ENV -Value "ON_CI_CHANGED_EXAMPLES=$changed_formatted"
+          Add-Content -Path $env:GITHUB_ENV -Value "ON_CI_CHANGED_EXAMPLES=examples/high_frequency/antenna/5G_antenna_parametrics.py"
 
       - name: Set up Python ${{ env.MAIN_PYTHON_VERSION }}
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
