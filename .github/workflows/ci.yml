@@ -204,12 +204,12 @@ jobs:
 
       - name: Install project and documentation dependencies
         run: |
-          uv venv
+          uv venv --python $env:MAIN_PYTHON_VERSION
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           uv pip install -r requirements/requirements_doc_uv.lock
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          # Temporary diagnostic override; restore the locked version before merging.
-          uv pip install "ansys-edb-core==0.4.0"
+          # Temporary diagnostic overrides; restore the locked versions before merging.
+          uv pip install "ansys-edb-core==0.4.0" "pyedb==0.90.0"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           uv pip check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
