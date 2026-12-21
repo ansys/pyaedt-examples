@@ -499,53 +499,49 @@ fq_vec = np.zeros(n_op_points)
 
 # ### For each operating point, perform the average in the selected time window and store the result
 
+# - Load the d-axis current data active variation, according to the operating point.
+# - Load the time array (x-axis) from data_id.
+# - Determine the index of the start and end point of the time window to make the average of the output quantities
+# on the last 1/6th of the electric period.
+# - Retrieve the array of Id (y-axis) from data_id.
+# - id_window is the portion of id_values belonging to the selected time window and id_mean is the average.
+# - Perform the same operations on the q-axis current.
+# - Perform the same operations on the d-axis flux linkage.
+# - Perform the same operations on the q-axis flux linkage.
+# - Store results in id_vec, iq_vec, fd_vec, fq_vec.
+
 for op_idx in range(n_op_points):
 
-# Load the d-axis current data active variation, according to the operating point:
-
-    data_id.active_variation = data_id.variations[op_idx]
-
-# Load the time array (x-axis) from data_id:
+    data_id.active_variation = data_id.variations[op_idx] # load selected operating point variation
 
     time_values = data_id.get_expression_data(formula="magnitude")[0]
-
-# Determine the index of the start and end point of the time window to make the average of the output quantities
-# on the last 1/6th of the electric period:
 
     time_frame = time_values[-1] * CD_PERIOD_MULTIPLIER_START / CD_PERIOD_MULTIPLIER
     time_frame_index = np.abs(time_values - time_frame).argmin()  # index for the time frame
 
-# Retrieve the array of Id (y-axis) from data_id:
-
-    id_values = data_id.get_expression_data(formula="real")[1]
-
-# id_window is the portion of id_values belonging to the selected time window and id_mean is the average:
+    id_values = data_id.get_expression_data(formula="real")[1] # retreive Id values array.
 
     id_window = id_values[time_frame_index:]
     id_mean = sum(id_window) / len(id_window)
 
-# Perform the same operations on the q-axis current:
 
-    data_iq.active_variation = data_iq.variations[op_idx]
+    data_iq.active_variation = data_iq.variations[op_idx] # elaborate q-axis current data.
     iq_values = data_iq.get_expression_data(formula="real")[1]
     iq_window = iq_values[time_frame_index:]
     iq_mean = sum(iq_window) / len(iq_window)
 
-# Perform the same operations on the d-axis flux linkage:
 
-    data_fd.active_variation = data_fd.variations[op_idx]
+    data_fd.active_variation = data_fd.variations[op_idx] # elaborate d-axis flux linkage data.
     fd_values = data_fd.get_expression_data(formula="real")[1]
     fd_window = fd_values[time_frame_index:]
     fd_mean = sum(fd_window) / len(fd_window)
 
-# Perform the same operations on the q-axis flux linkage:
 
-    data_fq.active_variation = data_fq.variations[op_idx]
+    data_fq.active_variation = data_fq.variations[op_idx] # elaborate q-axis flux linkage data.
     fq_values = data_fq.get_expression_data(formula="real")[1]
     fq_window = fq_values[time_frame_index:]
     fq_mean = sum(fq_window) / len(fq_window)
 
-# Store results:
 
     id_vec[op_idx] = id_mean
     iq_vec[op_idx] = iq_mean
@@ -565,36 +561,37 @@ voltage_angle_vec = np.zeros(n_op_points)
 
 # For each operating point, compute the voltage:
 
+# - Retrieve the d- and q-axis current, d- and q-axis flux linkage and speed.
+# - Determine the frequency and angular speed.
+# - Determine voltage d- and q-axis components, using the equations:
+#
+#   $V_{\text{d}} = R_{\text{s}}I_{\text{d}} - \Omega_{\text{s}}\left(\Lambda_{\text{q,2D}} + L_{\text{ew}}I_{\text{q}}\right)$
+#
+#   $V_{\text{q}} = R_{\text{s}}I_{\text{d}} + \Omega_{\text{s}}\left(\Lambda_{\text{d,2D}} + L_{\text{ew}}I_{\text{d}}\right)$
+#
+# - Calculate the voltage fundamental amplitude and phase:
+#
+#   $V_{\text{peak}} = \sqrt{V_{\text{d}}^2 + V_{\text{q}}^2}; \,\,\,\, \varphi_{\text{V}} = -\arctan\left(\dfrac{V_{\text{q}}}{V_{\text{d}}}\right)$
+
 for op_idx in range(n_op_points):
 
-# Retrieve the d- and q-axis current, d- and q-axis flux linkage and speed:
+    isd = id_vec[op_idx] # average Id in the selected operating point
+    isq = iq_vec[op_idx] # average Iq in the selected operating point
+    fd = fd_vec[op_idx] # average Fd in the selected operating point
+    fq = fq_vec[op_idx] # average Fq in the selected operating point
+    speed = float(speed_str_vec[op_idx]) # speed in the selected operating point
 
-    isd = id_vec[op_idx]
-    isq = iq_vec[op_idx]
-    fd = fd_vec[op_idx]
-    fq = fq_vec[op_idx]
-    speed = float(speed_str_vec[op_idx])
-
-# Determine the frequency and angular speed:
 
     stator_frequency = POLE_PAIRS * speed / 60
     angular_speed = stator_frequency * 2 * np.pi
 
-# Determine voltage d- and q-axis components, using the equations:
-#
-# $V_{\text{d}} = R_{\text{s}}I_{\text{d}} - \Omega_{\text{s}}\left(\Lambda_{\text{q,2D}} + L_{\text{ew}}I_{\text{q}}\right)$
-#
-# $V_{\text{q}} = R_{\text{s}}I_{\text{d}} + \Omega_{\text{s}}\left(\Lambda_{\text{d,2D}} + L_{\text{ew}}I_{\text{d}}\right)$
 
     vd = STATOR_RESISTANCE * isd - angular_speed * (fq + END_WINDING_INDUCTANCE * isq)
     vq = STATOR_RESISTANCE * isq + angular_speed * (fd + END_WINDING_INDUCTANCE * isd)
 
-# Calculate the voltage fundamental amplitude and phase:
-#
-# $V_{\text{peak}} = \sqrt{V_{\text{d}}^2 + V_{\text{q}}^2}; \,\,\,\, \varphi_{\text{V}} = -\arctan\left(\dfrac{V_{\text{q}}}{V_{\text{d}}}\right)$
 
-    voltage_peak_vec[op_idx] = np.hypot(vd, vq)
-    voltage_angle_vec[op_idx] = np.atan2(vq, -vd) * 180 / np.pi
+    voltage_peak_vec[op_idx] = np.hypot(vd, vq) # compute voltage first harmonic amplitude
+    voltage_angle_vec[op_idx] = np.atan2(vq, -vd) * 180 / np.pi # compute voltage first harmonic angle
 
 # To verify that the reference voltage equation is correct (amplitude and phase), let us compare the two following
 # equations:
