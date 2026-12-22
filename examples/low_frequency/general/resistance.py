@@ -28,7 +28,7 @@ from ansys.aedt.core.visualization.plot.pdf import AnsysReport
 
 # Define constants.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NG_MODE = False
 NUM_CORES = 4
 
@@ -178,9 +178,9 @@ sweep = m2d.parametrics.add(
     variation_type="LinearStep",
     name="MaterialSweep",
 )
-sweep["SaveFields"] = True
-sweep["CopyMesh"] = True
-sweep["SolveWithCopiedMeshOnly"] = True
+sweep.props["ProdOptiSetupDataV2"]["SaveFields"] = True
+sweep.props["ProdOptiSetupDataV2"]["CopyMesh"] = True
+sweep.props["ProdOptiSetupDataV2"]["SolveWithCopiedMeshOnly"] = True
 sweep.analyze(cores=NUM_CORES)
 
 # ## Output variable

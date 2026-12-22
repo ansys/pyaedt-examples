@@ -25,7 +25,7 @@ from ansys.aedt.core.generic.constants import SolutionsMaxwell3D
 # ### Define constants
 # Constants help ensure consistency and avoid repetition throughout the example.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NUM_CORES = 4
 NG_MODE = False  # Open AEDT UI when it is launched.
 
@@ -186,9 +186,9 @@ param = m3d.parametrics.add(
     variation_type="LinearStep",
     name=sweep_name,
 )
-param["SaveFields"] = True
-param["CopyMesh"] = False
-param["SolveWithCopiedMeshOnly"] = True
+param.props["ProdOptiSetupDataV2"]["SaveFields"] = True
+param.props["ProdOptiSetupDataV2"]["CopyMesh"] = False
+param.props["ProdOptiSetupDataV2"]["SolveWithCopiedMeshOnly"] = True
 
 # ### Solve parametric sweep
 #
