@@ -280,7 +280,7 @@ def print_aedt_messages():
         for message in getattr(messages, f"{level}_level"):
             print(f"AEDT {level}: {message}")
 
-
+h3d.save_project()
 analysis_succeeded = h3d.analyze()
 h3d.save_project()
 print(f"Analysis succeeded: {analysis_succeeded}")
