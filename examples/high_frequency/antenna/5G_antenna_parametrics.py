@@ -15,13 +15,16 @@ import time
 import ansys.aedt.core
 import pyedb
 
+from examples.low_frequency.motor.aedt_motor.rmxpert import NUM_CORES
+
 # -
 
 # ### Define constants
 # These constants keep the example configuration in one place.
 
 AEDT_VERSION = "2027.1"
-NG_MODE = True  # Set to ``True`` to run AEDT without the user interface.
+NUM_CORES = 4
+NG_MODE = False  # Set to ``True`` to run AEDT without the user interface.
 
 # ### Create a temporary directory
 #
@@ -212,7 +215,7 @@ print(f"EDB saved to {aedb_path}. It is ready to be imported into AEDT.")
 
 h3d = ansys.aedt.core.Hfss(
     project=os.path.join(temp_folder.name, "Demo_3DComp.aedt"),
-    design="Linear_Array",
+    design="Linear_Array_HFSS",
     version=AEDT_VERSION,
     new_desktop=True,
     non_graphical=NG_MODE,
@@ -273,7 +276,6 @@ sweep1.update()
 
 # Solve the project.
 
-
 def print_aedt_messages():
     messages = h3d.logger.get_messages(aedt_messages=True)
     for level in ("info", "warning", "error", "debug", "unknown"):
@@ -281,8 +283,8 @@ def print_aedt_messages():
             print(f"AEDT {level}: {message}")
 
 h3d.save_project()
-analysis_succeeded = h3d.analyze()
-h3d.save_project()
+analysis_succeeded = h3d.analyze(cores=NUM_CORES, setup=setup.name)
+
 print(f"Analysis succeeded: {analysis_succeeded}")
 print(f"Project file: {h3d.project_file}")
 print(f"Setup: {setup.name}")
