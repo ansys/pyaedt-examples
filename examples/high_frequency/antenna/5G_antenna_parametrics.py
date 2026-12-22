@@ -281,9 +281,13 @@ def print_aedt_messages():
             print(f"AEDT {level}: {message}")
 
 h3d.save_project()
-analysis_succeeded = h3d.analyze(cores=NUM_CORES, setup=setup.name)
+try:
+    analysis_succeeded = h3d.analyze(cores=NUM_CORES, setup=setup.name)
+    print(f"Analysis succeeded: {analysis_succeeded}")
+finally:
+    print("Pausing for 300 seconds to inspect AEDT on the runner.")
+    time.sleep(300)
 
-print(f"Analysis succeeded: {analysis_succeeded}")
 print(f"Project file: {h3d.project_file}")
 print(f"Setup: {setup.name}")
 print_aedt_messages()
