@@ -21,7 +21,7 @@ import pyedb
 # These constants keep the example configuration in one place.
 
 AEDT_VERSION = "2027.1"
-NG_MODE = True  # Set to ``True`` to run AEDT without the user interface.
+NG_MODE = False  # Set to ``True`` to run AEDT without the user interface.
 
 # ### Create a temporary directory
 #

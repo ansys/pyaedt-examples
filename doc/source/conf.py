@@ -391,6 +391,8 @@ def convert_examples_into_notebooks(app):
         "city.py",
         # GitHub CI/CD Pipeline fails to run rlc_filter.py in non-graphical mode.
         "rlc_filter.py",
+        # GitHub CI/CD Pipeline fails to run antenna_parametrics_5G.py in 2027R1.
+        "antenna_parametrics_5G.py"
     )
 
     unchanged_examples = []

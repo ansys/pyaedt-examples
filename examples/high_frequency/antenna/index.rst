@@ -58,7 +58,7 @@ These examples use PyAEDT to show some antenna applications.
 
    .. grid-item-card:: 5G Antenna Layout Component
       :padding: 2 2 2 2
-      :link: 5G_antenna_parametrics
+      :link: antenna_parametrics_5G
       :link-type: doc
 
       .. image:: _static/patch_edb.png
@@ -118,4 +118,4 @@ These examples use PyAEDT to show some antenna applications.
       ../../aedt_general/modeler/circuit_schematic
       large_scenarios/index
       interferences/index
-      5G_antenna_parametrics
+      antenna_parametrics_5G
