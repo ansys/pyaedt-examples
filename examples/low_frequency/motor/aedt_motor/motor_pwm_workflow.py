@@ -73,7 +73,7 @@ from ansys.aedt.core.generic.file_utils import write_csv
 
 # Specify the AEDT version to use. For the PWM feature, version 2026.1 and following are recommended:
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 
 # Specify the number of cores AEDT can use:
 
