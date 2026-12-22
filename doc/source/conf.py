@@ -27,7 +27,7 @@ from sphinx.builders.latex import LaTeXBuilder
 from sphinx.config import Config
 from sphinx.util import logging
 
-os.environ["PYAEDT_NON_GRAPHICAL"] = "1"
+os.environ["PYAEDT_NON_GRAPHICAL"] = "0"
 os.environ["PYAEDT_DOC_GENERATION"] = "1"
 os.environ["PYANSYS_VISUALIZER_HTML_BACKEND"] = "true"
 

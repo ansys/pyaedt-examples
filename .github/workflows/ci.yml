@@ -16,7 +16,7 @@ env:
   DOCUMENTATION_CNAME: 'examples.aedt.docs.pyansys.com'
   MAIN_PYTHON_VERSION: '3.13'
   ON_CI: True
-  PYAEDT_NON_GRAPHICAL: '1'
+  PYAEDT_NON_GRAPHICAL: '0'
   # To keep as it impacts pyaedt behavior
   PYAEDT_DOC_GENERATION: '1'
   PYAEDT_LOCAL_SETTINGS_PATH: 'doc/pyaedt_settings.yaml'
