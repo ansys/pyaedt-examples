@@ -15,8 +15,6 @@ import time
 import ansys.aedt.core
 import pyedb
 
-from examples.low_frequency.motor.aedt_motor.rmxpert import NUM_CORES
-
 # -
 
 # ### Define constants
