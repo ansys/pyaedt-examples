@@ -1,0 +1,2 @@
+TEST.zip filter=lfs diff=lfs merge=lfs -text
+Demo_3DComp.aedtz filter=lfs diff=lfs merge=lfs -text
