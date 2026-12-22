@@ -22,7 +22,7 @@ import pyedb
 
 AEDT_VERSION = "2027.1"
 NUM_CORES = 4
-NG_MODE = False  # Set to ``True`` to run AEDT without the user interface.
+NG_MODE = True  # Set to ``True`` to run AEDT without the user interface.
 
 # ### Create a temporary directory
 #
@@ -281,12 +281,8 @@ def print_aedt_messages():
             print(f"AEDT {level}: {message}")
 
 h3d.save_project()
-try:
-    analysis_succeeded = h3d.analyze(cores=NUM_CORES, setup=setup.name)
-    print(f"Analysis succeeded: {analysis_succeeded}")
-finally:
-    print("Pausing for 300 seconds to inspect AEDT on the runner.")
-    time.sleep(300)
+analysis_succeeded = h3d.analyze(cores=NUM_CORES, setup=setup.name)
+print(f"Analysis succeeded: {analysis_succeeded}")
 
 print(f"Project file: {h3d.project_file}")
 print(f"Setup: {setup.name}")

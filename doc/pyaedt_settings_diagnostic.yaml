@@ -1,7 +1,0 @@
-# Temporary logging settings for the 5G antenna CI diagnostic.
-log:
-  enable_local_log_file: false
-  enable_global_log_file: false
-  enable_desktop_logs: true
-  enable_file_logs: false
-  enable_screen_logs: true

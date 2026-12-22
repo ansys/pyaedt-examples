@@ -16,7 +16,7 @@ env:
   DOCUMENTATION_CNAME: 'examples.aedt.docs.pyansys.com'
   MAIN_PYTHON_VERSION: '3.13'
   ON_CI: True
-  PYAEDT_NON_GRAPHICAL: '0'
+  PYAEDT_NON_GRAPHICAL: '1'
   # To keep as it impacts pyaedt behavior
   PYAEDT_DOC_GENERATION: '1'
   PYAEDT_LOCAL_SETTINGS_PATH: 'doc/pyaedt_settings.yaml'
@@ -221,8 +221,6 @@ jobs:
         env:
           MPLBACKEND: Agg
           PYANSYS_VISUALIZER_HTML_BACKEND: "true"
-          PYAEDT_LOCAL_SETTINGS_PATH: doc/pyaedt_settings_diagnostic.yaml
-          PYAEDT_NON_GRAPHICAL: "0"
         run: |
           .venv\Scripts\python.exe -u examples\high_frequency\antenna\5G_antenna_parametrics.py
           exit $LASTEXITCODE
