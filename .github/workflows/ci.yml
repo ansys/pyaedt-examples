@@ -226,7 +226,7 @@ jobs:
 
       - name: Install project and documentation dependencies
         run: |
-          uv venv --python "${{ env.MAIN_PYTHON_VERSION }}"
+          uv venv --python "$env:MAIN_PYTHON_VERSION"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           uv pip install -r requirements/requirements_doc_uv.lock
 
@@ -238,7 +238,7 @@ jobs:
           . .\doc\make.bat html --color -T -W
           if ($LASTEXITCODE -ne 0) {
             Write-Output "HTML build failed, see the logs and look for:"
-            Write-Output "- an exception being raised in a Juptyer notebook;"
+            Write-Output "- an exception being raised in a Jupyter notebook;"
             Write-Output "- the latest line of the form reading sources... [ XX%] examples/..."
             echo "::error::HTML build failed, check for exceptions in Jupyter notebooks or incomplete source reads."
             exit 1
