@@ -36,6 +36,7 @@ hist
 HFSS
 Huray
 Icepak
+Installation
 IronPython
 [Ll]ayout
 limitilines
@@ -87,4 +88,5 @@ subcircuit
 [Tt]oolkits
 Twin Builder
 Uncomment
+url
 vias
