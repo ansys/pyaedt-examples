@@ -160,17 +160,17 @@ These examples use PyAEDT to show some general applications.
 
       Twin builder examples.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      control_program
-      resistance
-      eddy_current
-      electrostatic
-      external_circuit
-      dc_analysis
-      field_export
-      twin_builder/index
-      maxwell_3_phase_cable
-      maxwell_2d_inception_voltage
-      cable_float
+   control_program
+   resistance
+   eddy_current
+   electrostatic
+   external_circuit
+   dc_analysis
+   field_export
+   twin_builder/index
+   maxwell_3_phase_cable
+   maxwell_2d_inception_voltage
+   cable_float

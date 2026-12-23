@@ -213,8 +213,8 @@ hfss.analyze()
 # method ``get_traces_for_plot()`` is helpful to retrieve the names of valid
 # traces to use for plotting.
 #
-# We'll plot imaginary impedance,  $ \Im (Z_{i,j}) $
-# where $ i $, and $ j $ indices correspond to the two
+# We'll plot imaginary impedance, $\Im(Z_{i,j})$
+# where $i$ and $j$ indices correspond to the two
 # linear polarization states.
 
 plot_data = hfss.get_traces_for_plot(category="im(Z")

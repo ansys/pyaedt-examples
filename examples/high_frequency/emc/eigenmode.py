@@ -51,7 +51,7 @@ NG_MODE = False  # Open AEDT UI when it is launched.
 
 temp_folder = tempfile.TemporaryDirectory(suffix=".ansys")
 
-# # Model Preparation
+# ## Model Preparation
 #
 # ### Download the model
 #
@@ -87,6 +87,7 @@ hfss.desktop_class.logger.log_on_stdout = False
 # The workflow used to retrieve solution data from
 # HFSS is comprised of the following steps
 # and corresponding method calls:
+#
 # | Step | Description | Method |
 # |---|---|---|
 # | 1. | Retrieve a list of all available<br>solution "categories".| ``hfss.post.avilable_report_quantities()`` |

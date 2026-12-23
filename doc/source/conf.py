@@ -255,24 +255,6 @@ def remove_examples(app: Sphinx, exception: None | Exception):
         logger.info("Directory removed.")
 
 
-def remove_doctree(app: Sphinx, exception: None | Exception):
-    """Remove the .doctree directory created during the documentation build.
-
-    Parameters
-    ----------
-    app : sphinx.application.Sphinx
-        Sphinx instance containing all the configuration for the documentation build.
-    exception : None or Exception
-        Exception raised during the build process.
-    """
-    # NOTE: Only remove the doctree if the workflow isn't tagged as coupling HTML and PDF build.
-    if not bool(int(os.getenv("SPHINXBUILD_HTML_AND_PDF_WORKFLOW", "0"))):
-        size = directory_size(app.doctreedir)
-        logger.info(f"Removing doctree {app.doctreedir} ({size} MB).")
-        shutil.rmtree(app.doctreedir, ignore_errors=True)
-        logger.info("Doctree removed.")
-
-
 def restore_license_headers(app: Sphinx, exception: None | Exception):
     """Restore original example scripts modified by remove_license_headers.
 
@@ -436,12 +418,14 @@ def convert_examples_into_notebooks(app):
             # Disable execution if required
             basename = os.path.basename(example)
             if basename in EXAMPLES_TO_NOT_EXECUTE:
-                logger.warning(f"Disable execution of example {basename}")
+                logger.info(f"Disable execution of example {basename}")
                 with open(str(DESTINATION_DIR / notebook_path), "r") as f:
                     nb = nbformat.read(f, as_version=nbformat.NO_CONVERT)
                 if "nbsphinx" not in nb.metadata:
                     nb.metadata["nbsphinx"] = {}
                 nb.metadata["nbsphinx"]["execute"] = "never"
+                if basename == "template.py":
+                    nb.metadata["nbsphinx"]["orphan"] = True
                 with open(str(DESTINATION_DIR / notebook_path), "w", encoding="utf-8") as f:
                     nbformat.write(nb, f)
             else:
@@ -568,7 +552,6 @@ def setup(app):
         app.connect("build-finished", patch_notebook_parser_with_timer())
     app.connect("build-finished", restore_license_headers)
     app.connect("build-finished", remove_examples)
-    app.connect("build-finished", remove_doctree)
     app.connect("build-finished", copy_script_examples)
 
 

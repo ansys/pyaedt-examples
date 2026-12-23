@@ -226,7 +226,8 @@ jobs:
 
       - name: Install project and documentation dependencies
         run: |
-          uv venv
+          uv venv --python "${{ env.MAIN_PYTHON_VERSION }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           uv pip install -r requirements/requirements_doc_uv.lock
 
       - name: Create HTML documentation

@@ -73,7 +73,7 @@ jobs:
           PYEDB_VERSION: ${{ inputs.pyedb_version }}
         run: |
           $ErrorActionPreference = 'Stop'
-          uv venv
+          uv venv --python "${{ env.MAIN_PYTHON_VERSION }}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
           $requirementsFile = 'requirements/requirements_doc_uv.lock'

@@ -120,7 +120,7 @@ mod_params = {
 # The motor will be driven by a sinusoidal
 # current source that will apply values defined in the ``oper_params``.
 # The sources will be assigned to stator
-# windings [later in this example](#define-stator-winding-source).
+# windings [later in this example](#define-stator-winding-current-sources).
 #
 # Sinusoidal current:
 # $$ I_x = I_\text{peak} \cos\left(2\pi f t + \theta_i - \phi_x \right) $$

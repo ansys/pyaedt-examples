@@ -124,15 +124,15 @@ These examples use PyAEDT to show some EMC applications.
 
       These examples use PyAEDT to show some general capabilities of EMIT for RF interference.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      choke
-      eigenmode
-      flex_cable
-      armoured_cable
-      busbar
-      subcircuit
-      double_pulse_test
-      ../../aedt_general/modeler/circuit_schematic
-      ../antenna/interferences/index
+   choke
+   eigenmode
+   flex_cable
+   armoured_cable
+   busbar
+   subcircuit
+   double_pulse_test
+   ../../aedt_general/modeler/circuit_schematic
+   ../antenna/interferences/index

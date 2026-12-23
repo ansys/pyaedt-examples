@@ -3,6 +3,8 @@ Circuit
 
 These examples use PyAEDT to show Circuit capabilities.
 
+.. grid:: 2
+
    .. grid-item-card:: Circuit schematic creation and analysis
       :padding: 2 2 2 2
       :link: ../../aedt_general/modeler/circuit_schematic
@@ -96,13 +98,13 @@ These examples use PyAEDT to show Circuit capabilities.
       This example shows how to create a circuit design, run a Nexxim time-domain simulation, and create an eye diagram.
 
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      ../../aedt_general/modeler/circuit_schematic
-      ../../aedt_general/modeler/netlist_to_schematic
-      ../../aedt_general/report/automatic_report
-      ../../aedt_general/report/virtual_compliance
-      ../../high_frequency/emc/subcircuit.py
-      ../../high_frequency/layout/signal_integrity/ami
-      ../../high_frequency/layout/signal_integrity/circuit_transient
+   ../../aedt_general/modeler/circuit_schematic
+   ../../aedt_general/modeler/netlist_to_schematic
+   ../../aedt_general/report/automatic_report
+   ../../aedt_general/report/virtual_compliance
+   ../../high_frequency/emc/subcircuit
+   ../../high_frequency/layout/signal_integrity/ami
+   ../../high_frequency/layout/signal_integrity/circuit_transient

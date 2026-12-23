@@ -104,7 +104,7 @@ This repository contains end-to-end embedding examples that demonstrate how to u
 
       PyEDB related examples to workflows and file management.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      examples/index
+   examples/index

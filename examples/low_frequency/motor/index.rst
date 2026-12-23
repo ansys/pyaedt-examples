@@ -31,3 +31,8 @@ These examples use PyAEDT to show some motor applications.
          :align: center
 
       Motor workflows using PyAEDT.
+
+.. toctree::
+   :hidden:
+
+   aedt_motor/index
