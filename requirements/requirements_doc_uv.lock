@@ -595,7 +595,7 @@ stack-data==0.6.3
     # via ipython
 starlette==1.2.1
     # via sphinx-autobuild
-tables==3.10.1
+tables==3.10.2
     # via pyaedt
 terminado==0.18.1
     # via
