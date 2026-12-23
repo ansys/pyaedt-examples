@@ -229,10 +229,8 @@ jobs:
           uv venv
           uv pip install -r requirements/requirements_doc_uv.lock
 
-      # Use environment variable speed up build for PDF pages
       - name: Create HTML documentation
         env:
-          SPHINXBUILD_HTML_AND_PDF_WORKFLOW: "1"
           ON_CI_CHANGED_EXAMPLES: ${{ env.ON_CI_CHANGED_EXAMPLES }}
         run: |
           .venv\Scripts\Activate.ps1
@@ -252,23 +250,6 @@ jobs:
         with:
           name: documentation-html
           path: doc/_build/html
-          retention-days: 7
-
-      # Use environment variable to remove the doctree after the build of PDF pages
-      # Keeping doctree could cause an issue, see https://github.com/ansys/pyaedt/pull/3844/files
-      - name: Create PDF documentation
-        env:
-          SPHINXBUILD_HTML_AND_PDF_WORKFLOW: "1"
-          ON_CI_CHANGED_EXAMPLES: ${{ env.ON_CI_CHANGED_EXAMPLES }}
-        run: |
-          .venv\Scripts\Activate.ps1
-          . .\doc\make.bat pdf
-
-      - name: Upload PDF documentation artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: documentation-pdf
-          path: doc/_build/latex
           retention-days: 7
 
   doc-deploy-pr:
