@@ -411,7 +411,7 @@ pure-eval==0.2.3
     # via stack-data
 py-cpuinfo==9.0.0
     # via tables
-pyaedt @ git+https://github.com/ansys/pyaedt@52113c513455aee13a8adf5a949c038cddc1db4f
+pyaedt @ git+https://github.com/ansys/pyaedt@ecb57bcad89de1893c2097e22873e0d6c493630e
     # via -r requirements/requirements_doc.txt
 pycparser==3.0
     # via cffi
