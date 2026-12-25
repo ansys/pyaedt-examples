@@ -25,7 +25,7 @@ from ansys.aedt.core.modules.boundary.maxwell_boundary import (
 # ### Define constants.
 # Constants help ensure consistency and avoid repetition throughout the example.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NG_MODE = False  # Open AEDT UI when it is launched.
 
 
@@ -217,8 +217,8 @@ cs3_out = m3d.assign_current(
 sources = [SourceACMagnetic(name=cs1_in.name), SourceACMagnetic(name=cs2_in.name), SourceACMagnetic(name=cs3_in.name)]
 matrix_args = MatrixACMagnetic(signal_sources=sources, matrix_name="current_matrix")
 
-# # The matrix arguments are passed to the ``assign_matrix`` method, which assigns the matrix calculation to the winding
-# # and makes the calculated parameters available as expressions in reports.
+# The matrix arguments are passed to the ``assign_matrix`` method, which assigns the matrix calculation to the winding
+# and makes the calculated parameters available as expressions in reports.
 
 matrix = m3d.assign_matrix(matrix_args)
 

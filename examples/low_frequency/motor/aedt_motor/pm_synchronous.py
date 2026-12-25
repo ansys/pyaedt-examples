@@ -29,7 +29,7 @@ from ansys.aedt.core.examples.downloads import download_file
 # ### Define constants
 # Constants help ensure consistency and avoid repetition throughout the example.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NUM_CORES = 4
 NG_MODE = False  # Open AEDT UI when it is launched.
 
@@ -120,7 +120,7 @@ mod_params = {
 # The motor will be driven by a sinusoidal
 # current source that will apply values defined in the ``oper_params``.
 # The sources will be assigned to stator
-# windings [later in this example](#define-stator-winding-source).
+# windings [later in this example](#define-stator-winding-current-sources).
 #
 # Sinusoidal current:
 # $$ I_x = I_\text{peak} \cos\left(2\pi f t + \theta_i - \phi_x \right) $$

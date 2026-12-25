@@ -84,12 +84,12 @@ These end-to-end examples show how to use PyAEDT for low-frequency applications.
 
       These examples use PyAEDT to show some report capabilities.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      general/index
-      motor/index
-      magnetic/index
-      team_problem/index
-      multiphysics/index
-      ../aedt_general/report/index
+   general/index
+   motor/index
+   magnetic/index
+   team_problem/index
+   multiphysics/index
+   ../aedt_general/report/index

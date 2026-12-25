@@ -25,7 +25,7 @@ from IPython.display import Image
 
 # Define constants.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NUM_CORES = 4
 NG_MODE = False  # Do not show the graphical user interface.
 

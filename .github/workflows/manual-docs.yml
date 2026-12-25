@@ -1,0 +1,148 @@
+name: Manual documentation build
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_pdf:
+        description: Build a PDF in addition to HTML
+        type: boolean
+        default: false
+      pyaedt_version:
+        description: "PyAEDT PyPI version or git:<ref>, blank uses the lock file"
+        type: string
+        required: false
+      pyedb_version:
+        description: "PyEDB PyPI version or git:<ref>, blank uses the lock file"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ANSYSLMD_LICENSE_FILE: ${{ format('1055@{0}', secrets.LICENSE_SERVER) }}
+  DOCUMENTATION_CNAME: 'examples.aedt.docs.pyansys.com'
+  MAIN_PYTHON_VERSION: '3.13'
+  ON_CI: True
+  PYAEDT_NON_GRAPHICAL: '1'
+  PYAEDT_DOC_GENERATION: '1'
+  PYAEDT_LOCAL_SETTINGS_PATH: 'doc/pyaedt_settings.yaml'
+
+jobs:
+  doc-build:
+    name: Build documentation artifacts
+    runs-on: [self-hosted, Windows, pyaedt-examples]
+    timeout-minutes: 480
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Set up headless display
+        uses: pyvista/setup-headless-display-action@10e6efb97af3cd1523828f0e22c39f0e4567f3e4 # v5.2.0
+
+      - name: Set up Python ${{ env.MAIN_PYTHON_VERSION }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.MAIN_PYTHON_VERSION }}
+
+      - name: Bootstrap pip with a safe certificate bundle
+        shell: bash
+        run: |
+          python -m pip --disable-pip-version-check install --no-cache-dir --force-reinstall "pip @ https://files.pythonhosted.org/packages/3f/06/3e4420302363fbb71be3c7f35ce042f54bfca330e3e66b3a2e3c4cca579f/pip-26.2.2-py3-none-any.whl#sha256=fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          enable-cache: false
+          prune-cache: true
+
+      - name: Enable long paths in Windows
+        shell: powershell
+        run: |
+          New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+
+      - name: Install documentation dependencies
+        shell: powershell
+        env:
+          PYAEDT_VERSION: ${{ inputs.pyaedt_version }}
+          PYEDB_VERSION: ${{ inputs.pyedb_version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          uv venv --python "$env:MAIN_PYTHON_VERSION"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $requirementsFile = 'requirements/requirements_doc_uv.lock'
+          if ($env:PYAEDT_VERSION -or $env:PYEDB_VERSION) {
+            $requirements = Get-Content 'requirements/requirements_doc.txt'
+            $locked = Get-Content 'requirements/requirements_doc_uv.lock'
+            foreach ($package in @('pyaedt', 'pyedb')) {
+              $version = ([string][Environment]::GetEnvironmentVariable("${package}_VERSION")).Trim()
+              $extras = if ($package -eq 'pyaedt') { '[graphics,examples]' } else { '' }
+              if (-not $version) {
+                $entry = @($locked | Where-Object { $_ -match "^${package} @ " })
+                if ($entry.Count -ne 1) { throw "Expected one locked requirement for $package." }
+                $requirement = $entry[0] -replace "^${package} @ ", "${package}${extras} @ "
+              } elseif ($version -match '^git:([A-Za-z0-9][A-Za-z0-9._/-]*)$') {
+                $requirement = "${package}${extras} @ git+https://github.com/ansys/${package}@$($Matches[1])"
+              } elseif ($version -match '^[0-9][A-Za-z0-9.!+_-]*$') {
+                $requirement = "${package}${extras}==${version}"
+              } else {
+                throw "Invalid $package version '$version'. Use a PyPI version or git:<ref>."
+              }
+              $pattern = "^${package}(\[[^]]+\])?\s*@\s*"
+              if (@($requirements | Where-Object { $_ -match $pattern }).Count -ne 1) {
+                throw "Expected one source requirement for $package."
+              }
+              $requirements = $requirements | ForEach-Object {
+                if ($_ -match $pattern) { $requirement } else { $_ }
+              }
+            }
+            $requirementsFile = Join-Path $env:RUNNER_TEMP 'manual-doc-requirements.txt'
+            Set-Content -Path $requirementsFile -Value $requirements -Encoding UTF8
+          }
+          uv pip install -r $requirementsFile
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          uv pip show pyaedt pyedb
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Create HTML documentation
+        shell: powershell
+        env:
+          SPHINXBUILD_HTML_AND_PDF_WORKFLOW: ${{ inputs.build_pdf && '1' || '0' }}
+        run: |
+          .venv\Scripts\Activate.ps1
+          . .\doc\make.bat html --color -T -W
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload HTML documentation artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: documentation-html
+          path: doc/_build/html
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Create PDF documentation
+        if: inputs.build_pdf
+        timeout-minutes: 30
+        shell: powershell
+        env:
+          SPHINXBUILD_HTML_AND_PDF_WORKFLOW: '1'
+        run: |
+          .venv\Scripts\Activate.ps1
+          . .\doc\make.bat pdf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload PDF documentation artifact
+        if: inputs.build_pdf
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: documentation-pdf
+          path: doc/_build/latex/pyaedt-examples.pdf
+          if-no-files-found: error
+          retention-days: 7

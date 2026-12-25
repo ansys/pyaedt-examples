@@ -40,14 +40,22 @@ clean: .install-deps
 html: .install-deps
 	@echo "Building HTML pages with running examples."
 	# @$(SPHINXBUILD) -M linkcheck "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(LINKCHECKOPTS) $(O)
-	@$(SPHINXBUILD) -M html "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+	@status=0; $(SPHINXBUILD) -M html "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O) || status=$$?; \
+	if [ "$${SPHINXBUILD_HTML_AND_PDF_WORKFLOW:-0}" != "1" ]; then \
+		rm -rf "$(BUILDDIR)/doctrees" || exit $$?; \
+	fi; \
+	exit $$status
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)."
 
 # Build pdf docs.
 pdf: .install-deps
 	@echo "Building PDF pages."
-	@$(SPHINXBUILD) -M latex "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+	@status=0; $(SPHINXBUILD) -M latex "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O) || status=$$?; \
+	if [ "$${SPHINXBUILD_HTML_AND_PDF_WORKFLOW:-0}" != "1" ]; then \
+		rm -rf "$(BUILDDIR)/doctrees" || exit $$?; \
+	fi; \
+	exit $$status
 	cd $(BUILDDIR)/latex && latexmk -r latexmkrc -pdf *.tex -interaction=nonstopmode || true
 	(test -f $(BUILDDIR)/latex/pyaedt-examples.pdf && echo pdf exists) || exit 1
 	@echo "Build finished. The PDF pages are in $(BUILDDIR)."

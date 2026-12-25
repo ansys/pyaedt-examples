@@ -2,6 +2,7 @@ Examples
 ========
 
 **Useful links**:
+
 `Installation <https://aedt.docs.pyansys.com/version/stable/Getting_started/Installation.html>`_ |
 `Source repository <https://github.com/ansys/pyaedt-examples>`_ |
 `Issues <https://github.com/ansys/pyaedt-examples/issues>`_
@@ -103,7 +104,7 @@ This repository contains end-to-end embedding examples that demonstrate how to u
 
       PyEDB related examples to workflows and file management.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      examples/index
+   examples/index

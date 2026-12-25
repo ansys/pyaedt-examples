@@ -26,7 +26,7 @@ from ansys.aedt.core.visualization.post.compliance import VirtualCompliance
 
 # ## Define constants
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NUM_CORES = 4
 NG_MODE = False  # Open AEDT UI when it is launched.
 
@@ -56,11 +56,11 @@ h3d = ansys.aedt.core.Hfss3dLayout(project=project_path, version=AEDT_VERSION, n
 h3d.remove_all_unused_definitions()
 h3d.edit_cosim_options(simulate_missing_solution=False)
 h3d.setups[0].sweeps[0].props["EnforcePassivity"] = True
-h3d.setups[0].sweeps[0].props["Sweeps"]["Data"] = "LIN 0MHz 70GHz 0.1GHz"
-h3d.setups[0].sweeps[0].props["EnforceCausality"] = True
+h3d.setups[0].sweeps[0].props["Sweeps"]["Data"] = "LIN 0MHz 70GHz 0.5GHz"
+h3d.setups[0].sweeps[0].props["EnforceCausality"] = False
+h3d.setups[0].sweeps[0].props["RelativeSError"] = 0.9
 h3d.setups[0].sweeps[0].update()
 h3d.analyze(cores=NUM_CORES)
-h3d = ansys.aedt.core.Hfss3dLayout()
 touchstone_path = h3d.export_touchstone()
 
 # ## Create LNA project

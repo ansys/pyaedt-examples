@@ -110,17 +110,15 @@ These examples use PyAEDT to show signal integrity examples.
 
       This example shows how to generate a compliance report in PyAEDT using the VirtualCompliance class.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      com_analysis
-      pre_layout
-      pre_layout_parametrized
-      ami
-      circuit_transient
+   com_analysis
+   ami
+   circuit_transient
 
-      ../../../aedt_general/modeler/circuit_schematic
-      ../../../aedt_general/modeler/netlist_to_schematic
-      ../../emc/subcircuit
-      ../../../aedt_general/report/touchstone_file
-      ../../../aedt_general/report/virtual_compliance
+   ../../../aedt_general/modeler/circuit_schematic
+   ../../../aedt_general/modeler/netlist_to_schematic
+   ../../emc/subcircuit
+   ../../../aedt_general/report/touchstone_file
+   ../../../aedt_general/report/virtual_compliance

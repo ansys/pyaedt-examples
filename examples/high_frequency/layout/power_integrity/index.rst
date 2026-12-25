@@ -86,14 +86,12 @@ These examples use PyAEDT to show power integrity examples.
       This example shows how to use objects in a Touchstone file without opening AEDT.
 
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      power_integrity
-      dcir
-      dcir_q3d
-      ac_q3d
-      ../../../aedt_general/modeler/circuit_schematic
-      ../../../aedt_general/modeler/netlist_to_schematic
-      ../../../aedt_general/report/touchstone_file
-      ../../../edb/legacy_standalone/differential_vias
+   dcir_q3d
+   ac_q3d
+   ../../../aedt_general/modeler/circuit_schematic
+   ../../../aedt_general/modeler/netlist_to_schematic
+   ../../../aedt_general/report/touchstone_file
+   ../../../edb/legacy_standalone/differential_vias

@@ -20,7 +20,7 @@ from ansys.aedt.core.examples.downloads import download_file
 # ### Define constants
 # Constants help ensure consistency and avoid repetition throughout the example.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NG_MODE = False  # Open AEDT UI when it is launched.
 
 # ### Create temporary directory
@@ -213,8 +213,8 @@ hfss.analyze()
 # method ``get_traces_for_plot()`` is helpful to retrieve the names of valid
 # traces to use for plotting.
 #
-# We'll plot imaginary impedance,  $ \Im (Z_{i,j}) $
-# where $ i $, and $ j $ indices correspond to the two
+# We'll plot imaginary impedance, $\Im(Z_{i,j})$
+# where $i$ and $j$ indices correspond to the two
 # linear polarization states.
 
 plot_data = hfss.get_traces_for_plot(category="im(Z")

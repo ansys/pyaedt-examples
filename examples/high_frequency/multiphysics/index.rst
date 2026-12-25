@@ -105,14 +105,13 @@ These examples use PyAEDT to show some multiphysics applications.
       analysis on a well know problem of microwave oven.
 
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      mri
-      hfss_mechanical
-      ../../electrothermal/ecad_import
-      ../../electrothermal/coaxial_hfss_icepak
-      ../../electrothermal/electrothermal
-      ../../electrothermal/icepak_circuit_hfss_coupling
-      oven
-
+   mri
+   hfss_mechanical
+   ../../electrothermal/ecad_import
+   ../../electrothermal/coaxial_hfss_icepak
+   ../../electrothermal/electrothermal
+   ../../electrothermal/icepak_circuit_hfss_coupling
+   microwave_oven

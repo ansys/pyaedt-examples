@@ -32,8 +32,8 @@ These examples use PyAEDT to show some T.E.A.M. applications.
       This example uses PyAEDT to set up the TEAM 3 bath plate problem and solve it using the Maxwell 3D eddy current solver.
 
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      asymmetric_conductor
-      bath_plate
+   asymmetric_conductor
+   bath_plate

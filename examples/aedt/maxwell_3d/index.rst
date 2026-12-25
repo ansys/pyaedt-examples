@@ -117,7 +117,7 @@ These examples use PyAEDT to show Maxwell 3D capabilities.
       :link: ../../low_frequency/magnetic/3d_magsta_rotational_actuator
       :link-type: doc
 
-      .. image:: ../../low_frequency/magnetic/static/3d_magsta_rotational_actuator.png
+      .. image:: ../../low_frequency/magnetic/_static/3d_magsta_rotational_actuator.png
          :alt: Maxwell general
          :width: 250px
          :height: 200px
@@ -126,16 +126,15 @@ These examples use PyAEDT to show Maxwell 3D capabilities.
       This example demonstrates the use of the magnetostatic solver to model a rotational actuator.
       Furthermore, it shows how the inductance matrix can be retrieved and the field solution plotted.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      ../../low_frequency/general/dc_analysis
-      ../../low_frequency/general/field_export
-      ../../low_frequency/magnetic/choke
-      ../../low_frequency/motor/aedt_motor/magnet_segmentation
-      ../../low_frequency/motor/aedt_motor/transformer
-      ../../low_frequency/multiphysics/maxwell_icepak
-      ../../low_frequency/team_problem/asymmetric_conductor
-      ../../low_frequency/team_problem/bath_plate
-      ../../low_frequency/magnetic/3d_magsta_rotational_actuator
-
+   ../../low_frequency/general/dc_analysis
+   ../../low_frequency/general/field_export
+   ../../low_frequency/magnetic/choke
+   ../../low_frequency/motor/aedt_motor/magnet_segmentation
+   ../../low_frequency/motor/aedt_motor/transformer
+   ../../low_frequency/multiphysics/maxwell_icepak
+   ../../low_frequency/team_problem/asymmetric_conductor
+   ../../low_frequency/team_problem/bath_plate
+   ../../low_frequency/magnetic/3d_magsta_rotational_actuator

@@ -107,7 +107,7 @@ These examples use PyAEDT to show some radio frequency and millimeter wave appli
       :link: ../emc/eigenmode
       :link-type: doc
 
-      .. image:: ../emc/_static/eigenmode.png
+      .. image:: ../emc/_static/eigenmode/eigenmode_chassis.png
          :alt: Eigenmode
          :width: 250px
          :height: 200px
@@ -141,15 +141,16 @@ These examples use PyAEDT to show some radio frequency and millimeter wave appli
 
       These examples use PyAEDT to show some general capabilities of EMIT for RF interference.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      iris_filter
-      spiral
-      coplanar_waveguide
-      stripline
-      lumped_element
-      ../emc/flex_cable
-      ../emc/eigenmode
-      ../antenna/fss_unitcell
-      ../antenna/interferences/index
+   iris_filter
+   spiral
+   coplanar_waveguide
+   stripline
+   lumped_element
+   distributed_filter
+   ../emc/flex_cable
+   ../emc/eigenmode
+   ../antenna/fss_unitcell
+   ../antenna/interferences/index

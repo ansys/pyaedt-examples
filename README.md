@@ -2,6 +2,19 @@
 
 This repository holds examples for PyAEDT.
 
+## Manual documentation builds
+
+Use **Actions > Manual documentation build > Run workflow** and select the
+repository branch or tag to build. The workflow creates an HTML artifact and,
+optionally, a PDF artifact; it does not deploy either artifact. PDF generation
+has a 30-minute timeout, and the HTML artifact is uploaded first.
+
+Leave the PyAEDT and PyEDB inputs blank to use the locked versions. To override
+either version, enter a PyPI version such as `1.0.0` or a Git branch, tag, or
+commit using the `git:` prefix, for example `git:main` or `git:v1.0.0`. When
+an override is used, documentation dependencies are resolved again while any
+unspecified PyAEDT or PyEDB version remains locked.
+
 ## Guidelines for contribution
 
 The following guidelines help ensure that the examples are consistent, easy to read and maintain:

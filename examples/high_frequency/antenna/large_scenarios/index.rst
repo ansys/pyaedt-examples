@@ -70,11 +70,11 @@ These examples use PyAEDT to show some general capabilities of HFSS SBR+ for lar
       This example shows how to perform a convergence study on SBR+ setup parameters to ensure accurate RCS results.
 
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      city
-      doppler
-      reflector
-      time_domain
-      sbr_convergence
+   city
+   doppler
+   reflector
+   time_domain
+   sbr_convergence

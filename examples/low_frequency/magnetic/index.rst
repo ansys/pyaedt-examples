@@ -100,13 +100,13 @@ These examples use PyAEDT to show some magnetics applications.
 
       Different configurations of a magnet-collector system to study the magnetic behavior of the system.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      transient_winding
-      choke
-      magneto_motive_line
-      lorentz_actuator
-      2d_axi_magnetostatic_actuator
-      3d_magsta_rotational_actuator
-      magnet_collector
+   transient_winding
+   choke
+   magneto_motive_line
+   lorentz_actuator
+   2d_axi_magnetostatic_actuator
+   3d_magsta_rotational_actuator
+   magnet_collector
