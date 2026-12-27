@@ -84,12 +84,12 @@ These end-to-end examples show how to use PyAEDT for high-frequency applications
 
       These examples use PyAEDT to show some report capabilities.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      antenna/index
-      radiofrequency_mmwave/index
-      layout/index
-      emc/index
-      multiphysics/index
-      ../aedt_general/report/index
+   antenna/index
+   radiofrequency_mmwave/index
+   layout/index
+   emc/index
+   multiphysics/index
+   ../aedt_general/report/index

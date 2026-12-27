@@ -31,7 +31,7 @@ from ansys.aedt.core.examples.downloads import download_file
 
 # Define constants.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NG_MODE = False  # Open AEDT UI when it is launched.
 JSON_FILENAME = "config_power_cable.json"
 

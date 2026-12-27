@@ -60,10 +60,10 @@ These examples use PyAEDT to show some Twin Builder applications.
       The example focuses on the post-processing of the simulation results to study how the parametric sweep affects the circuit response.
 
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      static_rom
-      dynamic_rom
-      lti_rom_sml
-      rlc_filter
+   static_rom
+   dynamic_rom
+   lti_rom_sml
+   rlc_filter

@@ -58,7 +58,7 @@ These examples use PyAEDT to show some antenna applications.
 
    .. grid-item-card:: 5G Antenna Layout Component
       :padding: 2 2 2 2
-      :link: 5G_antenna_parametrics
+      :link: antenna_parametrics_5G
       :link-type: doc
 
       .. image:: _static/patch_edb.png
@@ -108,14 +108,14 @@ These examples use PyAEDT to show some antenna applications.
 
       These examples use PyAEDT to show some general capabilities of EMIT for RF interference.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      dipole
-      array
-      patch
-      fss_unitcell
-      ../../aedt_general/modeler/circuit_schematic
-      large_scenarios/index
-      interferences/index
-      5G_antenna_parametrics
+   dipole
+   array
+   patch
+   fss_unitcell
+   ../../aedt_general/modeler/circuit_schematic
+   large_scenarios/index
+   interferences/index
+   antenna_parametrics_5G

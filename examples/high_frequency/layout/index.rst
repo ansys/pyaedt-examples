@@ -59,10 +59,10 @@ These examples use PyAEDT to show some layout applications.
       Provides HFSS 3D Layout GUI modification examples.
 
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      power_integrity/index
-      signal_integrity/index
-      ../../edb/index
-      gui_manipulation
+   power_integrity/index
+   signal_integrity/index
+   ../../edb/index
+   gui_manipulation

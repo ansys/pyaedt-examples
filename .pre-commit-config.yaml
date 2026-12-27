@@ -2,7 +2,7 @@ exclude: "(?x)(\n    doc/source/conf.py\n)\n"
 repos:
 
 - repo: https://github.com/psf/black
-  rev: 258e7dbf348bc23cb70b8cdf693481c04634ebcc  # frozen: 26.10.1
+  rev: d90b523343f036139c25bec90a5f3cc13945b33f  # frozen: 26.12.0
   hooks:
     - id: black
       args:
@@ -44,7 +44,7 @@ repos:
     - id: trailing-whitespace
 
 - repo: https://github.com/ansys/pre-commit-hooks
-  rev: 5040e1fffc2867225e12b55a15e11d207663f1a6  # frozen: v0.8.4
+  rev: 096d4a2ef2adf0a1613adad22cea9bcb0c4ec21f  # frozen: v0.8.5
   hooks:
   - id: add-license-headers
     args:

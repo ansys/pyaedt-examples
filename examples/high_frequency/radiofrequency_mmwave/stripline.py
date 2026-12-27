@@ -21,7 +21,7 @@ from ansys.aedt.core.generic.constants import MatrixOperationsQ2D
 
 # Define constants.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NUM_CORES = 4
 
 

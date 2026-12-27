@@ -7,7 +7,7 @@
 * @SMoraisAnsys @maxcapodi78 @Samuelopez-ansys @gmalinve @Devin-Crawford @eblanco-ansys
 
 # Owners for low frequency examples
-/examples/low_frequency/ @jvela018 @nunesanderson @gmalinve
+/examples/low_frequency/ @jvela018 @gmalinve @Samuelopez-ansys
 
 # Owners for EMIT examples
-/examples/high_frequency/antenna/interferences/ @jsalant22 @myoung301 @mcoleman-ansys
+/examples/high_frequency/antenna/interferences/ @jsalant22 @myoung301 @mcoleman-ansys @Samuelopez-ansys

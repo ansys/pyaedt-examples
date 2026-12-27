@@ -86,12 +86,12 @@ These examples use PyAEDT to show some motor applications in AEDT.
       This example uses PyAEDT to create a RMxprt project and export it to Maxwell 2D.
 
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      pm_synchronous
-      magnet_segmentation
-      ipm_optimization
-      transformer
-      transformer_inductance
-      rmxpert
+   pm_synchronous
+   magnet_segmentation
+   ipm_optimization
+   transformer
+   transformer_inductance
+   rmxpert
