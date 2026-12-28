@@ -8,13 +8,13 @@ on:
       - "*"
     branches:
       - "main"
-  schedule: # UTC at 0300
-    - cron: "0 3 * * *"
+  schedule:
+    - cron: "01 23 * * *" # 00:01 in Paris during standard time (01:01 during daylight saving time)
 
 env:
   ANSYSLMD_LICENSE_FILE: ${{ format('1055@{0}', secrets.LICENSE_SERVER) }}
   DOCUMENTATION_CNAME: 'examples.aedt.docs.pyansys.com'
-  MAIN_PYTHON_VERSION: '3.10'
+  MAIN_PYTHON_VERSION: '3.13'
   ON_CI: True
   PYAEDT_NON_GRAPHICAL: '1'
   # To keep as it impacts pyaedt behavior
@@ -110,7 +110,7 @@ jobs:
 
       - name: Install uv
         if: steps.changes.outputs.dependency_changes == 'true'
-        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
           prune-cache: true
@@ -119,7 +119,7 @@ jobs:
         if: steps.changes.outputs.dependency_changes == 'true'
         env:
           PYTHON_VERSION: ${{ env.MAIN_PYTHON_VERSION }}
-        run: uv pip compile requirements/requirements_doc.txt -o requirements/requirements_doc_uv.lock --python-version "$PYTHON_VERSION"
+        run: uv pip compile requirements/requirements_doc.txt -o requirements/requirements_doc_uv.lock --python-version "$PYTHON_VERSION" --upgrade-package certifi
 
       - name: Commit updated lock file
         if: steps.changes.outputs.dependency_changes == 'true'
@@ -141,12 +141,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: ansys/actions/check-actions-security@7e89e00c5619374a1da8c2e876309d8b15ff0559 # v11.0.3
+      - uses: ansys/actions/check-actions-security@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
         with:
           generate-summary: true
           token: ${{ secrets.GITHUB_TOKEN }}
           auditing-level: 'high'
-          
+
   doc-style:
     name: Documentation style
     runs-on: ubuntu-latest
@@ -154,9 +154,10 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: ansys/actions/doc-style@7e89e00c5619374a1da8c2e876309d8b15ff0559 # v11.0.3
+      - uses: ansys/actions/doc-style@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          use-python-cache: false
 
 
 
@@ -167,6 +168,7 @@ jobs:
   doc-build:
     name: Build documentation
     runs-on: [self-hosted, Windows, pyaedt-examples]
+    timeout-minutes: 480
     needs: [block-pyansys-ci-bot]
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -175,28 +177,44 @@ jobs:
           persist-credentials: false
 
       - name: Set up headless display
-        uses: pyvista/setup-headless-display-action@c103a2ff45650d38cb71684b5dc6cdfeb9442c79 # v5.1.0
+        uses: pyvista/setup-headless-display-action@10e6efb97af3cd1523828f0e22c39f0e4567f3e4 # v5.2.0
 
-      - name: Get new/modified examples files (only for PRs)
+      - name: Check new/modified examples and dependency files (only for PRs)
         if: github.ref_name != 'main'
         shell: powershell
         run: |
           $changed = git diff --name-only origin/main...HEAD -- examples/
           $changed = $changed | ForEach-Object { $_.Replace('\', '/') }
+          $changed_requirements = git diff --name-only origin/main...HEAD -- requirements/ |
+            Where-Object { $_ -match '(^|/)requirements_[^/]*\.txt$' }
 
           Write-Output "New/Modified files:"
           $changed | ForEach-Object { Write-Output "- $_" }
-
-          $changed_formatted = $changed -join ","
+          # NOTE: Ugly patch to ensure that all runnable examples are checked when requirements
+          # files are modified. This should be updated later on to not have this awkward solution.
+          if ($changed_requirements) {
+            Write-Output "Dependency files changed; run all examples (except static exclusions):"
+            # An empty filter enables all examples in the Sphinx configuration.
+            $changed_formatted = ""
+          } else {
+            $changed_formatted = $changed -join ","
+          }
           Add-Content -Path $env:GITHUB_ENV -Value "ON_CI_CHANGED_EXAMPLES=$changed_formatted"
 
       - name: Set up Python ${{ env.MAIN_PYTHON_VERSION }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
 
+      # Bootstrap from the PSF-published wheel and hash: an index-based upgrade
+      # would still rely on the old pip's compromised CA bundle.
+      - name: "Bootstrap pip with a safe certificate bundle"
+        shell: bash
+        run: |
+          python -m pip --disable-pip-version-check install --no-cache-dir --force-reinstall "pip @ https://files.pythonhosted.org/packages/3f/06/3e4420302363fbb71be3c7f35ce042f54bfca330e3e66b3a2e3c4cca579f/pip-26.2.2-py3-none-any.whl#sha256=fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70"
+
       - name: Set up uv
-        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
           prune-cache: true
@@ -208,20 +226,19 @@ jobs:
 
       - name: Install project and documentation dependencies
         run: |
-          uv venv
+          uv venv --python "$env:MAIN_PYTHON_VERSION"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           uv pip install -r requirements/requirements_doc_uv.lock
 
-      # Use environment variable speed up build for PDF pages
       - name: Create HTML documentation
         env:
-          SPHINXBUILD_HTML_AND_PDF_WORKFLOW: "1"
           ON_CI_CHANGED_EXAMPLES: ${{ env.ON_CI_CHANGED_EXAMPLES }}
         run: |
           .venv\Scripts\Activate.ps1
           . .\doc\make.bat html --color -T -W
           if ($LASTEXITCODE -ne 0) {
             Write-Output "HTML build failed, see the logs and look for:"
-            Write-Output "- an exception being raised in a Juptyer notebook;"
+            Write-Output "- an exception being raised in a Jupyter notebook;"
             Write-Output "- the latest line of the form reading sources... [ XX%] examples/..."
             echo "::error::HTML build failed, check for exceptions in Jupyter notebooks or incomplete source reads."
             exit 1
@@ -236,23 +253,6 @@ jobs:
           path: doc/_build/html
           retention-days: 7
 
-      # Use environment variable to remove the doctree after the build of PDF pages
-      # Keeping doctree could cause an issue, see https://github.com/ansys/pyaedt/pull/3844/files
-      - name: Create PDF documentation
-        env:
-          SPHINXBUILD_HTML_AND_PDF_WORKFLOW: "1"
-          ON_CI_CHANGED_EXAMPLES: ${{ env.ON_CI_CHANGED_EXAMPLES }}
-        run: |
-          .venv\Scripts\Activate.ps1
-          . .\doc\make.bat pdf
-
-      - name: Upload PDF documentation artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: documentation-pdf
-          path: doc/_build/latex
-          retention-days: 7
-
   doc-deploy-pr:
     name: Deploy PR documentation
     if: contains(github.event.pull_request.labels.*.name, 'deploy-pr-doc')
@@ -262,7 +262,7 @@ jobs:
       contents: write # Needed to update files on the gh-pages branch
       pull-requests: write # Needed to create deployment comments on PRs
     steps:
-      - uses: ansys/actions/doc-deploy-pr@7e89e00c5619374a1da8c2e876309d8b15ff0559 # v11.0.3
+      - uses: ansys/actions/doc-deploy-pr@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
         with:
           bot-user: ${{ secrets.PYANSYS_CI_BOT_USERNAME }}
           bot-email: ${{ secrets.PYANSYS_CI_BOT_EMAIL }}
@@ -279,7 +279,7 @@ jobs:
       contents: write # Needed to update files on the gh-pages branch
     steps:
       - name: Deploy the documentation
-        uses: ansys/actions/doc-deploy-dev@7e89e00c5619374a1da8c2e876309d8b15ff0559 # v11.0.3
+        uses: ansys/actions/doc-deploy-dev@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
         with:
           cname: ${{ env.DOCUMENTATION_CNAME }}
           token: ${{ secrets.GITHUB_TOKEN }}

@@ -18,7 +18,7 @@ from pyedb import Edb
 
 # Define constants.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NG_MODE = False
 
 

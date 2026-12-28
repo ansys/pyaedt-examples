@@ -50,7 +50,6 @@ run simulations in Ansys Electronics Desktop.
 .. toctree::
    :hidden:
 
-   pcb_signal_integrity
    use_configuration/index
    legacy_standalone/edb_to_ipc2581
    legacy_standalone/gds_workflow

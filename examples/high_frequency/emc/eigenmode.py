@@ -38,7 +38,7 @@ from ansys.aedt.core.examples.downloads import download_file
 # ### Define constants
 # Constants help ensure consistency and avoid repetition throughout the example.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NUM_CORES = 4
 NG_MODE = False  # Open AEDT UI when it is launched.
 
@@ -51,7 +51,7 @@ NG_MODE = False  # Open AEDT UI when it is launched.
 
 temp_folder = tempfile.TemporaryDirectory(suffix=".ansys")
 
-# # Model Preparation
+# ## Model Preparation
 #
 # ### Download the model
 #
@@ -87,6 +87,7 @@ hfss.desktop_class.logger.log_on_stdout = False
 # The workflow used to retrieve solution data from
 # HFSS is comprised of the following steps
 # and corresponding method calls:
+#
 # | Step | Description | Method |
 # |---|---|---|
 # | 1. | Retrieve a list of all available<br>solution "categories".| ``hfss.post.avilable_report_quantities()`` |

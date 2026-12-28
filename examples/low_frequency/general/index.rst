@@ -147,17 +147,30 @@ These examples use PyAEDT to show some general applications.
       This example uses PyAEDT to create a 2D model of subsea power cable construction for floating
       offshore applications. Design variables and material properties are imported from a json configuration file.
 
-   .. toctree::
-      :hidden:
+   .. grid-item-card:: Twin builder
+      :padding: 2 2 2 2
+      :link: twin_builder/index
+      :link-type: doc
 
-      control_program
-      resistance
-      eddy_current
-      electrostatic
-      external_circuit
-      dc_analysis
-      field_export
-      twin_builder/index
-      maxwell_3_phase_cable
-      maxwell_2d_inception_voltage
-      cable_float
+      .. image:: twin_builder/_static/static_rom.png
+         :alt: Twinbuilder
+         :width: 250px
+         :height: 200px
+         :align: center
+
+      Twin builder examples.
+
+.. toctree::
+   :hidden:
+
+   control_program
+   resistance
+   eddy_current
+   electrostatic
+   external_circuit
+   dc_analysis
+   field_export
+   twin_builder/index
+   maxwell_3_phase_cable
+   maxwell_2d_inception_voltage
+   cable_float

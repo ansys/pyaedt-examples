@@ -45,9 +45,9 @@ These examples use PyAEDT to show miscellaneous capabilities.
       This example shows how to use PyAEDT to use the FilterSolutions module to design and visualize the frequency
       response of a band-pass Butterworth filter.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      ../../aedt_general/report/touchstone_file
-      ../../high_frequency/layout/signal_integrity/com_analysis
-      ../../high_frequency/radiofrequency_mmwave/lumped_element
+   ../../aedt_general/report/touchstone_file
+   ../../high_frequency/layout/signal_integrity/com_analysis
+   ../../high_frequency/radiofrequency_mmwave/lumped_element

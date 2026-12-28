@@ -18,6 +18,19 @@ These examples use PyAEDT to show some motor applications in AEDT.
 
       This example shows how to use PyAEDT to create a Maxwell 2D transient analysis for an interior permanent magnet (PM) electric motor.
 
+   .. grid-item-card:: PWM losses in a permanent magnet machine
+      :padding: 2 2 2 2
+      :link: motor_pwm_workflow
+      :link-type: doc
+
+      .. image:: _static/motor_pwm_workflow/model.png
+         :alt: Permanent magnet motor model
+         :width: 250px
+         :height: 200px
+         :align: center
+
+      This example uses PyAEDT and Maxwell 2D to calculate PWM losses in an interior permanent magnet motor.
+
    .. grid-item-card:: Magnet segmentation
       :padding: 2 2 2 2
       :link: magnet_segmentation
@@ -86,12 +99,13 @@ These examples use PyAEDT to show some motor applications in AEDT.
       This example uses PyAEDT to create a RMxprt project and export it to Maxwell 2D.
 
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      pm_synchronous
-      magnet_segmentation
-      ipm_optimization
-      transformer
-      transformer_inductance
-      rmxpert
+   pm_synchronous
+   motor_pwm_workflow
+   magnet_segmentation
+   ipm_optimization
+   transformer
+   transformer_inductance
+   rmxpert

@@ -31,8 +31,8 @@ These examples use PyAEDT to show EMIT capabilities.
 
       This example shows how to link an HFSS design to EMIT and model RF interference among various components.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      ../../high_frequency/antenna/interferences/antenna
-      ../../high_frequency/antenna/interferences/hfss_emit
+   ../../high_frequency/antenna/interferences/antenna
+   ../../high_frequency/antenna/interferences/hfss_emit

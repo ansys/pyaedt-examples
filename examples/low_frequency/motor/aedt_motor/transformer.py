@@ -22,7 +22,7 @@ from ansys.aedt.core.generic.file_utils import read_csv_pandas
 
 # Define constants.
 
-AEDT_VERSION = "2026.1"
+AEDT_VERSION = "2027.1"
 NG_MODE = False
 
 # ## Create temporary directory
