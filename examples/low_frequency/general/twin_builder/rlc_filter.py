@@ -81,22 +81,7 @@ setup = tb.create_setup(setup_type="TwinbuilderTR", name="TR")
 # Change setup properties to specify the stop time, minimum time step, and maximum time step.
 # In the order: Stop Time, Min time step, Max time step.
 
-setup.props["TransientData"][0] = "10ms"
-setup.props["TransientData"][1] = "1us"
-setup.props["TransientData"][2] = "20us"
-setup.update()
-
-# Save and close the project to ensure that all changes are written to disk.
-# Reopen the project to ensure that the changes are reflected in the current session.
-
-tb.close_project(save=True)
-tb = ansys.aedt.core.TwinBuilder(
-    project=project_path,
-    design=TB_DESIGN_NAME,
-    version=AEDT_VERSION,
-    non_graphical=NG_MODE,
-    new_desktop=True,
-)
+setup.props["TransientData"] = ["10ms", "1us", "20us", False, ""]
 
 # ## Parametric sweep
 #
@@ -127,7 +112,7 @@ sweep.add_variation(
 
 # Analyze parametric sweep
 
-sweep.analyze()
+sweep.analyze(cores=NUM_CORES)
 
 # ## Post-processing
 #
