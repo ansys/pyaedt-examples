@@ -138,6 +138,19 @@ These examples use PyAEDT to show Maxwell 2D capabilities.
 
       This example shows how to use PyAEDT to create a Maxwell 2D transient analysis for an interior permanent magnet (PM) electric motor.
 
+   .. grid-item-card:: PWM losses in a permanent magnet machine
+      :padding: 2 2 2 2
+      :link: ../../low_frequency/motor/aedt_motor/motor_pwm_workflow
+      :link-type: doc
+
+      .. image:: ../../low_frequency/motor/aedt_motor/_static/motor_pwm_workflow/model.png
+         :alt: Permanent magnet motor model
+         :width: 250px
+         :height: 200px
+         :align: center
+
+      This example uses PyAEDT and Maxwell 2D to calculate PWM losses in an interior permanent magnet motor.
+
    .. grid-item-card:: Motor creation and export
       :padding: 2 2 2 2
       :link: ../../low_frequency/motor/aedt_motor/rmxpert
@@ -191,5 +204,6 @@ These examples use PyAEDT to show Maxwell 2D capabilities.
    ../../low_frequency/magnetic/lorentz_actuator
    ../../low_frequency/magnetic/2d_axi_magnetostatic_actuator
    ../../low_frequency/motor/aedt_motor/pm_synchronous
+   ../../low_frequency/motor/aedt_motor/motor_pwm_workflow
    ../../low_frequency/motor/aedt_motor/rmxpert
    ../../low_frequency/motor/aedt_motor/transformer_inductance
