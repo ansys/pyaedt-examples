@@ -19,6 +19,7 @@ import time
 import ansys.aedt.core
 from ansys.aedt.core.emit_core.emit_constants import ResultType, TxRxMode
 from ansys.aedt.core.emit_core.nodes.generated import AntennaNode, RadioNode
+from ansys.aedt.core.emit_core.results.interaction_domain import InteractionDomain
 
 # -
 
@@ -94,10 +95,13 @@ if AEDT_VERSION > "2023.1":
 if AEDT_VERSION > "2023.1":
     rx_bands = rev.get_band_names(radio_node=rad2, tx_rx_mode=TxRxMode.RX)
     tx_bands = rev.get_band_names(radio_node=rad3, tx_rx_mode=TxRxMode.TX)
-    domain = aedtapp.results.interaction_domain()
+    if AEDT_VERSION == "2027.1":
+        domain = InteractionDomain(aedtapp)
+    else:
+        domain = aedtapp.results.interaction_domain()
     domain.set_receiver(rad2.name, rx_bands[0], -1)
     domain.set_interferer(rad3.name, tx_bands[0])
-    interaction = rev.run(domain)
+    interaction = rev.get_simulation().run(domain)
     worst = interaction.get_worst_instance(ResultType.EMI)
     if worst.has_valid_values():
         emi = worst.get_value(ResultType.EMI)
