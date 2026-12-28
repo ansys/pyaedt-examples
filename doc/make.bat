@@ -62,13 +62,28 @@ goto end
 :html
 echo "Building HTML pages"
 REM %SPHINXBUILD% -M linkcheck %SOURCEDIR% %BUILDDIR% %SPHINXOPTS% %LINKCHECKOPTS% %O%
-%SPHINXBUILD% -M html %SOURCEDIR% %BUILDDIR% %SPHINXOPTS% %O%
-exit /b %ERRORLEVEL%
+%SPHINXBUILD% -M html %SOURCEDIR% %BUILDDIR% %SPHINXOPTS% %O% %2 %3 %4 %5 %6 %7 %8 %9
+set "SPHINX_EXIT_CODE=%ERRORLEVEL%"
+call :cleanup_doctrees
+if errorlevel 1 exit /b 1
+exit /b %SPHINX_EXIT_CODE%
 
-goto end
+:cleanup_doctrees
+if not "%SPHINXBUILD_HTML_AND_PDF_WORKFLOW%" == "1" if exist "%BUILDDIR%\doctrees" (
+	rmdir /s /q "%BUILDDIR%\doctrees"
+	if exist "%BUILDDIR%\doctrees" (
+		echo Failed to remove %BUILDDIR%\doctrees
+		exit /b 1
+	)
+)
+exit /b 0
 
 :pdf
-%SPHINXBUILD% -M latex %SOURCEDIR% %BUILDDIR% %SPHINXOPTS% %O%
+%SPHINXBUILD% -M latex %SOURCEDIR% %BUILDDIR% %SPHINXOPTS% %O% %2 %3 %4 %5 %6 %7 %8 %9
+set "SPHINX_EXIT_CODE=%ERRORLEVEL%"
+call :cleanup_doctrees
+if errorlevel 1 exit /b 1
+if not "%SPHINX_EXIT_CODE%" == "0" exit /b %SPHINX_EXIT_CODE%
 cd "%BUILDDIR%\latex"
 for %%f in (*.tex) do (
 xelatex "%%f" --interaction=nonstopmode)

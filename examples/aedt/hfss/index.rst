@@ -127,7 +127,7 @@ These examples use PyAEDT to show HFSS capabilities
       :link: ../../high_frequency/emc/eigenmode
       :link-type: doc
 
-      .. image:: ../../high_frequency/emc/_static/eigenmode.png
+      .. image:: ../../high_frequency/emc/_static/eigenmode/eigenmode_chassis.png
          :alt: Eigenmode
          :width: 250px
          :height: 200px
@@ -241,24 +241,24 @@ These examples use PyAEDT to show HFSS capabilities
       This example shows how to couple together HFSS and Icepak to run multiphysics
       analysis on a well know problem of microwave oven.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      ../../high_frequency/antenna/array
-      ../../high_frequency/antenna/dipole
-      ../../high_frequency/antenna/fss_unitcell
-      ../../high_frequency/antenna/patch
-      ../../high_frequency/antenna/large_scenarios/city
-      ../../high_frequency/antenna/large_scenarios/doppler
-      ../../high_frequency/antenna/large_scenarios/reflector
-      ../../high_frequency/antenna/large_scenarios/time_domain
-      ../../high_frequency/emc/choke
-      ../../high_frequency/emc/eigenmode
-      ../../high_frequency/emc/flex_cable.py
-      ../../high_frequency/multiphysics/hfss_mechanical
-      ../../high_frequency/multiphysics/mri
-      ../../high_frequency/radiofrequency_mmwave/iris_filter
-      ../../high_frequency/radiofrequency_mmwave/spiral
-      ../../electrothermal/coaxial_hfss_icepak
-      ../../electrothermal/icepak_circuit_hfss_coupling
-      ../../high_frequency/multiphysics/microwave_oven
+   ../../high_frequency/antenna/array
+   ../../high_frequency/antenna/dipole
+   ../../high_frequency/antenna/fss_unitcell
+   ../../high_frequency/antenna/patch
+   ../../high_frequency/antenna/large_scenarios/city
+   ../../high_frequency/antenna/large_scenarios/doppler
+   ../../high_frequency/antenna/large_scenarios/reflector
+   ../../high_frequency/antenna/large_scenarios/time_domain
+   ../../high_frequency/emc/choke
+   ../../high_frequency/emc/eigenmode
+   ../../high_frequency/emc/flex_cable
+   ../../high_frequency/multiphysics/hfss_mechanical
+   ../../high_frequency/multiphysics/mri
+   ../../high_frequency/radiofrequency_mmwave/iris_filter
+   ../../high_frequency/radiofrequency_mmwave/spiral
+   ../../electrothermal/coaxial_hfss_icepak
+   ../../electrothermal/icepak_circuit_hfss_coupling
+   ../../high_frequency/multiphysics/microwave_oven

@@ -133,7 +133,7 @@ These examples use PyAEDT to show Icepak capabilities.
 
       This example uses PyAEDT to set up a simple Maxwell design consisting of a coil and a ferrite core.
 
-    .. grid-item-card:: HFSS-Icepak microwave oven analysis
+   .. grid-item-card:: HFSS-Icepak microwave oven analysis
       :padding: 2 2 2 2
       :link: ../../high_frequency/multiphysics/microwave_oven
       :link-type: doc
@@ -147,16 +147,16 @@ These examples use PyAEDT to show Icepak capabilities.
       This example shows how to couple together HFSS and Icepak to run multiphysics
       analysis on a well know problem of microwave oven.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      ../../electrothermal/components_csv
-      ../../electrothermal/ecad_import
-      ../../electrothermal/component_3d
-      ../../electrothermal/graphic_card
-      ../../electrothermal/coaxial_hfss_icepak
-      ../../electrothermal/sherlock
-      ../../electrothermal/icepak_circuit_hfss_coupling
-      ../../electrothermal/electrothermal
-      ../../low_frequency/multiphysics/maxwell_icepak
-      ../../high_frequency/multiphysics/microwave_oven
+   ../../electrothermal/components_csv
+   ../../electrothermal/ecad_import
+   ../../electrothermal/component_3d
+   ../../electrothermal/graphic_card
+   ../../electrothermal/coaxial_hfss_icepak
+   ../../electrothermal/sherlock
+   ../../electrothermal/icepak_circuit_hfss_coupling
+   ../../electrothermal/electrothermal
+   ../../low_frequency/multiphysics/maxwell_icepak
+   ../../high_frequency/multiphysics/microwave_oven

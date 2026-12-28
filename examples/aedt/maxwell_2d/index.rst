@@ -117,7 +117,7 @@ These examples use PyAEDT to show Maxwell 2D capabilities.
       :link: ../../low_frequency/magnetic/2d_axi_magnetostatic_actuator
       :link-type: doc
 
-      .. image:: ../../low_frequency/magnetic/2d-axi_magnetostatic_actuator.png
+      .. image:: ../../low_frequency/magnetic/_static/2d-axi_magnetostatic_actuator.png
          :alt: Maxwell general
          :width: 250px
          :height: 200px
@@ -137,6 +137,19 @@ These examples use PyAEDT to show Maxwell 2D capabilities.
          :align: center
 
       This example shows how to use PyAEDT to create a Maxwell 2D transient analysis for an interior permanent magnet (PM) electric motor.
+
+   .. grid-item-card:: PWM losses in a permanent magnet machine
+      :padding: 2 2 2 2
+      :link: ../../low_frequency/motor/aedt_motor/motor_pwm_workflow
+      :link-type: doc
+
+      .. image:: ../../low_frequency/motor/aedt_motor/_static/motor_pwm_workflow/model.png
+         :alt: Permanent magnet motor model
+         :width: 250px
+         :height: 200px
+         :align: center
+
+      This example uses PyAEDT and Maxwell 2D to calculate PWM losses in an interior permanent magnet motor.
 
    .. grid-item-card:: Motor creation and export
       :padding: 2 2 2 2
@@ -177,19 +190,20 @@ These examples use PyAEDT to show Maxwell 2D capabilities.
 
       This example uses PyAEDT to create a 3-phase cable with neutral and solve it using Maxwell 2D AC Magnetic (Eddy Current) solver.
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      ../../low_frequency/general/control_program
-      ../../low_frequency/general/resistance
-      ../../low_frequency/general/eddy_current
-      ../../low_frequency/general/electrostatic
-      ../../low_frequency/general/external_circuit
-      ../../low_frequency/general/maxwell_3_phase_cable
-      ../../low_frequency/magnetic/magneto_motive_line
-      ../../low_frequency/magnetic/transient_winding
-      ../../low_frequency/magnetic/lorentz_actuator
-      ../../low_frequency/magnetic/2d_axi_magnetostatic_actuator
-      ../../low_frequency/motor/aedt_motor/pm_synchronous
-      ../../low_frequency/motor/aedt_motor/rmxpert
-      ../../low_frequency/motor/aedt_motor/transformer_inductance
+   ../../low_frequency/general/control_program
+   ../../low_frequency/general/resistance
+   ../../low_frequency/general/eddy_current
+   ../../low_frequency/general/electrostatic
+   ../../low_frequency/general/external_circuit
+   ../../low_frequency/general/maxwell_3_phase_cable
+   ../../low_frequency/magnetic/magneto_motive_line
+   ../../low_frequency/magnetic/transient_winding
+   ../../low_frequency/magnetic/lorentz_actuator
+   ../../low_frequency/magnetic/2d_axi_magnetostatic_actuator
+   ../../low_frequency/motor/aedt_motor/pm_synchronous
+   ../../low_frequency/motor/aedt_motor/motor_pwm_workflow
+   ../../low_frequency/motor/aedt_motor/rmxpert
+   ../../low_frequency/motor/aedt_motor/transformer_inductance

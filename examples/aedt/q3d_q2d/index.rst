@@ -86,14 +86,14 @@ These examples use PyAEDT to show Q3D and 2D Extractor capabilities.
       This example shows how to use PyAEDT to create a differential stripline design in 2D Extractor and run a simulation.
 
 
-   .. toctree::
-      :hidden:
+.. toctree::
+   :hidden:
 
-      ../../high_frequency/emc/armoured_cable
-      ../../high_frequency/emc/busbar
-      ../../high_frequency/layout//power_integrity/dcir_q3d
-      ../../high_frequency/layout/power_integrity/ac_q3d
-      ../../high_frequency/radiofrequency_mmwave/coplanar_waveguide
-      ../../high_frequency/radiofrequency_mmwave/stripline
+   ../../high_frequency/emc/armoured_cable
+   ../../high_frequency/emc/busbar
+   ../../high_frequency/layout//power_integrity/dcir_q3d
+   ../../high_frequency/layout/power_integrity/ac_q3d
+   ../../high_frequency/radiofrequency_mmwave/coplanar_waveguide
+   ../../high_frequency/radiofrequency_mmwave/stripline
 
 

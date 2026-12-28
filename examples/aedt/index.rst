@@ -82,3 +82,17 @@ These examples are groped by AEDT applications.
       :link-type: doc
 
       Miscellaneous examples
+
+.. toctree::
+   :hidden:
+
+   circuit/index
+   emit/index
+   hfss/index
+   hfss_3d_layout/index
+   icepak/index
+   maxwell_2d/index
+   maxwell_3d/index
+   misc/index
+   q3d_q2d/index
+   twin_builder/index
