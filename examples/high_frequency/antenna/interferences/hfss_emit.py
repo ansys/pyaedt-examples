@@ -114,7 +114,7 @@ if AEDT_VERSION > "2023.1":
         domain = aedtapp.results.interaction_domain()
     domain.set_receiver(rad1.name, rx_bands[0], -1)
     domain.set_interferer(rad2.name, tx_bands[0])
-    interaction = rev.run(domain)
+    interaction = rev.get_simulation().run(domain)
     worst = interaction.get_worst_instance(ResultType.EMI)
     if worst.has_valid_values():
         emi = worst.get_value(ResultType.EMI)

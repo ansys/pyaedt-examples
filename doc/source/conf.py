@@ -366,9 +366,6 @@ def convert_examples_into_notebooks(app):
         # GitHub CI/CD Pipeline randomly fails to run field_export.py but it runs locally.
         "field_export.py",
         "component_conversion.py",
-        # GitHub CI/CD Pipeline randomly fails to with Emit API.
-        "antenna.py",
-        "hfss_emit.py",
         # OSMX is currently failing in the CICD
         "city.py",
         # GitHub CI/CD Pipeline fails to run rlc_filter.py in non-graphical mode.
