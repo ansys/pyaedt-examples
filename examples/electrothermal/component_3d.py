@@ -62,15 +62,16 @@ ipk.plot(show=False, output_file=os.path.join(temp_folder.name, "Heatsink.jpg"))
 
 mesh_region = ipk.mesh.assign_mesh_region(assignment=[hs_base.name, hs_fin.name] + hs_fins)
 mesh_region.manual_settings = True
-mesh_region.settings["MaxElementSizeX"] = "5mm"
-mesh_region.settings["MaxElementSizeY"] = "5mm"
-mesh_region.settings["MaxElementSizeZ"] = "1mm"
-mesh_region.settings["MinElementsInGap"] = 4
-mesh_region.settings["MaxLevels"] = 2
-mesh_region.settings["BufferLayers"] = 2
-mesh_region.settings["EnableMLM"] = True
-mesh_region.settings["UniformMeshParametersType"] = "Average"
-mesh_region.update()
+props = mesh_region.props.to_dict()
+props["MaxElementSizeX"] = "5mm"
+props["MaxElementSizeY"] = "5mm"
+props["MaxElementSizeZ"] = "1mm"
+props["MinElementsInGap"] = 4
+props["MaxLevels"] = 2
+props["BufferLayers"] = 2
+props["EnableMLM"] = True
+props["UniformMeshParametersType"] = "Average"
+mesh_region.props = props
 
 # Assign monitor objects.
 
