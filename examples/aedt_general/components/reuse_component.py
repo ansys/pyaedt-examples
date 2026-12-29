@@ -245,7 +245,7 @@ hfss2.assign_radiation_boundary_to_faces(hfss2.modeler["Region"].faces)
 # Once a project is ready to be solved, define the solution setup and parametric analysis.
 
 # +
-setup1 = hfss2.create_setup(RangeStart="60GHz", RangeEnd="80GHz")
+setup1 = hfss2.create_setup()
 optim = hfss2.parametrics.add("w", start_point="0.8mm", end_point="1.2mm", step="0.05mm", variation_type="LinearStep", name="Sweep Patch Width")
 
 if hfss.valid_design:
