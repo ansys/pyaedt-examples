@@ -186,9 +186,9 @@ param = m3d.parametrics.add(
     variation_type="LinearStep",
     name=sweep_name,
 )
-param["SaveFields"] = True
-param["CopyMesh"] = False
-param["SolveWithCopiedMeshOnly"] = True
+param.props["ProdOptiSetupDataV2"]["SaveFields"] = True
+param.props["ProdOptiSetupDataV2"]["CopyMesh"] = False
+param.props["ProdOptiSetupDataV2"]["SolveWithCopiedMeshOnly"] = True
 
 # ### Solve parametric sweep
 #

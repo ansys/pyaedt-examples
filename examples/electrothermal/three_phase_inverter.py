@@ -376,15 +376,16 @@ ipk.assign_em_losses(
 k = list(q3d.design_datasets.keys())[0]
 result = [f"{v / 1000}{q3d.design_datasets[k].xunit}" for v in q3d.design_datasets[k].x]
 
-EM_loss = ipk.boundaries_by_type["EMLoss"][0]
-EM_loss.auto_update = False
-EM_loss.props["ForceSourceToSolve"] = False
-EM_loss.props["PreservePartnerSoln"] = False
-EM_loss.props["Intrinsics"] = ["500MHz"]
-EM_loss.props["Q3DEMLossType"] = "HarmonicLoss"
-EM_loss.props["IntrinsicsHarmonicLoss"] = result
-EM_loss.props["HarmonicLossSweepCoupling"] = False
-EM_loss.update()
+em_loss = ipk.boundaries_by_type["EM Loss"][0]
+em_loss_props = em_loss.props.to_dict()
+
+em_loss_props["ForceSourceToSolve"] = False
+em_loss_props["PreservePartnerSoln"] = False
+em_loss_props["Intrinsics"] = ["500MHz"]
+em_loss_props["Q3DEMLossType"] = "HarmonicLoss"
+em_loss_props["IntrinsicsHarmonicLoss"] = result
+em_loss_props["HarmonicLossSweepCoupling"] = False
+em_loss.props = em_loss_props
 
 # ## Assign stationary wall boundary condition
 #

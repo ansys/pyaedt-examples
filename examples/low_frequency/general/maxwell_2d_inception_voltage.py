@@ -231,8 +231,8 @@ data_folder = Path(download_file(r"pyaedt/maxwell_2d_twisted_pair", local_path=t
 OPT_FILENAME = "ParametricSweep_wire_table_3par.csv"
 param_path = data_folder / OPT_FILENAME
 param_sweep = m2d.parametrics.add_from_file(str(param_path), name=sweep_name_wire)
-param_sweep["SaveFields"] = True
-param_sweep["CopyMesh"] = False
+param_sweep.props["ProdOptiSetupDataV2"]["SaveFields"] = True
+param_sweep.props["ProdOptiSetupDataV2"]["CopyMesh"] = False
 
 # Define Streamer constant corresponding to each Optimetrics sweep point (cannot be defined parametrically)
 

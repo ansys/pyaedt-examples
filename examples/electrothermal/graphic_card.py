@@ -98,33 +98,28 @@ mesh_region = ipk.mesh.assign_mesh_region(assignment=["HEAT_SINK", "CPU"])
 
 # Print the available settings for the mesh region
 
-mesh_region.settings
+mesh_region.props
 
 # Set the mesh region settings to manual and see newly available settings.
 
 mesh_region.manual_settings = True
-mesh_region.settings
+mesh_region.props
 
 # Modify settings and update.
 
-mesh_region.settings["MaxElementSizeX"] = "2mm"
-mesh_region.settings["MaxElementSizeY"] = "2mm"
-mesh_region.settings["MaxElementSizeZ"] = "2mm"
-mesh_region.settings["EnableMLM"] = True
-mesh_region.settings["MaxLevels"] = "2"
-mesh_region.settings["MinElementsInGap"] = 4
-mesh_region.update()
+mesh_region.props["MaxElementSizeX"] = "2mm"
+mesh_region.props["MaxElementSizeY"] = "2mm"
+mesh_region.props["MaxElementSizeZ"] = "2mm"
+mesh_region.props["EnableMLM"] = True
+mesh_region.props["MaxLevels"] = "2"
+mesh_region.props["MinElementsInGap"] = 4
 
 # Modify the slack of the subregion around the objects.
 
-subregion = mesh_region.assignment
-subregion.positive_x_padding = "20mm"
-subregion.positive_y_padding = "5mm"
-subregion.positive_z_padding = "5mm"
-subregion.negative_x_padding = "5mm"
-subregion.negative_y_padding = "5mm"
-subregion.negative_z_padding = "10mm"
-
+subregion_name = mesh_region.assignment[0]
+ipk.modeler.edit_subregion_dimensions(name=subregion_name,
+                                      values=["20mm", "5mm", "5mm", "5mm", "5mm", "10mm"],
+                                      padding_types=6*["Absolute Offset"])
 
 # ## Assign monitors
 #
@@ -220,9 +215,8 @@ merged_df.head()
 
 temperature_quantity = temperature_fs["Quantity"].iloc[0]
 velocity_quantity = speed_data["Quantity"].iloc[0]
-merged_df.rename(
+merged_df = merged_df.rename(
     columns={"Mean_temperature": temperature_quantity, "Mean_speed": velocity_quantity},
-    inplace=True,
 )
 merged_df = merged_df[
     [
