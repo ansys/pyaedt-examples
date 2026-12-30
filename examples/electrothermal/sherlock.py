@@ -69,7 +69,7 @@ ipk.create_pcb_from_3dlayout(component_name="Board", project_name=odb_path, desi
 # The thickness is computed from the ``"Board"`` component. (``"Board1"`` is the
 # instance name of the ``"Board"`` native component and is used to offset the coordinate system.)
 
-bb = ipk.modeler.user_defined_components["Board1"].bounding_box
+bb = ipk.modeler.components["Board"].bounding_box
 stackup_thickness = bb[-1] - bb[2]
 ipk.modeler.create_coordinate_system(origin=[0, 0, stackup_thickness / 2], mode="view", view="XY")
 
@@ -81,7 +81,7 @@ ipk.modeler.delete_objects_containing("pcb", False)
 
 # Modify the air region. Padding values are passed in this order: [+X, -X, +Y, -Y, +Z, -Z]
 
-ipk.mesh.global_mesh_region.global_region.padding_values = [20, 20, 20, 20, 300, 300]
+ipk.modeler.edit_region_dimensions([20, 20, 20, 20, 300, 300])
 
 # ## Assign materials and power dissipation conditions from Sherlock
 #
@@ -107,16 +107,32 @@ ipk.assign_openings(ipk.modeler.get_object_faces("Region"))
 # ## Create simulation setup
 # ### Set global mesh settings
 
-ipk.globalMeshSettings(
-    3,
-    gap_min_elements="1",
-    noOgrids=True,
-    MLM_en=True,
-    MLM_Type="2D",
-    edge_min_elements="2",
-    object="Region",
-)
+mesh_type = 3
+ipk.mesh.global_region.manual_settings = True
+props = ipk.mesh.global_region.props.to_dict()
+props["EnableMLM"] = True
+props["EnforeMLMType"] = "2D"
+props["MinElementsInGap"] = "1"
+props["NoOGrids"] = "2"
+props["MinElementsOnEdge"] = "2"
 
+bounding_box = ipk.modeler.get_model_bounding_box()
+xsize = abs(float(bounding_box[0]) - float(bounding_box[3])) / (15 * mesh_type * mesh_type)
+ysize = abs(float(bounding_box[1]) - float(bounding_box[4])) / (15 * mesh_type * mesh_type)
+zsize = abs(float(bounding_box[2]) - float(bounding_box[5])) / (10 * mesh_type)
+max_size_ratio = 1 + (mesh_type / 2)
+
+props["MaxElementSizeX"] = str(xsize) + ipk.modeler.model_units
+props["MaxElementSizeY"] = str(ysize) + ipk.modeler.model_units
+props["MaxElementSizeZ"] = str(zsize) + ipk.modeler.model_units
+props["MaxSizeRatio"] = str(max_size_ratio)
+
+props["MinGapX"] = str(xsize / 10) + ipk.modeler.model_units
+props["MinGapY"] = str(xsize / 10) + ipk.modeler.model_units
+props["MinGapZ"] = str(xsize / 10) + ipk.modeler.model_units
+props["Objects"] = ["Region"]
+
+ipk.mesh.global_region.props = props
 
 # ### Add postprocessing object
 # Create the point monitor.
