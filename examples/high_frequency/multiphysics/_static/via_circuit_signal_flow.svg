@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="title description">
+  <title id="title">Signal flow through the four-terminal PCB via model</title>
+  <desc id="description">A one-volt AC source drives Input 1 of the HFSS via model. Input 2, Output 1, and Output 2 have 50-ohm reference terminations. The signal can be transmitted, coupled, reflected, or dissipated in the via model.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1768ac"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#566575"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1098" height="498" rx="14" fill="#ffffff" stroke="#d7dee5" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172b3a">
+    <text x="550" y="42" text-anchor="middle" font-size="24" font-weight="bold">Single-ended excitation of the PCB via transition</text>
+
+    <rect x="381" y="94" width="338" height="282" rx="12" fill="#edf5fb" stroke="#1768ac" stroke-width="2"/>
+    <text x="550" y="127" text-anchor="middle" font-size="20" font-weight="bold">HFSS dynamic link</text>
+    <text x="550" y="151" text-anchor="middle" font-size="15">Four-terminal via S-parameter model</text>
+
+    <text x="33" y="109" font-size="16" font-weight="bold">AC source</text>
+    <text x="33" y="130" font-size="15">1 V, 0&#176;</text>
+    <text x="33" y="150" font-size="15">at 4.38 GHz</text>
+    <circle cx="76" cy="213" r="28" fill="#ffffff" stroke="#263c4b" stroke-width="2"/>
+    <path d="M 58 213 C 63 200, 68 200, 73 213 S 83 226, 94 213" fill="none" stroke="#263c4b" stroke-width="2"/>
+    <line x1="104" y1="213" x2="381" y2="213" stroke="#263c4b" stroke-width="2"/>
+    <path d="M 208 193 H 340" fill="none" stroke="#1768ac" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <text x="265" y="181" text-anchor="middle" font-size="15" fill="#1768ac">Incident signal</text>
+    <text x="211" y="240" text-anchor="middle" font-size="16" font-weight="bold">Input_1</text>
+    <text x="211" y="261" text-anchor="middle" font-size="14">50 &#937; reference</text>
+    <text x="395" y="200" font-size="14">WavePortIN1_T1</text>
+
+    <line x1="185" y1="314" x2="381" y2="314" stroke="#263c4b" stroke-width="2"/>
+    <rect x="32" y="289" width="153" height="50" rx="6" fill="#f3f5f7" stroke="#566575" stroke-width="2"/>
+    <text x="108" y="310" text-anchor="middle" font-size="15" font-weight="bold">Input_2</text>
+    <text x="108" y="329" text-anchor="middle" font-size="13">50 &#937; termination</text>
+    <text x="395" y="301" font-size="14">WavePortIN1_T2</text>
+
+    <line x1="719" y1="213" x2="893" y2="213" stroke="#263c4b" stroke-width="2"/>
+    <rect x="893" y="188" width="175" height="50" rx="6" fill="#f3f5f7" stroke="#566575" stroke-width="2"/>
+    <text x="980" y="209" text-anchor="middle" font-size="15" font-weight="bold">Output_1</text>
+    <text x="980" y="228" text-anchor="middle" font-size="13">50 &#937; termination</text>
+    <text x="705" y="200" text-anchor="end" font-size="14">WavePortOUT5_T1</text>
+    <path d="M 742 193 H 862" fill="none" stroke="#1768ac" stroke-width="3" marker-end="url(#arrow-blue)"/>
+
+    <line x1="719" y1="314" x2="893" y2="314" stroke="#263c4b" stroke-width="2"/>
+    <rect x="893" y="289" width="175" height="50" rx="6" fill="#f3f5f7" stroke="#566575" stroke-width="2"/>
+    <text x="980" y="310" text-anchor="middle" font-size="15" font-weight="bold">Output_2</text>
+    <text x="980" y="329" text-anchor="middle" font-size="13">50 &#937; termination</text>
+    <text x="705" y="301" text-anchor="end" font-size="14">WavePortOUT5_T2</text>
+
+    <path d="M 487 213 H 608" fill="none" stroke="#1768ac" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <path d="M 482 233 C 530 245, 565 277, 611 293" fill="none" stroke="#566575" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-gray)"/>
+    <text x="550" y="285" text-anchor="middle" font-size="14" fill="#566575">Possible coupling</text>
+    <text x="550" y="352" text-anchor="middle" font-size="14">Reflection and losses are also present</text>
+
+    <text x="550" y="423" text-anchor="middle" font-size="16">Conceptual signal paths; the solved S-parameters determine their magnitudes.</text>
+    <text x="550" y="448" text-anchor="middle" font-size="15">The Circuit source is applied at Input_1, not across the two input terminals.</text>
+  </g>
+</svg>
