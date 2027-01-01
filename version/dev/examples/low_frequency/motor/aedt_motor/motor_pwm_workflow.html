@@ -1,0 +1,2338 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PWM Losses Calculation in a Permanent Magnet Machine &#8212; PyAEDT Examples</title>
+  
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/ansys-sphinx-theme.css?v=e717c1d8" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles\ansys-sphinx-theme.css?v=e717c1d8" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.23/css/jquery.dataTables.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://www.nerdfonts.com/assets/css/webfont.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=9233c59b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/highlight.css?v=500661c4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+
+  <!-- Include desired assets -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  
+
+  
+    <link href="../../../../_static/css/breadcrumbs.css" rel="stylesheet" />
+  
+    <script src="../../../../_static/documentation_options.js?v=e7fb764e"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=49e1bf35"></script>
+    <script src="https://cdn.datatables.net/1.10.23/js/jquery.dataTables.min.js"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/low_frequency/motor/aedt_motor/motor_pwm_workflow';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../../_static/js/download_notebooks.js?v=b947e8ca"></script>
+    <link rel="icon" href="../../../../_static/ansys-favicon.png"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Motor creation and export" href="rmxpert.html" />
+    <link rel="prev" title="PM synchronous motor transient analysis" href="pm_synchronous.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.dev0" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex, follow" />
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+
+<a class="navbar-brand logo" href="https://www.ansys.com/">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/ansys_logo_transparent_black.png" class="logo__image only-light" alt="PyAEDT Examples - Home"/>
+    <img src="../../../../_static/ansys_logo_transparent_white.png" class="logo__image only-dark pst-js-only" alt="PyAEDT Examples - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../index.html" title="PyAEDT Examples home">Home</a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Examples
+  </a>
+</li>
+
+  </ul>
+</nav>
+</div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="search-bar pst-js-only" id="search-bar">
+  <form class="bd-search d-flex align-items-center" action="../../../../search.html" method="get">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" class="form-control" name="q" placeholder="Search the docs ..."
+      aria-label="Search the docs ..." autocomplete="off" autocorrect="off"
+      autocapitalize="off" spellcheck="false" />
+    <span class="search-button__kbd-shortcut">
+      <kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd>
+    </span>
+  </form>
+  
+  <div id="static-search-results" class="static-search-results" style="display:none;" tabindex="0"></div>
+  
+</div></div>
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ansys/pyaedt-examples" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ansys/pyaedt-examples/discussions" title="Support" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa fa-comment fa-fw fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">Support</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+  
+
+  
+
+
+
+
+
+
+
+
+
+<div class="ast-announcement-wrap" role="region" aria-label="Announcement" hidden>
+    <div class="ast-announcement info">
+        <span class="ast-announcement-icon" aria-hidden="true"></span>
+        <span class="ast-announcement-text" id="ast-announcement-text"></span>
+        <!-- djlint:off H021-->
+        <!-- for inline styles -->
+        <a class="ast-announcement-details-btn" id="ast-announcement-details-btn"
+           href=""
+           data-ast-url=""
+           aria-label="View notifications"
+           style="display:none">View</a>
+        <!-- djlint:on -->
+        <!-- djlint:off H023-->
+        <!-- use entity reference for &times; -->
+        <button type="button" class="ast-announcement-close" id="ast-announcement-close" aria-label="Close announcement">&times;</button>
+        <!-- djlint:on -->
+    </div>
+</div>
+
+<!-- Modal overlay -->
+<!-- djlint:off H023-->
+<!-- use entity reference for &times; -->
+<div class="ast-announcement-overlay" id="ast-announcement-overlay" role="dialog" aria-modal="true" aria-label="Announcement details">
+    <div class="ast-announcement-modal info">
+        <div class="ast-announcement-modal-body"
+             data-ast-items='[]'>
+        </div>
+        <button type="button" class="ast-announcement-modal-close" id="ast-announcement-modal-close" aria-label="Close">&times;</button>
+    </div>
+</div>
+<!-- djlint:on -->
+
+<script src="../../../../_static/js/announcement_banner.js"
+        data-base-url="../../../../"></script>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../index.html" title="PyAEDT Examples home">Home</a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Examples
+  </a>
+</li>
+
+  </ul>
+</nav>
+</div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="search-bar pst-js-only" id="search-bar">
+  <form class="bd-search d-flex align-items-center" action="../../../../search.html" method="get">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" class="form-control" name="q" placeholder="Search the docs ..."
+      aria-label="Search the docs ..." autocomplete="off" autocorrect="off"
+      autocapitalize="off" spellcheck="false" />
+    <span class="search-button__kbd-shortcut">
+      <kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd>
+    </span>
+  </form>
+  
+  <div id="static-search-results" class="static-search-results" style="display:none;" tabindex="0"></div>
+  
+</div></div>
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ansys/pyaedt-examples" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ansys/pyaedt-examples/discussions" title="Support" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa fa-comment fa-fw fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">Support</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Examples">
+  <p class="bd-links__title" role="heading" aria-level="1">Examples</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../aedt/index.html">Examples by AEDT application</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../high_frequency/index.html">High frequency</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">Low frequency</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">General</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../index.html">Motor</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="index.html">AEDT Motor</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pm_synchronous.html">PM synchronous motor transient analysis</a></li>
+<li class="toctree-l4 current active"><a class="current reference internal" href="#">PWM Losses Calculation in a Permanent Magnet Machine</a></li>
+<li class="toctree-l4"><a class="reference internal" href="magnet_segmentation.html">Magnet segmentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ipm_optimization.html">Internal permanent magnet e-machine</a></li>
+<li class="toctree-l4"><a class="reference internal" href="transformer.html">Transformer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="transformer_inductance.html">Transformer leakage inductance calculation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="rmxpert.html">Motor creation and export</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../magnetic/index.html">Magnetics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../team_problem/index.html">T.E.A.M.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../multiphysics/index.html">Multiphysics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../aedt_general/report/index.html">Report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrothermal/index.html">Electrothermal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../aedt_general/index.html">Pre-processing and post-processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../edb/index.html">EDB Examples</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+<nav aria-label="Breadcrumb">
+  <ul class="bd-breadcrumbs">
+         
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="https://docs.pyansys.com/" class="nav-link">PyAnsys</a>
+    </li>
+       
+    <li class="breadcrumb-item">
+      <a href="https://aedt.docs.pyansys.com/" class="nav-link">PyAEDT</a>
+    </li>
+     
+    <li class="breadcrumb-item">
+      <a
+        href="../../../../index.html"
+        class="nav-link"
+        aria-label="Home"
+      >
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+     
+    <li class="breadcrumb-item">
+      <a href="../../../index.html" class="nav-link">Examples</a>
+    </li>
+     
+    <li class="breadcrumb-item">
+      <a href="../../../aedt/index.html" class="nav-link">Examples by AEDT application</a>
+    </li>
+     
+    <li class="breadcrumb-item">
+      <a href="../../../aedt/maxwell_2d/index.html" class="nav-link">Maxwell 2D</a>
+    </li>
+      
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PWM Losses Calculation in a Permanent Magnet Machine</span></li>
+    
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+  
+
+  
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="admonition-download-this-example admonition">
+<p class="admonition-title">Download this example</p>
+<p>Download this example as a <a class="reference external" href="https://examples.aedt.docs.pyansys.com/version/dev/examples/low_frequency/motor/aedt_motor/motor_pwm_workflow.ipynb">Jupyter Notebook</a>
+or as a <a class="reference external" href="https://examples.aedt.docs.pyansys.com/version/dev/examples/low_frequency/motor/aedt_motor/motor_pwm_workflow.py">Python script</a>.</p>
+</div>
+<hr class="docutils" />
+<section id="PWM-Losses-Calculation-in-a-Permanent-Magnet-Machine">
+<h1>PWM Losses Calculation in a Permanent Magnet Machine<a class="headerlink" href="#PWM-Losses-Calculation-in-a-Permanent-Magnet-Machine" title="Link to this heading">#</a></h1>
+<p>This example covers the workflow to compute the PWM losses in an IPM motor, using the Maxwell 2D model and the SVPWM feature to automatically generate the voltage waveform for each operating point.</p>
+<p>A set of operating points is defined containing the information of the stator current peak and phase advance for each torque/speed combination selected for the PWM analysis.</p>
+<p>The purpose of this workflow is producing the machine loss maps considering the PWM voltage supply. The set of points to simulate is selected by the user and requires to define the operating points with speed and current (amplitude and phase). The parametric analysis is carried out using the Maxwell Optimetrics feature to enable parallel simulations.</p>
+<p>The procedure is divided into the following steps:</p>
+<ul class="simple">
+<li><p><strong>Define the operating points</strong>. The operating points have to be defined in the proper table later in the procedure, specifying the stator current amplitude, phase advance and speed.</p></li>
+<li><p><strong>Current-Driven Simulations</strong>. Every operating point selected for PWM analysis is first analyzed with a current driven simulation. The stator current (amplitude and phase advance) and speed are imposed to derive the voltage required to apply the reference current. The current driven simulation post-processing is carried out to compute the first harmonic of the voltage, which will be the reference voltage to create the PWM waveform.</p>
+<ul>
+<li><p>The current driven simulation is carried out and the d- and q-axis flux linkage (<span class="math notranslate nohighlight">\(\Lambda_{\text{d,2D}}\)</span> and <span class="math notranslate nohighlight">\(\Lambda_{\text{q,2D}}\)</span>) is derived as well as the average value. Knowing the stator resistance (<span class="math notranslate nohighlight">\(R_{\text{s}}\)</span>) and end-winding inductance (<span class="math notranslate nohighlight">\(L_{\text{ew}}\)</span>), the stator voltage (<span class="math notranslate nohighlight">\(V_{\text{d}}\)</span>, <span class="math notranslate nohighlight">\(V_{\text{q}}\)</span>) is computed (see the picture below).</p></li>
+<li><p>The voltage (<span class="math notranslate nohighlight">\(V_{\text{d}}\)</span>, <span class="math notranslate nohighlight">\(V_{\text{q}}\)</span>) is elaborated (computation of <span class="math notranslate nohighlight">\(V_{\text{peak}}\)</span> and <span class="math notranslate nohighlight">\(\varphi_{\text{V}}\)</span>) to get the reference voltage for the PWM simulation, using the expression: <span class="math notranslate nohighlight">\(v_{\text{ref}}(t) = V_{\text{peak}} \sin \left(\Omega_{\text{s}}t - \varphi_{\text{V}} + \dfrac{\pi}{2}\right)\)</span>.</p></li>
+</ul>
+</li>
+</ul>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/CurrentDrivenPost.png" style="width: 600px;" /></p>
+<ul class="simple">
+<li><p><strong>PWM Simulations</strong>. The current driven analysis, carried out in the previous step, derives the amplitude and phase of the voltage first harmonic required in each operating point. The voltage definition is used to generate the PWM voltage. This approach is intended to reduce as much as possible the electrical transient during the PWM voltage driven simulation. The simulations are repeated in each operating point, supplying the machine with the PWM and extracting the machine losses.</p>
+<ul>
+<li><p>In the first figure, the PWM voltage is compared to the reference.</p></li>
+<li><p>In the second figure, the current in the PWM voltage driven simulation is compared to sinusoidal current. The PWM current does not show a significant transient behavior, meaning that the voltage applied and the initialization current are consistent and well setup.</p></li>
+<li><p>In the third the torque from the PWM voltage simulation and the sinusoidal current simulation are compared.</p></li>
+</ul>
+</li>
+</ul>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/PWMPost.png" style="width: 900px;" /></p>
+<p>Keywords: <strong>Maxwell 2D</strong>, <strong>transient</strong>, <strong>motor</strong></p>
+<section id="Prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#Prerequisites" title="Link to this heading">#</a></h2>
+<section id="Perform-imports">
+<h3>Perform imports<a class="headerlink" href="#Perform-imports" title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><br/><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ansys.aedt.core</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ansys.aedt.core.examples.downloads</span><span class="w"> </span><span class="kn">import</span> <span class="n">download_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ansys.aedt.core.generic.numbers_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">Quantity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ansys.aedt.core.generic.file_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_csv</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+<section id="Define-Constants">
+<h3>Define Constants<a class="headerlink" href="#Define-Constants" title="Link to this heading">#</a></h3>
+<section id="AEDT-constants">
+<h4>AEDT constants<a class="headerlink" href="#AEDT-constants" title="Link to this heading">#</a></h4>
+<p>Specify the AEDT version to use. For the PWM feature, version 2026.1 and following are recommended:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">AEDT_VERSION</span> <span class="o">=</span> <span class="s2">&quot;2027.1&quot;</span>
+</pre></div>
+</div>
+</div>
+<p>Specify the number of cores AEDT can use:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">NUM_CORES</span> <span class="o">=</span> <span class="mi">4</span>
+</pre></div>
+</div>
+</div>
+<p>Specify the number of tasks, to define how many models (operating points) are simulated in parallel during the Optimetrics:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">NUM_TASKS</span> <span class="o">=</span> <span class="n">NUM_CORES</span> <span class="o">-</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</div>
+<p>Enable the non-graphic mode:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">NG_MODE</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># Open AEDT UI when it is launched.</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="Create-temporary-directory-and-define-filenames">
+<h3>Create temporary directory and define filenames<a class="headerlink" href="#Create-temporary-directory-and-define-filenames" title="Link to this heading">#</a></h3>
+<p>Create a temporary working directory. The name of the working folder is stored in <code class="docutils literal notranslate"><span class="pre">temp_folder.name</span></code>.</p>
+<blockquote>
+<div><p><strong>Note:</strong> The final cell in the notebook cleans up the temporary folder. If you want to retrieve the AEDT project and data, do so before executing the final cell in the notebook.</p>
+</div></blockquote>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">temp_folder</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s2">&quot;.ansys&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="Model-preparation">
+<h2>Model preparation<a class="headerlink" href="#Model-preparation" title="Link to this heading">#</a></h2>
+<section id="Download-the-example-project-file">
+<h3>Download the example project file<a class="headerlink" href="#Download-the-example-project-file" title="Link to this heading">#</a></h3>
+<p>Many PyAEDT examples use project files or data from the <a class="reference external" href="https://www.github.com/ansys/example-data">Ansys example data repository</a> in GitHub.</p>
+<blockquote>
+<div><p><em>Note:</em> You can update <code class="docutils literal notranslate"><span class="pre">settings</span></code> as shown below to work with a local copy of the <a class="reference external" href="https://github.com/ansys/example-data">example-data</a> repository. Replace <code class="docutils literal notranslate"><span class="pre">'/home/user/repo/example-data'</span></code> with the path to the cloned <code class="docutils literal notranslate"><span class="pre">&quot;example-data&quot;</span></code> repository.</p>
+</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ansys.aedt.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">use_example_data</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">local_example_folder</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">&#39;/home/user/repo/example-data&#39;</span>
+</pre></div>
+</div>
+<p>Retrieve the example model and place it in the project folder.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">aedt_file</span> <span class="o">=</span> <span class="n">download_file</span><span class="p">(</span>
+    <span class="n">source</span><span class="o">=</span><span class="s2">&quot;maxwell_pwm_wf&quot;</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;model.aedt&quot;</span><span class="p">,</span>
+    <span class="n">local_path</span><span class="o">=</span><span class="n">temp_folder</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<section id="Model-constants">
+<h4>Model constants<a class="headerlink" href="#Model-constants" title="Link to this heading">#</a></h4>
+<p>Stator winding total resistance [Ohm]:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">STATOR_RESISTANCE</span> <span class="o">=</span> <span class="mf">0.01958</span>
+</pre></div>
+</div>
+</div>
+<p>Stator winding 2D resistance [Ohm]:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">STATOR_RESISTANCE_2D</span> <span class="o">=</span> <span class="mf">0.01237</span>
+</pre></div>
+</div>
+</div>
+<p>End-winding inductance [H]:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">END_WINDING_INDUCTANCE</span> <span class="o">=</span> <span class="mf">1.868e-6</span>
+</pre></div>
+</div>
+</div>
+<p>Pole pairs:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">POLE_PAIRS</span> <span class="o">=</span> <span class="mi">4</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Define-constants-for-the-current-driven-simulation">
+<h4>Define constants for the current driven simulation<a class="headerlink" href="#Define-constants-for-the-current-driven-simulation" title="Link to this heading">#</a></h4>
+<p>The current driven simulation is carried out over 1 full electrical cycle. The outputs (torque, flux linkage) are computed over the last 1/6th of the period.</p>
+<p>Number of electric periods to simulate:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">CD_PERIOD_MULTIPLIER</span> <span class="o">=</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</div>
+<p>Points per electrical cycle:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">CD_NUM_TORQUE_POINTS_PER_CYCLE</span> <span class="o">=</span> <span class="mi">30</span>
+</pre></div>
+</div>
+</div>
+<p>Starting point for performing the average on the resulting curves (number of electric periods). The average is computed from this point up to the end of the simulation (CD_PERIOD_MULTIPLIER):</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">CD_PERIOD_MULTIPLIER_START</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">/</span> <span class="mi">6</span>
+</pre></div>
+</div>
+</div>
+<p>Current driven optimetrics file name and path:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">CD_OPTIMETRICS_CSV_FILENAME</span> <span class="o">=</span> <span class="s2">&quot;Optimetrics_CD&quot;</span>
+<span class="n">CD_OPTIMETRICS_CSV_PATH</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">temp_folder</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">CD_OPTIMETRICS_CSV_FILENAME</span> <span class="o">+</span> <span class="s2">&quot;.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Current driven Maxwell model name:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">CD_DESIGN_NAME</span> <span class="o">=</span> <span class="s2">&quot;Sinusoidal_Current&quot;</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Define-constants-for-the-PWM-voltage-simulation">
+<h4>Define constants for the PWM voltage simulation<a class="headerlink" href="#Define-constants-for-the-PWM-voltage-simulation" title="Link to this heading">#</a></h4>
+<p>The following constants determine both the PWM voltage definition and the simulation settings. The Maxwell tab to define the PWM voltage for the simulation is the following:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/PWM_UI_Maxwell.png" style="width: 400px;" /></p>
+<p>The winding definition must be done using the PWM option:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/winding_setting.png" style="width: 600px;" /></p>
+<ul class="simple">
+<li><p>“BusDC” = PWM_BUS_DC_VOLTAGE * PWM_BUS_DC_MULTIPLIER.</p></li>
+<li><p>“PhaseVoltagePeak” is the amplitude of the fundamental voltage to generate. Changed for each operating point as a variable in the Optimetrics.</p></li>
+<li><p>“PhaseVoltageAngle” is the phase of the reference voltage. Changed for each operating point as a variable in the Optimetrics.</p></li>
+<li><p>The reference voltage equation is: <span class="math notranslate nohighlight">\(v_{\text{ref}}(t) = V_{\text{peak}} \sin \left(\Omega_{\text{s}}t - \phi_{\text{V}}\right)\)</span></p></li>
+<li><p>“StatorFrequency” is changed for each operating point as a variable in the Optimetrics.</p></li>
+<li><p>SwitchingFrequency = PWM_SWITCHING_FREQUENCY</p></li>
+<li><p>Tmin = PWM_TMIN is the minimum time step used to sample the PWM voltage. The software automatically applies it in proximity of the switching event to have high points density around the voltage variation. In this example, it is defined as 1/20th of the switching period. This value can be properly reduced to obtain a better sampling of the PWM voltage. The authors suggest to modify the value to 1/100.</p></li>
+<li><p>Tmax = PWM_TMAX is the maximum time step used to sample the PWM voltage. The software automatically applies it when the voltage is constant after the switching event. This variable time step approach allows to reduce the simulation time, still applying carefully the PWM voltage. In this example, the maximum time step is 3 times the minimum time step.</p></li>
+<li><p>In the winding definition, the stator current is defined by the amplitude of the fundamental “IPeak” and the phase advance “PhaseAdvance”.</p></li>
+<li><p>“StatorResistance” is the winding DC resistance and “EndWindingInductance” is the end-winding analytical inductance.</p></li>
+</ul>
+<p>The properties above are already defined in the Maxwell file, model “PWM_Voltage” in Maxwell 2D –&gt; Design Properties. As described below, some of the properties will be changed during the Optimetrics analyses.</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/properties_1.png" style="width: 600px;" /></p>
+<p>Switching Frequency [Hz]:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PWM_SWITCHING_FREQUENCY</span> <span class="o">=</span> <span class="mi">10000</span>
+</pre></div>
+</div>
+</div>
+<p>Switching Period [s]:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PWM_SWITCHING_PERIOD</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">PWM_SWITCHING_FREQUENCY</span>
+</pre></div>
+</div>
+</div>
+<p>Ratio between maximum and minimum time step:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PWM_TMAX_TMIN_RATIO</span> <span class="o">=</span> <span class="mi">3</span>
+</pre></div>
+</div>
+</div>
+<p>Minimum time-step for PWM simulations:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PWM_TMIN</span> <span class="o">=</span> <span class="n">PWM_SWITCHING_PERIOD</span> <span class="o">/</span> <span class="mi">20</span>
+</pre></div>
+</div>
+</div>
+<p>Maximum time-step for PWM simulations:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PWM_TMAX</span> <span class="o">=</span> <span class="n">PWM_TMAX_TMIN_RATIO</span> <span class="o">*</span> <span class="n">PWM_TMIN</span>
+</pre></div>
+</div>
+</div>
+<p>Bus DC voltage and the multiplier to account the inverter voltage drop:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PWM_BUS_DC_VOLTAGE</span> <span class="o">=</span> <span class="mi">720</span>
+<span class="n">PWM_BUS_DC_MULTIPLIER</span> <span class="o">=</span> <span class="mf">0.97</span>
+</pre></div>
+</div>
+</div>
+<p>The PWM voltage driven simulation is carried out over 2 electric periods to allow all the losses and induced currents to converge. All the outputs (iron, copper and magnet losses) are averaged over the last period.</p>
+<p>Number of electric periods to simulate in the PWM simulation:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PWM_PERIOD_MULTIPLIER</span> <span class="o">=</span> <span class="mi">2</span>
+</pre></div>
+</div>
+</div>
+<p>Starting point of the time window to perform the average of the output quantities (number of electric periods). The average is computed from this point up to the end of the simulation (PWM_PERIOD_MULTIPLIER):</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PWM_PERIOD_MULTIPLIER_START</span> <span class="o">=</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</div>
+<p>PWM optimetrics file name and path:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PWM_OPTIMETRICS_CSV_FILENAME</span> <span class="o">=</span> <span class="s2">&quot;Optimetrics_PWM&quot;</span>
+<span class="n">PWM_OPTIMETRICS_CSV_PATH</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">temp_folder</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">PWM_OPTIMETRICS_CSV_FILENAME</span> <span class="o">+</span> <span class="s2">&quot;.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>PWM Maxwell model name:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PWM_DESIGN_NAME</span> <span class="o">=</span> <span class="s2">&quot;PWM_Voltage&quot;</span>
+</pre></div>
+</div>
+</div>
+<p>PWM simulations results file path (change the path to the desired location, default is the temp folder):</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">OUTPUT_PWM_CSV_PATH</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">temp_folder</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;PWM_losses.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Define-common-output-variables-for-both-current-driven-and-PWM-simulations">
+<h4>Define common output variables for both current driven and PWM simulations<a class="headerlink" href="#Define-common-output-variables-for-both-current-driven-and-PWM-simulations" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>“ThetaED” is the dq reference frame position in electric degrees: <span class="math notranslate nohighlight">\(\vartheta_{\text{ED}} = \Omega_{s}t + \pi\)</span></p></li>
+<li><p>“PsiD” is the d-axis flux linkage: <span class="math notranslate nohighlight">\(\lambda_{\text{d}} = \dfrac{2}{3}\left( \lambda_{\text{A}}\cos\left(\vartheta_{\text{ED}}\right) + \lambda_{\text{B}}\cos\left(\vartheta_{\text{ED}}-\dfrac{2\pi}{3}\right) + \lambda_{\text{C}}\cos\left(\vartheta_{\text{ED}}-\dfrac{4\pi}{3}\right) \right)\)</span></p></li>
+<li><p>“PsiQ” is the d-axis flux linkage: <span class="math notranslate nohighlight">\(\lambda_{\text{q}} = -\dfrac{2}{3}\left( \lambda_{\text{A}}\sin\left(\vartheta_{\text{ED}}\right) + \lambda_{\text{B}}\sin\left(\vartheta_{\text{ED}}-\dfrac{2\pi}{3}\right) + \lambda_{\text{C}}\sin\left(\vartheta_{\text{ED}}-\dfrac{4\pi}{3}\right) \right)\)</span></p></li>
+<li><p>“TorqueDQ” is the torque calculated from the d- and q- axis current and flux linkage: <span class="math notranslate nohighlight">\(T_{\text{dq}} = \dfrac{3}{2}p\left(\lambda_{\text{d}}i_{\text{q}} - \lambda_{\text{q}}i_{\text{d}}\right)\)</span>, with <span class="math notranslate nohighlight">\(p\)</span> the number of pole pairs.</p></li>
+<li><p>“StatorHy” is the stator hysteresis losses. Every portion of the stator must be added in the definition</p></li>
+<li><p>“StatorEddy” is the stator eddy current losses. Every portion of the stator must be added in the definition</p></li>
+<li><p>“RotorEddy” is the rotor eddy current losses. Every portion of the rotor must be added in the definition</p></li>
+<li><p>“MagLoss” is the magnet losses. Every magnet must be added in the definition.</p></li>
+<li><p>“WindingLoss” is the solid winding losses.</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Note</strong>: the electrical angle for the transformation ABC to dq, defined in the first output variable <span class="math notranslate nohighlight">\(\vartheta_{\text{ED}} = \Omega_{s}t + \pi\)</span>, needs <span class="math notranslate nohighlight">\(\pi\)</span> added, since the d-axis is aligned with the negative phase-A magnetic axis.</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/alignement.png" style="width: 400px;" /></p>
+</div></blockquote>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">output_vars</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;ThetaED&quot;</span><span class="p">:</span> <span class="s2">&quot;((pi * MachineRPM/1rpm*NumPoles / 60*time)) + pi&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;PsiD&quot;</span><span class="p">:</span> <span class="s2">&quot;2/3*(FluxLinkage(WG_Ph1_P1)*cos(ThetaED)+FluxLinkage(WG_Ph2_P1)*cos(ThetaED - 120deg)+FluxLinkage(WG_Ph3_P1)*cos(ThetaED - 240deg))&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;PsiQ&quot;</span><span class="p">:</span> <span class="s2">&quot;2/3*(FluxLinkage(WG_Ph1_P1)*-sin(ThetaED)+FluxLinkage(WG_Ph2_P1)*-sin(ThetaED - 120deg)+FluxLinkage(WG_Ph3_P1)*-sin(ThetaED - 240deg))&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;TorqueDQ&quot;</span><span class="p">:</span> <span class="s2">&quot;3/2*NumPoles/2*(PsiD*Iq_peak - PsiQ*Id_peak)&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;StatorHy&quot;</span><span class="p">:</span> <span class="s2">&quot;HysteresisLoss(Stator_1) + HysteresisLoss(Stator_2)&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;StatorEddy&quot;</span><span class="p">:</span> <span class="s2">&quot;EddyCurrentLoss(Stator_1) + EddyCurrentLoss(Stator_2)&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;RotorHy&quot;</span><span class="p">:</span> <span class="s2">&quot;HysteresisLoss(Rotor_1) + HysteresisLoss(Rotor_2) + HysteresisLoss(Rotor_3)&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;RotorEddy&quot;</span><span class="p">:</span> <span class="s2">&quot;EddyCurrentLoss(Rotor_1) + EddyCurrentLoss(Rotor_2) + EddyCurrentLoss(Rotor_3)&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;MagLoss&quot;</span><span class="p">:</span> <span class="s2">&quot;SolidLoss(L1_1Magnet1N1_1) + SolidLoss(L1_1Magnet2N1_1) + SolidLoss(L2_1Magnet1N1_1) + SolidLoss(L2_1Magnet2N1_1)&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;WindingLoss&quot;</span><span class="p">:</span> <span class="s2">&quot;PerWindingSolidLoss(WG_Ph1_P1) + PerWindingSolidLoss(WG_Ph2_P1) + PerWindingSolidLoss(WG_Ph3_P1)&quot;</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="Define-The-Operating-Points">
+<h2>Define The Operating Points<a class="headerlink" href="#Define-The-Operating-Points" title="Link to this heading">#</a></h2>
+<p>The operating points are defined in the following table. The rotor speed and stator current phase advance and amplitude must be defined. For this example, two operating points are considered.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">OPERATING_POINTS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s1">&#39;MachineRPM&#39;</span><span class="p">,</span> <span class="s1">&#39;PhaseAdvance&#39;</span><span class="p">,</span> <span class="s1">&#39;IPeak&#39;</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">&#39;15000&#39;</span><span class="p">,</span> <span class="s1">&#39;79.41244351&#39;</span><span class="p">,</span> <span class="s1">&#39;231.129587&#39;</span><span class="p">],</span>
+    <span class="c1"># [&#39;15000&#39;, &#39;75.66628551&#39;, &#39;308.3753812&#39;],</span>
+    <span class="c1"># [&#39;15000&#39;, &#39;75.39984866&#39;, &#39;411.7977408&#39;],</span>
+    <span class="c1"># [&#39;15000&#39;, &#39;77.59084809&#39;, &#39;578.0743934&#39;],</span>
+    <span class="p">[</span><span class="s1">&#39;15000&#39;</span><span class="p">,</span> <span class="s1">&#39;78.96214049&#39;</span><span class="p">,</span> <span class="s1">&#39;645.8155811&#39;</span><span class="p">]</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Run-the-Current-Driven-Optimetrics">
+<h2>Run the Current Driven Optimetrics<a class="headerlink" href="#Run-the-Current-Driven-Optimetrics" title="Link to this heading">#</a></h2>
+<section id="Write-the-csv-file-containing-the-operating-points-to-define-the-current-driven-Optimetrics.">
+<h3>Write the csv file containing the operating points to define the current driven Optimetrics.<a class="headerlink" href="#Write-the-csv-file-containing-the-operating-points-to-define-the-current-driven-Optimetrics." title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="n">OPERATING_POINTS</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>  <span class="c1"># skip header</span>
+<span class="n">speed_str_vec</span><span class="p">,</span> <span class="n">phase_advance_str_vec</span><span class="p">,</span> <span class="n">peak_current_str_vec</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">rows</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">speed_str_vec_uom</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">rpm&quot;</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">speed_str_vec</span><span class="p">]</span>
+<span class="n">phase_advance_str_vec_uom</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">deg&quot;</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">phase_advance_str_vec</span><span class="p">]</span>
+<span class="n">peak_current_str_vec_uom</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">A&quot;</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">peak_current_str_vec</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">header_current_driven</span> <span class="o">=</span> <span class="n">OPERATING_POINTS</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">operating_points_current_driven_uom</span> <span class="o">=</span> <span class="p">[</span><span class="n">header_current_driven</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span>
+    <span class="nb">list</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">speed_str_vec_uom</span><span class="p">,</span> <span class="n">phase_advance_str_vec_uom</span><span class="p">,</span> <span class="n">peak_current_str_vec_uom</span><span class="p">)</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n_op_points</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">operating_points_current_driven_uom</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>  <span class="c1"># exclude header</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">left_col</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;*&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_op_points</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">optimetrics_current_driven_list</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="n">left_col</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="o">+</span> <span class="n">operating_points_current_driven_uom</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">operating_points_current_driven_uom</span><span class="p">))</span>
+<span class="p">]</span>
+<span class="n">write_csv</span><span class="p">(</span><span class="n">CD_OPTIMETRICS_CSV_PATH</span><span class="p">,</span> <span class="n">optimetrics_current_driven_list</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<p>The current driven optimetrics file created is the following:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/OptimetricsCD.png" style="width: 400px;" /></p>
+</section>
+<section id="Launch-Maxwell-2D">
+<h3>Launch Maxwell 2D<a class="headerlink" href="#Launch-Maxwell-2D" title="Link to this heading">#</a></h3>
+<p>Launch AEDT and Maxwell 2D after first setting up the project, the version and the graphical mode:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m2d</span> <span class="o">=</span> <span class="n">ansys</span><span class="o">.</span><span class="n">aedt</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Maxwell2d</span><span class="p">(</span>
+    <span class="n">project</span><span class="o">=</span><span class="n">aedt_file</span><span class="p">,</span>
+    <span class="n">version</span><span class="o">=</span><span class="n">AEDT_VERSION</span><span class="p">,</span>
+    <span class="n">design</span><span class="o">=</span><span class="n">CD_DESIGN_NAME</span><span class="p">,</span>
+    <span class="n">solution_type</span><span class="o">=</span><span class="s2">&quot;TransientXY&quot;</span><span class="p">,</span>
+    <span class="n">new_desktop</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">non_graphical</span><span class="o">=</span><span class="n">NG_MODE</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Parsing C:\Users\ansys\AppData\Local\Temp\tmp8glzw0w4.ansys\pyaedt\maxwell_pwm_wf\model.aedt.
+PyAEDT INFO: Python version 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)].
+PyAEDT INFO: PyAEDT version 1.13.dev0.
+PyAEDT INFO: Initializing new Desktop session.
+PyAEDT INFO: AEDT version 2027.1.
+PyAEDT INFO: New AEDT session is starting on gRPC port 57341.
+PyAEDT INFO: Starting new AEDT gRPC session on port 57341.
+PyAEDT INFO: Launching AEDT server with gRPC transport mode: wnua
+PyAEDT INFO: File C:\Users\ansys\AppData\Local\Temp\tmp8glzw0w4.ansys\pyaedt\maxwell_pwm_wf\model.aedt correctly loaded. Elapsed time: 0m 1sec
+PyAEDT INFO: Electronics Desktop started on gRPC port 57341 after 7.1 seconds.
+PyAEDT INFO: AEDT installation Path C:\Program Files\ANSYS Inc\v271\AnsysEM
+PyAEDT INFO: 2027.1 version started with process ID 7196.
+PyAEDT INFO: Non-graphical mode detected. Disabling Desktop logs.
+PyAEDT INFO: Project model has been opened.
+PyAEDT INFO: Active Design set to Sinusoidal_Current
+PyAEDT INFO: AEDT objects correctly read
+</pre></div></div>
+</div>
+<p>The current driven Optimetrics is carried out using the model “Sinusoidal_Current”:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/model.png" style="width: 750px;" /></p>
+</section>
+<section id="Define-the-variables-in-the-model">
+<h3>Define the variables in the model<a class="headerlink" href="#Define-the-variables-in-the-model" title="Link to this heading">#</a></h3>
+<p>Set the Maxwell variable the number of periods to simulate:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m2d</span><span class="p">[</span><span class="s2">&quot;PeriodMultiplier&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">CD_PERIOD_MULTIPLIER</span>
+</pre></div>
+</div>
+</div>
+<p>Set the Maxwell Variable the number of points per cycle:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m2d</span><span class="p">[</span><span class="s2">&quot;NumTorquePointsPerCycle&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">CD_NUM_TORQUE_POINTS_PER_CYCLE</span>
+</pre></div>
+</div>
+</div>
+<p>The following variables are defined with their expressions, since they will be changed at each iteration of the Optimetrics analysis.</p>
+<ul class="simple">
+<li><p>The stator frequency is defined according to the machine speed, which changes at every iteration: <span class="math notranslate nohighlight">\(F_{\text{s}} = \dfrac{p}{2}\dfrac{n}{60}\)</span>, with <span class="math notranslate nohighlight">\(n\)</span> the rotor speed in rpm.</p></li>
+<li><p>The stop time is defined according to the stator current period <span class="math notranslate nohighlight">\(\dfrac{1}{F_{\text{s}}}\)</span> and the number of periods to simulate.</p></li>
+<li><p>The time step for the current driven simulation depends on the number of points per cycle, specified above.</p></li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m2d</span><span class="o">.</span><span class="n">variable_manager</span><span class="p">[</span><span class="s2">&quot;StatorFrequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">expression</span> <span class="o">=</span> <span class="s2">&quot;NumPoles/2*MachineRPM/1rpm/60&quot;</span> <span class="o">+</span> <span class="s2">&quot;*1Hz&quot;</span>
+<span class="n">cd_stop_time_expr</span> <span class="o">=</span> <span class="s2">&quot;1/StatorFrequency*1Hz*1s*PeriodMultiplier&quot;</span>
+<span class="n">cd_time_step_expr</span> <span class="o">=</span> <span class="s2">&quot;1/StatorFrequency*1Hz*1s/NumTorquePointsPerCycle&quot;</span>
+</pre></div>
+</div>
+</div>
+<p>Below, the Design Properties relevant for the current driven Optimetrics, defined above. “MachineRPM”, “IPeak”, “PhaseAdvance” will be directly changed in the parametric analyis:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/properties_2.png" style="width: 600px;" /></p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/Winding_CD.png" style="width: 600px;" /></p>
+</section>
+<section id="Define-the-simulation-setup">
+<h3>Define the simulation setup<a class="headerlink" href="#Define-the-simulation-setup" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">setup_name</span> <span class="o">=</span> <span class="s2">&quot;MySetupAuto&quot;</span>
+<span class="n">setup</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">create_setup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">setup_name</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">&quot;StopTime&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">cd_stop_time_expr</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">&quot;TimeStep&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">cd_time_step_expr</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">&quot;NonlinearSolverResidual&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;0.00000001&quot;</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">&quot;OutputPerObjectCoreLoss&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">&quot;OutputPerObjectSolidLoss&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/Setup_CD.png" style="width: 600px;" /></p>
+</section>
+<section id="Define-output-variables">
+<h3>Define output variables<a class="headerlink" href="#Define-output-variables" title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">output_vars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">m2d</span><span class="o">.</span><span class="n">create_output_variable</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Define the transformation from ABC to dq currents:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(i_{\text{d}} = \dfrac{2}{3}\left( i_{\text{A}}\cos\left(\vartheta_{\text{ED}}\right) + i_{\text{B}}\cos\left(\vartheta_{\text{ED}}-\dfrac{2\pi}{3}\right) + i_{\text{C}}\cos\left(\vartheta_{\text{ED}}-\dfrac{4\pi}{3}\right) \right)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(i_{\text{q}} = -\dfrac{2}{3}\left( i_{\text{A}}\sin\left(\vartheta_{\text{ED}}\right) + i_{\text{B}}\sin\left(\vartheta_{\text{ED}}-\dfrac{2\pi}{3}\right) + i_{\text{C}}\sin\left(\vartheta_{\text{ED}}-\dfrac{4\pi}{3}\right) \right)\)</span></p></li>
+</ul>
+<p>In the current driven simulation, use the command “InputCurrent” for the current driven simulation:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m2d</span><span class="o">.</span><span class="n">create_output_variable</span><span class="p">(</span><span class="s2">&quot;Id_peak&quot;</span><span class="p">,</span> <span class="s2">&quot;2/3*(InputCurrent(WG_Ph1_P1)*cos(ThetaED)+InputCurrent(WG_Ph2_P1)*cos(ThetaED - 120deg)+InputCurrent(WG_Ph3_P1)*cos(ThetaED - 240deg))&quot;</span><span class="p">)</span>
+<span class="n">m2d</span><span class="o">.</span><span class="n">create_output_variable</span><span class="p">(</span><span class="s2">&quot;Iq_peak&quot;</span><span class="p">,</span> <span class="s2">&quot;2/3*(InputCurrent(WG_Ph1_P1)*-sin(ThetaED)+InputCurrent(WG_Ph2_P1)*-sin(ThetaED - 120deg)+InputCurrent(WG_Ph3_P1)*-sin(ThetaED - 240deg))&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+<section id="Import-the-optimetrics-csv-setup-file-and-run-the-Optimetrics-analysis">
+<h3>Import the optimetrics csv setup file and run the Optimetrics analysis<a class="headerlink" href="#Import-the-optimetrics-csv-setup-file-and-run-the-Optimetrics-analysis" title="Link to this heading">#</a></h3>
+<p>Import the csv file:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[43]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">param_sweep</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">parametrics</span><span class="o">.</span><span class="n">add_from_file</span><span class="p">(</span><span class="n">CD_OPTIMETRICS_CSV_PATH</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">CD_OPTIMETRICS_CSV_FILENAME</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>The current driven Optimetrics is automatically setup in Maxwell:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/OptimetricsDC_Maxwell.png" style="width: 400px;" /></p>
+<p>Each operating point is defined by the variables “MachineRPM”, “PhaseAdvance” and “IPeak”, which will be changed in the Design Properties.</p>
+<p>Run the parametric analysis:</p>
+<ul class="simple">
+<li><p>NUM_CORES is the number of cores to specify in the HPC options.</p></li>
+<li><p>NUM_TASKS is the number of models analyzed in parallel during the Optimetrics. It has to be no more than NUM_CORES - 1, since one core will be the head of the process..</p></li>
+</ul>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[44]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">param_sweep</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">cores</span><span class="o">=</span><span class="n">NUM_CORES</span><span class="p">,</span> <span class="n">tasks</span><span class="o">=</span><span class="n">NUM_TASKS</span><span class="p">,</span> <span class="n">use_auto_settings</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Project model Saved correctly
+PyAEDT INFO: Key Desktop/ActiveDSOConfigurations/Maxwell 2D correctly changed.
+PyAEDT INFO: Solving Optimetrics
+PyAEDT INFO: Design setup Optimetrics_CD solved correctly in 0.0h 1.0m 55.0s
+PyAEDT INFO: Key Desktop/ActiveDSOConfigurations/Maxwell 2D correctly changed.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[44]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Execute-the-current-driven-optimetrics-post-processing">
+<h2>Execute the current driven optimetrics post-processing<a class="headerlink" href="#Execute-the-current-driven-optimetrics-post-processing" title="Link to this heading">#</a></h2>
+<section id="Load-the-simulation-data-and-results">
+<h3>Load the simulation data and results<a class="headerlink" href="#Load-the-simulation-data-and-results" title="Link to this heading">#</a></h3>
+<p>Define the variations for the current driven Optimetrics variables “MachineRPM”, “PhaseAdvance” and “IPeak”. Set them all to “All” to read and store the results data related to veery operating point.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[45]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">variations</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;MachineRPM&quot;</span><span class="p">:</span> <span class="s2">&quot;All&quot;</span><span class="p">,</span> <span class="s2">&quot;PhaseAdvance&quot;</span><span class="p">:</span> <span class="s2">&quot;All&quot;</span><span class="p">,</span> <span class="s2">&quot;IPeak&quot;</span><span class="p">:</span> <span class="s2">&quot;All&quot;</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Load d-axis current data (“Id_peak” is a user defined output variable):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[46]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_id</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">post</span><span class="o">.</span><span class="n">get_solution_data</span><span class="p">(</span>
+    <span class="n">expressions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Id_peak&quot;</span><span class="p">],</span>
+    <span class="n">setup_sweep_name</span><span class="o">=</span><span class="n">m2d</span><span class="o">.</span><span class="n">nominal_sweep</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">&quot;Sweep&quot;</span><span class="p">,</span>
+    <span class="n">variations</span><span class="o">=</span><span class="n">variations</span><span class="p">,</span>
+    <span class="n">primary_sweep_variable</span><span class="o">=</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Parsing C:\Users\ansys\AppData\Local\Temp\tmp8glzw0w4.ansys\pyaedt\maxwell_pwm_wf\model.aedt.
+PyAEDT INFO: File C:\Users\ansys\AppData\Local\Temp\tmp8glzw0w4.ansys\pyaedt\maxwell_pwm_wf\model.aedt correctly loaded. Elapsed time: 0m 1sec
+PyAEDT INFO: aedt file load time 1.088914155960083
+PyAEDT INFO: PostProcessor class has been initialized! Elapsed time: 0m 1sec
+PyAEDT INFO: PostProcessor class has been initialized! Elapsed time: 0m 0sec
+PyAEDT INFO: Post class has been initialized! Elapsed time: 0m 0sec
+PyAEDT INFO: Modeler2D class has been initialized!
+PyAEDT INFO: Modeler class has been initialized! Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly loaded. Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly parsed. Elapsed time: 0m 0sec
+</pre></div></div>
+</div>
+<p>Load q-axis current data (“Iq_peak” is a user defined output variable):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[47]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_iq</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">post</span><span class="o">.</span><span class="n">get_solution_data</span><span class="p">(</span>
+    <span class="n">expressions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Iq_peak&quot;</span><span class="p">],</span>
+    <span class="n">setup_sweep_name</span><span class="o">=</span><span class="n">m2d</span><span class="o">.</span><span class="n">nominal_sweep</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">&quot;Sweep&quot;</span><span class="p">,</span>
+    <span class="n">variations</span><span class="o">=</span><span class="n">variations</span><span class="p">,</span>
+    <span class="n">primary_sweep_variable</span><span class="o">=</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Solution Correctly loaded. Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly parsed. Elapsed time: 0m 0sec
+</pre></div></div>
+</div>
+<p>Load d-axis flux linkage data (“PsiD” is a user defined output variable):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[48]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_fd</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">post</span><span class="o">.</span><span class="n">get_solution_data</span><span class="p">(</span>
+    <span class="n">expressions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;PsiD&quot;</span><span class="p">],</span>
+    <span class="n">setup_sweep_name</span><span class="o">=</span><span class="n">m2d</span><span class="o">.</span><span class="n">nominal_sweep</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">&quot;Sweep&quot;</span><span class="p">,</span>
+    <span class="n">variations</span><span class="o">=</span><span class="n">variations</span><span class="p">,</span>
+    <span class="n">primary_sweep_variable</span><span class="o">=</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Solution Correctly loaded. Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly parsed. Elapsed time: 0m 0sec
+</pre></div></div>
+</div>
+<p>Load q-axis flux linkage data (“PsiQ” is a user defined output variable):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[49]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_fq</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">post</span><span class="o">.</span><span class="n">get_solution_data</span><span class="p">(</span>
+    <span class="n">expressions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;PsiQ&quot;</span><span class="p">],</span>
+    <span class="n">setup_sweep_name</span><span class="o">=</span><span class="n">m2d</span><span class="o">.</span><span class="n">nominal_sweep</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">&quot;Sweep&quot;</span><span class="p">,</span>
+    <span class="n">variations</span><span class="o">=</span><span class="n">variations</span><span class="p">,</span>
+    <span class="n">primary_sweep_variable</span><span class="o">=</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Solution Correctly loaded. Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly parsed. Elapsed time: 0m 0sec
+</pre></div></div>
+</div>
+<p>Initialize id_vec, iq_vec, fd_vec, fq_vec:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[50]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">id_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_op_points</span><span class="p">)</span>
+<span class="n">iq_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_op_points</span><span class="p">)</span>
+<span class="n">fd_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_op_points</span><span class="p">)</span>
+<span class="n">fq_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_op_points</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="For-each-operating-point,-perform-the-average-in-the-selected-time-window-and-store-the-result">
+<h3>For each operating point, perform the average in the selected time window and store the result<a class="headerlink" href="#For-each-operating-point,-perform-the-average-in-the-selected-time-window-and-store-the-result" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Load the d-axis current data active variation, according to the operating point.</p></li>
+<li><p>Load the time array (x-axis) from data_id.</p></li>
+<li><p>Determine the index of the start and end point of the time window to make the average of the output quantities on the last 1/6th of the electric period.</p></li>
+<li><p>Retrieve the array of Id (y-axis) from data_id.</p></li>
+<li><p>id_window is the portion of id_values belonging to the selected time window and id_mean is the average.</p></li>
+<li><p>Perform the same operations on the q-axis current.</p></li>
+<li><p>Perform the same operations on the d-axis flux linkage.</p></li>
+<li><p>Perform the same operations on the q-axis flux linkage.</p></li>
+<li><p>Store results in id_vec, iq_vec, fd_vec, fq_vec.</p></li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[51]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">op_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_op_points</span><span class="p">):</span>
+
+    <span class="n">data_id</span><span class="o">.</span><span class="n">active_variation</span> <span class="o">=</span> <span class="n">data_id</span><span class="o">.</span><span class="n">variations</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># load selected operating point variation</span>
+
+    <span class="n">time_values</span> <span class="o">=</span> <span class="n">data_id</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;magnitude&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">time_frame</span> <span class="o">=</span> <span class="n">time_values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">CD_PERIOD_MULTIPLIER_START</span> <span class="o">/</span> <span class="n">CD_PERIOD_MULTIPLIER</span>
+    <span class="n">time_frame_index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">time_values</span> <span class="o">-</span> <span class="n">time_frame</span><span class="p">)</span><span class="o">.</span><span class="n">argmin</span><span class="p">()</span>  <span class="c1"># index for the time frame</span>
+
+    <span class="n">id_values</span> <span class="o">=</span> <span class="n">data_id</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;real&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># retreive Id values array.</span>
+
+    <span class="n">id_window</span> <span class="o">=</span> <span class="n">id_values</span><span class="p">[</span><span class="n">time_frame_index</span><span class="p">:]</span>
+    <span class="n">id_mean</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">id_window</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">id_window</span><span class="p">)</span>
+
+
+    <span class="n">data_iq</span><span class="o">.</span><span class="n">active_variation</span> <span class="o">=</span> <span class="n">data_iq</span><span class="o">.</span><span class="n">variations</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># elaborate q-axis current data.</span>
+    <span class="n">iq_values</span> <span class="o">=</span> <span class="n">data_iq</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;real&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">iq_window</span> <span class="o">=</span> <span class="n">iq_values</span><span class="p">[</span><span class="n">time_frame_index</span><span class="p">:]</span>
+    <span class="n">iq_mean</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">iq_window</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">iq_window</span><span class="p">)</span>
+
+
+    <span class="n">data_fd</span><span class="o">.</span><span class="n">active_variation</span> <span class="o">=</span> <span class="n">data_fd</span><span class="o">.</span><span class="n">variations</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># elaborate d-axis flux linkage data.</span>
+    <span class="n">fd_values</span> <span class="o">=</span> <span class="n">data_fd</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;real&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">fd_window</span> <span class="o">=</span> <span class="n">fd_values</span><span class="p">[</span><span class="n">time_frame_index</span><span class="p">:]</span>
+    <span class="n">fd_mean</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">fd_window</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">fd_window</span><span class="p">)</span>
+
+
+    <span class="n">data_fq</span><span class="o">.</span><span class="n">active_variation</span> <span class="o">=</span> <span class="n">data_fq</span><span class="o">.</span><span class="n">variations</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># elaborate q-axis flux linkage data.</span>
+    <span class="n">fq_values</span> <span class="o">=</span> <span class="n">data_fq</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;real&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">fq_window</span> <span class="o">=</span> <span class="n">fq_values</span><span class="p">[</span><span class="n">time_frame_index</span><span class="p">:]</span>
+    <span class="n">fq_mean</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">fq_window</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">fq_window</span><span class="p">)</span>
+
+
+    <span class="n">id_vec</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">id_mean</span>
+    <span class="n">iq_vec</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">iq_mean</span>
+    <span class="n">fd_vec</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">fd_mean</span>
+    <span class="n">fq_vec</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">fq_mean</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Compute-the-voltage-first-harmonic-amplitude-and-phase">
+<h3>Compute the voltage first harmonic amplitude and phase<a class="headerlink" href="#Compute-the-voltage-first-harmonic-amplitude-and-phase" title="Link to this heading">#</a></h3>
+<p>The current definition used in this optimetrics, will be also used as the initialization current in the PWM voltage optimetrics. For this reason, the voltage amplitude and phase is important to be correctly derived to be consistent with the initialization current (and the motor alignment).</p>
+<p>Initialize the voltage amplitude and phase arrays:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[52]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">voltage_peak_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_op_points</span><span class="p">)</span>
+<span class="n">voltage_angle_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_op_points</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>For each operating point, compute the voltage:</p>
+<ul>
+<li><p>Retrieve the d- and q-axis current, d- and q-axis flux linkage and speed.</p></li>
+<li><p>Determine the frequency and angular speed.</p></li>
+<li><p>Determine voltage d- and q-axis components, using the equations:</p>
+<p><span class="math notranslate nohighlight">\(V_{\text{d}} = R_{\text{s}}I_{\text{d}} - \Omega_{\text{s}}\left(\Lambda_{\text{q,2D}} + L_{\text{ew}}I_{\text{q}}\right)\)</span></p>
+<p><span class="math notranslate nohighlight">\(V_{\text{q}} = R_{\text{s}}I_{\text{d}} + \Omega_{\text{s}}\left(\Lambda_{\text{d,2D}} + L_{\text{ew}}I_{\text{d}}\right)\)</span></p>
+</li>
+<li><p>Calculate the voltage fundamental amplitude and phase:</p>
+<p><span class="math notranslate nohighlight">\(V_{\text{peak}} = \sqrt{V_{\text{d}}^2 + V_{\text{q}}^2}; \,\,\,\, \varphi_{\text{V}} = -\arctan\left(\dfrac{V_{\text{q}}}{V_{\text{d}}}\right)\)</span></p>
+</li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[53]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">op_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_op_points</span><span class="p">):</span>
+
+    <span class="n">isd</span> <span class="o">=</span> <span class="n">id_vec</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># average Id in the selected operating point</span>
+    <span class="n">isq</span> <span class="o">=</span> <span class="n">iq_vec</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># average Iq in the selected operating point</span>
+    <span class="n">fd</span> <span class="o">=</span> <span class="n">fd_vec</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># average Fd in the selected operating point</span>
+    <span class="n">fq</span> <span class="o">=</span> <span class="n">fq_vec</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># average Fq in the selected operating point</span>
+    <span class="n">speed</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">speed_str_vec</span><span class="p">[</span><span class="n">op_idx</span><span class="p">])</span> <span class="c1"># speed in the selected operating point</span>
+
+
+    <span class="n">stator_frequency</span> <span class="o">=</span> <span class="n">POLE_PAIRS</span> <span class="o">*</span> <span class="n">speed</span> <span class="o">/</span> <span class="mi">60</span>
+    <span class="n">angular_speed</span> <span class="o">=</span> <span class="n">stator_frequency</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+
+
+    <span class="n">vd</span> <span class="o">=</span> <span class="n">STATOR_RESISTANCE</span> <span class="o">*</span> <span class="n">isd</span> <span class="o">-</span> <span class="n">angular_speed</span> <span class="o">*</span> <span class="p">(</span><span class="n">fq</span> <span class="o">+</span> <span class="n">END_WINDING_INDUCTANCE</span> <span class="o">*</span> <span class="n">isq</span><span class="p">)</span>
+    <span class="n">vq</span> <span class="o">=</span> <span class="n">STATOR_RESISTANCE</span> <span class="o">*</span> <span class="n">isq</span> <span class="o">+</span> <span class="n">angular_speed</span> <span class="o">*</span> <span class="p">(</span><span class="n">fd</span> <span class="o">+</span> <span class="n">END_WINDING_INDUCTANCE</span> <span class="o">*</span> <span class="n">isd</span><span class="p">)</span>
+
+
+    <span class="n">voltage_peak_vec</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">vd</span><span class="p">,</span> <span class="n">vq</span><span class="p">)</span> <span class="c1"># compute voltage first harmonic amplitude</span>
+    <span class="n">voltage_angle_vec</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">vq</span><span class="p">,</span> <span class="o">-</span><span class="n">vd</span><span class="p">)</span> <span class="o">*</span> <span class="mi">180</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="c1"># compute voltage first harmonic angle</span>
+</pre></div>
+</div>
+</div>
+<p>To verify that the reference voltage equation is correct (amplitude and phase), let us compare the two following equations:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(v(t) = V_{\text{d}}\cos\left(\Omega_{\text{s}}t - \pi\right) - V_{\text{q}}\sin\left(\Omega_{\text{s}}t - \pi\right)\)</span> (<span class="math notranslate nohighlight">\(-\pi\)</span> is needed due to the d-axis alignment with the axis -A).</p></li>
+<li><p><span class="math notranslate nohighlight">\(v(t) = V_{\text{peak}}\sin\left(\Omega_{\text{s}}t - \varphi_{\text{V}} + \dfrac{\pi}{2}\right)\)</span></p></li>
+</ul>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/v_ref_comp.png" style="width: 400px;" /></p>
+</section>
+<section id="Write-the-.csv-file-containing-the-points-for-the-PWM-voltage-optimetrics,-including-the-voltage-amplitude-and-phase.">
+<h3>Write the .csv file containing the points for the PWM voltage optimetrics, including the voltage amplitude and phase.<a class="headerlink" href="#Write-the-.csv-file-containing-the-points-for-the-PWM-voltage-optimetrics,-including-the-voltage-amplitude-and-phase." title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[54]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">voltage_peak_str_vec_uom</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">V&quot;</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">voltage_peak_vec</span><span class="p">]</span>
+<span class="n">voltage_angle_str_vec_uom</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">deg&quot;</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">voltage_angle_vec</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[55]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">header_pwm</span> <span class="o">=</span> <span class="n">header_current_driven</span> <span class="o">+</span> <span class="p">[</span><span class="s2">&quot;PhaseVoltagePeak&quot;</span><span class="p">,</span> <span class="s2">&quot;phiV&quot;</span><span class="p">]</span>
+<span class="n">operating_points_pwm_uom</span> <span class="o">=</span> <span class="p">[</span><span class="n">header_pwm</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span>
+    <span class="nb">list</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">speed_str_vec_uom</span><span class="p">,</span> <span class="n">phase_advance_str_vec_uom</span><span class="p">,</span> <span class="n">peak_current_str_vec_uom</span><span class="p">,</span> <span class="n">voltage_peak_str_vec_uom</span><span class="p">,</span> <span class="n">voltage_angle_str_vec_uom</span><span class="p">)</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[56]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">optimetrics_pwm_list</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="n">left_col</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="o">+</span> <span class="n">operating_points_pwm_uom</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">operating_points_pwm_uom</span><span class="p">))</span>
+<span class="p">]</span>
+<span class="n">write_csv</span><span class="p">(</span><span class="n">PWM_OPTIMETRICS_CSV_PATH</span><span class="p">,</span> <span class="n">optimetrics_pwm_list</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[56]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<p>Each operating point is now defined by the following variables:</p>
+<ul class="simple">
+<li><p>“MachineRPM”: rotor speed.</p></li>
+<li><p>“PhaseAdvance”: stator initial current phase advance.</p></li>
+<li><p>“IPeak”: stator initial current peak.</p></li>
+<li><p>“PhaseVoltagePeak”: peak of the refence sinusoidal voltage.</p></li>
+<li><p>“phiV”: initial angle of the refence sinusoidal voltage.</p></li>
+</ul>
+<p>The PWM voltage Optimetrics .csv file is the following:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/OptimetricsPWM.png" style="width: 600px;" /></p>
+<p>The current parameters are still needed to define the initialization current at each iteration:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/winding_init_current.png" style="width: 600px;" /></p>
+</section>
+</section>
+<section id="Run-the-PWM-Optimetrics">
+<h2>Run the PWM Optimetrics<a class="headerlink" href="#Run-the-PWM-Optimetrics" title="Link to this heading">#</a></h2>
+<p>Switch to the model used for the PWM analysis:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[57]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m2d</span><span class="o">.</span><span class="n">set_active_design</span><span class="p">(</span><span class="n">PWM_DESIGN_NAME</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Python version 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)].
+PyAEDT INFO: PyAEDT version 1.13.dev0.
+PyAEDT INFO: Returning found Desktop session with PID 7196!
+PyAEDT INFO: Project model set to active.
+PyAEDT INFO: Active Design set to PWM_Voltage
+PyAEDT INFO: AEDT objects correctly read
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[57]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/model_PWM.png" style="width: 750px;" /></p>
+<p>The PWM winding definition in Exitation –&gt; Setup PWM Voltage Exitation is already set up in the model.</p>
+<section id="Define-variables-in-the-model:">
+<h3>Define variables in the model:<a class="headerlink" href="#Define-variables-in-the-model:" title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[58]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m2d</span><span class="p">[</span><span class="s2">&quot;PeriodMultiplier&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">PWM_PERIOD_MULTIPLIER</span>
+<span class="n">m2d</span><span class="o">.</span><span class="n">variable_manager</span><span class="p">[</span><span class="s2">&quot;StatorFrequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">expression</span> <span class="o">=</span> <span class="s2">&quot;NumPoles/2*MachineRPM/1rpm/60&quot;</span> <span class="o">+</span> <span class="s2">&quot;*1Hz&quot;</span>
+<span class="n">pwm_stop_time_expr</span> <span class="o">=</span> <span class="s2">&quot;1/StatorFrequency*1Hz*1s*PeriodMultiplier&quot;</span>
+<span class="n">m2d</span><span class="p">[</span><span class="s2">&quot;SwitchingFrequency&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">PWM_SWITCHING_FREQUENCY</span>
+<span class="n">m2d</span><span class="p">[</span><span class="s2">&quot;BusDC&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">PWM_BUS_DC_VOLTAGE</span> <span class="o">*</span> <span class="n">PWM_BUS_DC_MULTIPLIER</span>
+<span class="n">m2d</span><span class="p">[</span><span class="s2">&quot;Tmin&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">PWM_TMIN</span>
+<span class="n">m2d</span><span class="p">[</span><span class="s2">&quot;Tmax&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">PWM_TMAX</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Define-the-simulation-setup:">
+<h3>Define the simulation setup:<a class="headerlink" href="#Define-the-simulation-setup:" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[59]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">setup_name</span> <span class="o">=</span> <span class="s2">&quot;MySetupAuto&quot;</span>
+<span class="n">setup</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">create_setup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">setup_name</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">&quot;StopTime&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">pwm_stop_time_expr</span><span class="p">)</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">&quot;NonlinearSolverResidual&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;0.00000001&quot;</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">&quot;OutputPerObjectCoreLoss&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">&quot;OutputPerObjectSolidLoss&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">setup</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[59]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+<section id="Import-output-variables">
+<h3>Import output variables<a class="headerlink" href="#Import-output-variables" title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[60]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">output_vars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">m2d</span><span class="o">.</span><span class="n">create_output_variable</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Define the transformation from ABC to dq currents. In the current driven simulation, use the command “Current”:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[61]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m2d</span><span class="o">.</span><span class="n">create_output_variable</span><span class="p">(</span><span class="s2">&quot;Id_peak&quot;</span><span class="p">,</span> <span class="s2">&quot;2/3*(Current(WG_Ph1_P1)*cos(ThetaED)+Current(WG_Ph2_P1)*cos(ThetaED - 120deg)+Current(WG_Ph3_P1)*cos(ThetaED - 240deg))&quot;</span><span class="p">)</span>
+<span class="n">m2d</span><span class="o">.</span><span class="n">create_output_variable</span><span class="p">(</span><span class="s2">&quot;Iq_peak&quot;</span><span class="p">,</span> <span class="s2">&quot;2/3*(Current(WG_Ph1_P1)*-sin(ThetaED)+Current(WG_Ph2_P1)*-sin(ThetaED - 120deg)+Current(WG_Ph3_P1)*-sin(ThetaED - 240deg))&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[61]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+<section id="Import-and-run-the-optimetrics-analysis">
+<h3>Import and run the optimetrics analysis<a class="headerlink" href="#Import-and-run-the-optimetrics-analysis" title="Link to this heading">#</a></h3>
+<p>The current driven Optimetrics is automatically setup in Maxwell:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/OptimetricsPWM_Maxwell.png" style="width: 600px;" /></p>
+<p>The variable “PhaseVoltageAngle” represents the phase angle in this reference equation, used by Maxwell: <span class="math notranslate nohighlight">\(v(t) = \hat{V}\sin\left(\omega t - \phi_{\text{V}}\right)\)</span>. Considering that the refence voltage equation defined above is <span class="math notranslate nohighlight">\(v(t) = V_{\text{peak}}\sin\left(\Omega_{\text{s}}t - \varphi_{\text{V}} + \dfrac{\pi}{2}\right)\)</span>, let us define the phase voltage angle to be setup in Maxwell as: <span class="math notranslate nohighlight">\(\phi_{\text{V}} = \varphi_{\text{V}} - \dfrac{\pi}{2}\)</span>. Looking at the model properties
+below:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/PhaseVoltageAngle.png" style="width: 600px;" /></p>
+<p>the variable “phiV” corresponds to <span class="math notranslate nohighlight">\(\varphi_{\text{V}}\)</span> and it is specified as an Optimetrics variable. The variable “PhaseVoltageAngle” corresponds to <span class="math notranslate nohighlight">\(\phi_{\text{V}}\)</span> and it is linked to the PWM voltage definition.</p>
+<p>The variables “PhaseVoltagePeak” and “PhaseVoltageAngle” related to the PWM voltage definition:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/PWM_UI_Maxwell.png" style="width: 400px;" /></p>
+<p>will be changed in every iteration of the Optimetrics, according to the operating point as well as “StatorFrequency”. The variables “BusDC”, “SwitchingFrequency”, “Tmin” and “Tmax” will be defined before the Optimetrics and they are fixed.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[62]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">param_sweep</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">parametrics</span><span class="o">.</span><span class="n">add_from_file</span><span class="p">(</span><span class="n">PWM_OPTIMETRICS_CSV_PATH</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">PWM_OPTIMETRICS_CSV_FILENAME</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Run the parametric analysis:</p>
+<ul class="simple">
+<li><p>NUM_CORES is the number of cores to specify in the HPC options.</p></li>
+<li><p>NUM_TASKS is the number of models analyzed in parallel during the Optimetrics.</p></li>
+</ul>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[63]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">param_sweep</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">cores</span><span class="o">=</span><span class="n">NUM_CORES</span><span class="p">,</span> <span class="n">tasks</span><span class="o">=</span><span class="n">NUM_TASKS</span><span class="p">,</span> <span class="n">use_auto_settings</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Project model Saved correctly
+PyAEDT INFO: Key Desktop/ActiveDSOConfigurations/Maxwell 2D correctly changed.
+PyAEDT INFO: Solving Optimetrics
+PyAEDT INFO: Design setup Optimetrics_PWM solved correctly in 0.0h 4.0m 53.0s
+PyAEDT INFO: Key Desktop/ActiveDSOConfigurations/Maxwell 2D correctly changed.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[63]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Perform-The-PWM-Optimetrics-Post-Processing">
+<h2>Perform The PWM Optimetrics Post-Processing<a class="headerlink" href="#Perform-The-PWM-Optimetrics-Post-Processing" title="Link to this heading">#</a></h2>
+<p>Define the variations for the PWM Optimetrics variables “MachineRPM”, “PhaseAdvance”, “IPeak”, “PhaseVoltagePeak” and “phiV”. Set them all to “All” to read and store the results data related to veery operating point.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[64]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">variations</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;MachineRPM&quot;</span><span class="p">:</span> <span class="s2">&quot;All&quot;</span><span class="p">,</span> <span class="s2">&quot;PhaseAdvance&quot;</span><span class="p">:</span> <span class="s2">&quot;All&quot;</span><span class="p">,</span> <span class="s2">&quot;IPeak&quot;</span><span class="p">:</span> <span class="s2">&quot;All&quot;</span><span class="p">,</span> <span class="s2">&quot;PhaseVoltagePeak&quot;</span><span class="p">:</span> <span class="s2">&quot;All&quot;</span><span class="p">,</span> <span class="s2">&quot;phiV&quot;</span><span class="p">:</span> <span class="s2">&quot;All&quot;</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Define the output variables to write in the results file:</p>
+<ul class="simple">
+<li><p><em>Torque</em>, <em>Speed</em>, <em>Id</em>, <em>Iq</em> are reported to easily identify the operating point.</p></li>
+<li><p><em>Winding Losses 2D Tot</em>: is the total winding Joule losses due to the overall current (DC + AC), including the PWM effects.</p></li>
+<li><p><em>Winding Losses 2D DC</em>: is the 2D winding DC Joule losses, due to the fundamental of the stator current.</p></li>
+<li><p><em>Magnet Losses</em>.</p></li>
+<li><p><em>Stator Eddy Currents Losses</em>.</p></li>
+<li><p><em>Rotor Eddy Currents Losses</em>.</p></li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[65]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pwm_output_variables</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Torque&quot;</span><span class="p">,</span> <span class="s2">&quot;Speed&quot;</span><span class="p">,</span> <span class="s2">&quot;Id&quot;</span><span class="p">,</span> <span class="s2">&quot;Iq&quot;</span><span class="p">,</span> <span class="s2">&quot;Winding Losses 2D Tot&quot;</span><span class="p">,</span> <span class="s2">&quot;Winding Losses 2D DC&quot;</span><span class="p">,</span> <span class="s2">&quot;Magnet Losses&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;Stator Eddy Currents Losses&quot;</span><span class="p">,</span> <span class="s2">&quot;Rotor Eddy Currents Losses&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>Make the necessary initializations. <em>pwm_output_row</em> is the array with the results for a single operating points. <em>pwm_output_mat</em> is the table containing all the operating points results, which will be eventually saved in the output file.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[66]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pwm_output_row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pwm_output_variables</span><span class="p">))</span>
+<span class="n">pwm_output_mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_op_points</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pwm_output_variables</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<p>Load the total solid loss data (“SolidLoss” is a variable automatically created by Maxwell):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[67]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_solid_loss</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">post</span><span class="o">.</span><span class="n">get_solution_data</span><span class="p">(</span>
+    <span class="n">expressions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;SolidLoss&quot;</span><span class="p">],</span>
+    <span class="n">setup_sweep_name</span><span class="o">=</span><span class="n">m2d</span><span class="o">.</span><span class="n">nominal_sweep</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">&quot;Sweep&quot;</span><span class="p">,</span>
+    <span class="n">variations</span><span class="o">=</span><span class="n">variations</span><span class="p">,</span>
+    <span class="n">primary_sweep_variable</span><span class="o">=</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Parsing C:\Users\ansys\AppData\Local\Temp\tmp8glzw0w4.ansys\pyaedt\maxwell_pwm_wf\model.aedt.
+PyAEDT INFO: File C:\Users\ansys\AppData\Local\Temp\tmp8glzw0w4.ansys\pyaedt\maxwell_pwm_wf\model.aedt correctly loaded. Elapsed time: 0m 1sec
+PyAEDT INFO: aedt file load time 1.317378282546997
+PyAEDT INFO: PostProcessor class has been initialized! Elapsed time: 0m 2sec
+PyAEDT INFO: PostProcessor class has been initialized! Elapsed time: 0m 0sec
+PyAEDT INFO: Post class has been initialized! Elapsed time: 0m 0sec
+PyAEDT INFO: Modeler2D class has been initialized!
+PyAEDT INFO: Modeler class has been initialized! Elapsed time: 0m 0sec
+PyAEDT WARNING: No report category provided. Automatically identified Transient
+PyAEDT INFO: Solution Correctly loaded. Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly parsed. Elapsed time: 0m 0sec
+</pre></div></div>
+</div>
+<p>Load the stator iron eddy current loss data (“StatorEddy” is a user defined output variable):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[68]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_stator_eddy</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">post</span><span class="o">.</span><span class="n">get_solution_data</span><span class="p">(</span>
+    <span class="n">expressions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;StatorEddy&quot;</span><span class="p">],</span>
+    <span class="n">setup_sweep_name</span><span class="o">=</span><span class="n">m2d</span><span class="o">.</span><span class="n">nominal_sweep</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">&quot;Sweep&quot;</span><span class="p">,</span>
+    <span class="n">variations</span><span class="o">=</span><span class="n">variations</span><span class="p">,</span>
+    <span class="n">primary_sweep_variable</span><span class="o">=</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Solution Correctly loaded. Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly parsed. Elapsed time: 0m 0sec
+</pre></div></div>
+</div>
+<p>Load the rotor iron eddy current loss data (“RotorEddy” is a user defined output variable):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[69]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_rotor_eddy</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">post</span><span class="o">.</span><span class="n">get_solution_data</span><span class="p">(</span>
+    <span class="n">expressions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;RotorEddy&quot;</span><span class="p">],</span>
+    <span class="n">setup_sweep_name</span><span class="o">=</span><span class="n">m2d</span><span class="o">.</span><span class="n">nominal_sweep</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">&quot;Sweep&quot;</span><span class="p">,</span>
+    <span class="n">variations</span><span class="o">=</span><span class="n">variations</span><span class="p">,</span>
+    <span class="n">primary_sweep_variable</span><span class="o">=</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Solution Correctly loaded. Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly parsed. Elapsed time: 0m 0sec
+</pre></div></div>
+</div>
+<p>Load the torque data (“Moving1.Torque” is a variable created by Maxwell):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[70]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_torque</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">post</span><span class="o">.</span><span class="n">get_solution_data</span><span class="p">(</span>
+    <span class="n">expressions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Moving1.Torque&quot;</span><span class="p">],</span>
+    <span class="n">setup_sweep_name</span><span class="o">=</span><span class="n">m2d</span><span class="o">.</span><span class="n">nominal_sweep</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">&quot;Sweep&quot;</span><span class="p">,</span>
+    <span class="n">variations</span><span class="o">=</span><span class="n">variations</span><span class="p">,</span>
+    <span class="n">primary_sweep_variable</span><span class="o">=</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT WARNING: No report category provided. Automatically identified Transient
+PyAEDT INFO: Solution Correctly loaded. Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly parsed. Elapsed time: 0m 0sec
+</pre></div></div>
+</div>
+<p>Load the d-axis current data (“Id_peak” is a user defined output variable):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[71]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_id</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">post</span><span class="o">.</span><span class="n">get_solution_data</span><span class="p">(</span>
+    <span class="n">expressions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Id_peak&quot;</span><span class="p">],</span>
+    <span class="n">setup_sweep_name</span><span class="o">=</span><span class="n">m2d</span><span class="o">.</span><span class="n">nominal_sweep</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">&quot;Sweep&quot;</span><span class="p">,</span>
+    <span class="n">variations</span><span class="o">=</span><span class="n">variations</span><span class="p">,</span>
+    <span class="n">primary_sweep_variable</span><span class="o">=</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Solution Correctly loaded. Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly parsed. Elapsed time: 0m 0sec
+</pre></div></div>
+</div>
+<p>Load the d-axis current data (“Iq_peak” is a user defined output variable):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[72]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_iq</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">post</span><span class="o">.</span><span class="n">get_solution_data</span><span class="p">(</span>
+    <span class="n">expressions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Iq_peak&quot;</span><span class="p">],</span>
+    <span class="n">setup_sweep_name</span><span class="o">=</span><span class="n">m2d</span><span class="o">.</span><span class="n">nominal_sweep</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">&quot;Sweep&quot;</span><span class="p">,</span>
+    <span class="n">variations</span><span class="o">=</span><span class="n">variations</span><span class="p">,</span>
+    <span class="n">primary_sweep_variable</span><span class="o">=</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Solution Correctly loaded. Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly parsed. Elapsed time: 0m 0sec
+</pre></div></div>
+</div>
+<p>Load the winding total loss data (“WindingLoss” is a user defined output variable):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[73]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_winding_loss</span> <span class="o">=</span> <span class="n">m2d</span><span class="o">.</span><span class="n">post</span><span class="o">.</span><span class="n">get_solution_data</span><span class="p">(</span>
+    <span class="n">expressions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;WindingLoss&quot;</span><span class="p">],</span>
+    <span class="n">setup_sweep_name</span><span class="o">=</span><span class="n">m2d</span><span class="o">.</span><span class="n">nominal_sweep</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">&quot;Sweep&quot;</span><span class="p">,</span>
+    <span class="n">variations</span><span class="o">=</span><span class="n">variations</span><span class="p">,</span>
+    <span class="n">primary_sweep_variable</span><span class="o">=</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Solution Correctly loaded. Elapsed time: 0m 0sec
+PyAEDT INFO: Solution Correctly parsed. Elapsed time: 0m 0sec
+</pre></div></div>
+</div>
+<p>Obtain the units of measure used by Maxwell for each output quantity. The units are the same for all the operating points, so they are retrieved once before the loop:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[74]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torque_uom</span> <span class="o">=</span> <span class="n">data_torque</span><span class="o">.</span><span class="n">units_data</span><span class="p">[</span><span class="s2">&quot;Moving1.Torque&quot;</span><span class="p">]</span>
+<span class="n">winding_loss_uom</span> <span class="o">=</span> <span class="n">data_winding_loss</span><span class="o">.</span><span class="n">units_data</span><span class="p">[</span><span class="s2">&quot;WindingLoss&quot;</span><span class="p">]</span>
+<span class="n">solid_loss_uom</span> <span class="o">=</span> <span class="n">data_solid_loss</span><span class="o">.</span><span class="n">units_data</span><span class="p">[</span><span class="s2">&quot;SolidLoss&quot;</span><span class="p">]</span>
+<span class="n">stator_eddy_uom</span> <span class="o">=</span> <span class="n">data_stator_eddy</span><span class="o">.</span><span class="n">units_data</span><span class="p">[</span><span class="s2">&quot;StatorEddy&quot;</span><span class="p">]</span>
+<span class="n">rotor_eddy_uom</span> <span class="o">=</span> <span class="n">data_rotor_eddy</span><span class="o">.</span><span class="n">units_data</span><span class="p">[</span><span class="s2">&quot;RotorEddy&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<section id="For-each-operating-point,-do-the-necessary-post-processing,-perform-the-average-in-the-selected-time-window-and-store-the-results:">
+<h3>For each operating point, do the necessary post-processing, perform the average in the selected time window and store the results:<a class="headerlink" href="#For-each-operating-point,-do-the-necessary-post-processing,-perform-the-average-in-the-selected-time-window-and-store-the-results:" title="Link to this heading">#</a></h3>
+<p>Following, all the graphs related to the post-processed quantities are referred to a random operating point at 5000 rpm. They are reported to visualize the quantities behaviors and help the explanation.</p>
+<section id="Post-process-torque-data:">
+<h4>Post-process torque data:<a class="headerlink" href="#Post-process-torque-data:" title="Link to this heading">#</a></h4>
+<p>The following operation are repeated within the for loop for each operating point.</p>
+<ul class="simple">
+<li><p>Load the current variation (operating point).</p></li>
+<li><p>Get the x-axis of the resulting torque array, the time.</p></li>
+<li><p>Define the array index related to first and last time instant to perform the average. In this case, the average is performed considering the second period (PWM_PERIOD_MULTIPLIER_START = 1 and PWM_PERIOD_MULTIPLIER = 2).</p></li>
+<li><p>The torque data to elaborate (only the second period is selected):</p></li>
+</ul>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/TorquePWM.png" style="width: 600px;" /></p>
+<ul class="simple">
+<li><p>Compute the average torque and use Quantity command to connect the number to the unit of measure used by Maxwell.</p></li>
+<li><p>Convert to [N m], if the original unit of measure is different from [N m].</p></li>
+</ul>
+</section>
+<section id="Post-process-current-data:">
+<h4>Post-process current data:<a class="headerlink" href="#Post-process-current-data:" title="Link to this heading">#</a></h4>
+<p>Load the data related to current operating point variation; get the d- and q-axis current array related to the selected time window and perform the average.</p>
+<p>The d- and q-axis current data to elaborate:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/CurrentDQ_PWM.png" style="width: 600px;" /></p>
+<p>The average value of <span class="math notranslate nohighlight">\(I_{\text{d}}\)</span> and <span class="math notranslate nohighlight">\(I_{\text{q}}\)</span> are considered the d- and q-axis components of the current fundamental harmonic.</p>
+</section>
+<section id="Post-process-winding-loss-data:">
+<h4>Post-process winding loss data:<a class="headerlink" href="#Post-process-winding-loss-data:" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Check the definition of the output variable “WindingLoss” in the dictionary “output_vars”.</p></li>
+<li><p>Load the current variation (operating point).</p></li>
+<li><p>Define the array index related to first and last time instant to perform the average. In this case, the average is performed considering the second period (PWM_PERIOD_MULTIPLIER_START = 1 and PWM_PERIOD_MULTIPLIER = 2).</p></li>
+<li><p>Compute the average of the winding loss and convert the value to [W] if a different unit of measure is used:</p></li>
+<li><p>Compute the winding DC Joule losses in the active length (2D component), using the d- and q-axis currents from the PWM simulation.</p></li>
+</ul>
+<p>Below, in red the total solid winding losses, the black solid line is the active length losses:</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/WindingLoss.png" style="width: 600px;" /></p>
+<p>The offset is due to the AC losses due to the fundamental and the (DC + AC) winding losses due to the PWM currents. The difference will represent the total additional winding losses with respect the DC fundamental current component.</p>
+</section>
+<section id="Post-process-solid-loss-data:">
+<h4>Post-process solid loss data:<a class="headerlink" href="#Post-process-solid-loss-data:" title="Link to this heading">#</a></h4>
+<p>Calculate the average value of the total solid losses (winding + magnet losses), using the same approach as above:</p>
+<ul class="simple">
+<li><p>Calculate the average value, based on the selected time window.</p></li>
+<li><p>Convert the unit of measure to [W], if needed.</p></li>
+</ul>
+</section>
+<section id="Compute-the-magnet-loss:">
+<h4>Compute the magnet loss:<a class="headerlink" href="#Compute-the-magnet-loss:" title="Link to this heading">#</a></h4>
+<p>Compute the average magnet loss by subtracting the winding losses from the total solid losses.</p>
+<p>Below, the possible behavior of the magnet losses. The graph is created by making the output variable MagLoss = SolidLoss - WindingLoss (not used in this procedure, only for documentation purpose).</p>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/MagnetLossesPWM.png" style="width: 600px;" /></p>
+</section>
+<section id="Post-process-stator-eddy-current-iron-loss:">
+<h4>Post-process stator eddy-current iron loss:<a class="headerlink" href="#Post-process-stator-eddy-current-iron-loss:" title="Link to this heading">#</a></h4>
+<p>Calculate the average value of the stator eddy-current losses, using the same approach as above:</p>
+<ul class="simple">
+<li><p>Calculate the average value, based on the selected time window.</p></li>
+<li><p>Convert the unit of measure to [W], if needed.</p></li>
+</ul>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/StatorEddyPWM.png" style="width: 600px;" /></p>
+</section>
+<section id="Post-process-rotor-eddy-current-iron-loss:">
+<h4>Post-process rotor eddy-current iron loss:<a class="headerlink" href="#Post-process-rotor-eddy-current-iron-loss:" title="Link to this heading">#</a></h4>
+<p>Calculate the average value of the rotor eddy-current losses, using the same approach as above:</p>
+<ul class="simple">
+<li><p>Calculate the average value, based on the selected time window.</p></li>
+<li><p>Convert the unit of measure to [W], if needed.</p></li>
+</ul>
+<p><img alt="" class="no-scaled-link" src="../../../../_images/RotorEddyPWM.png" style="width: 600px;" /></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[75]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">op_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_op_points</span><span class="p">):</span>
+
+    <span class="n">data_torque</span><span class="o">.</span><span class="n">active_variation</span> <span class="o">=</span> <span class="n">data_torque</span><span class="o">.</span><span class="n">variations</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># load torque data current variation</span>
+
+    <span class="n">time_values</span> <span class="o">=</span> <span class="n">data_torque</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;magnitude&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="c1"># obtain the time array</span>
+
+    <span class="n">time_frame</span> <span class="o">=</span> <span class="n">time_values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">PWM_PERIOD_MULTIPLIER_START</span> <span class="o">/</span> <span class="n">PWM_PERIOD_MULTIPLIER</span>
+    <span class="n">time_frame_index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">time_values</span> <span class="o">-</span> <span class="n">time_frame</span><span class="p">)</span><span class="o">.</span><span class="n">argmin</span><span class="p">()</span>  <span class="c1"># index for the time frame</span>
+
+    <span class="n">torque_values</span> <span class="o">=</span> <span class="n">data_torque</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;magnitude&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># get torque data array</span>
+    <span class="n">torque_window</span> <span class="o">=</span> <span class="n">torque_values</span><span class="p">[</span><span class="n">time_frame_index</span><span class="p">:]</span> <span class="c1"># extract the values in the target time window</span>
+
+    <span class="n">torque_mean</span> <span class="o">=</span> <span class="n">Quantity</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">torque_window</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">torque_window</span><span class="p">),</span> <span class="n">torque_uom</span><span class="p">)</span> <span class="c1"># compute the average torque</span>
+
+    <span class="n">torque_mean</span> <span class="o">=</span> <span class="n">torque_mean</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;NewtonMeter&quot;</span><span class="p">)</span> <span class="c1"># convert to the SI unit of measure ([N m]).</span>
+
+
+    <span class="n">data_id</span><span class="o">.</span><span class="n">active_variation</span> <span class="o">=</span> <span class="n">data_id</span><span class="o">.</span><span class="n">variations</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># get the d-axis current data variation</span>
+    <span class="n">id_values</span> <span class="o">=</span> <span class="n">data_id</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;magnitude&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># get d-axis current data array</span>
+    <span class="n">id_window</span> <span class="o">=</span> <span class="n">id_values</span><span class="p">[</span><span class="n">time_frame_index</span><span class="p">:]</span> <span class="c1"># extract the values in the target time window</span>
+    <span class="n">id_mean</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">id_window</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">id_window</span><span class="p">)</span> <span class="c1"># compute the average d-axis current</span>
+
+    <span class="n">data_iq</span><span class="o">.</span><span class="n">active_variation</span> <span class="o">=</span> <span class="n">data_iq</span><span class="o">.</span><span class="n">variations</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># get the q-axis current data variation</span>
+    <span class="n">iq_values</span> <span class="o">=</span> <span class="n">data_iq</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;magnitude&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># get d-axis current data array</span>
+    <span class="n">iq_window</span> <span class="o">=</span> <span class="n">iq_values</span><span class="p">[</span><span class="n">time_frame_index</span><span class="p">:]</span> <span class="c1"># extract the values in the target time window</span>
+    <span class="n">iq_mean</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">iq_window</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">iq_window</span><span class="p">)</span> <span class="c1"># compute the average q-axis current</span>
+
+
+    <span class="n">data_winding_loss</span><span class="o">.</span><span class="n">active_variation</span> <span class="o">=</span> <span class="n">data_winding_loss</span><span class="o">.</span><span class="n">variations</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># load winding loss data current variation</span>
+
+    <span class="n">winding_loss_values</span> <span class="o">=</span> <span class="n">data_winding_loss</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;magnitude&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># get winding loss data array</span>
+    <span class="n">winding_loss_window</span> <span class="o">=</span> <span class="n">winding_loss_values</span><span class="p">[</span><span class="n">time_frame_index</span><span class="p">:]</span> <span class="c1"># extract the values in the target time window</span>
+
+    <span class="n">winding_loss_mean</span> <span class="o">=</span> <span class="n">Quantity</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">winding_loss_window</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">winding_loss_window</span><span class="p">),</span> <span class="n">winding_loss_uom</span><span class="p">)</span> <span class="c1"># compute the average</span>
+
+    <span class="n">winding_loss_mean</span> <span class="o">=</span> <span class="n">winding_loss_mean</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;W&quot;</span><span class="p">)</span> <span class="c1"># convert to the SI unit of measure ([W]).</span>
+
+    <span class="n">active_length_loss</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">STATOR_RESISTANCE_2D</span> <span class="o">*</span> <span class="p">(</span><span class="n">id_mean</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">iq_mean</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="c1"># compute DC loss component.</span>
+
+
+    <span class="n">data_solid_loss</span><span class="o">.</span><span class="n">active_variation</span> <span class="o">=</span> <span class="n">data_solid_loss</span><span class="o">.</span><span class="n">variations</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># load solid loss current variation</span>
+    <span class="n">solid_loss_values</span> <span class="o">=</span> <span class="n">data_solid_loss</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;magnitude&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># solid loss data array</span>
+    <span class="n">solid_loss_window</span> <span class="o">=</span> <span class="n">solid_loss_values</span><span class="p">[</span><span class="n">time_frame_index</span><span class="p">:]</span> <span class="c1"># extract the values in the target time window</span>
+
+    <span class="n">solid_loss_mean</span> <span class="o">=</span> <span class="n">Quantity</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">solid_loss_window</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">solid_loss_window</span><span class="p">),</span> <span class="n">solid_loss_uom</span><span class="p">)</span> <span class="c1"># compute the average</span>
+    <span class="n">solid_loss_mean</span> <span class="o">=</span> <span class="n">solid_loss_mean</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;W&quot;</span><span class="p">)</span> <span class="c1"># convert to the SI unit of measure ([W]).</span>
+
+
+    <span class="n">magnet_loss_mean</span> <span class="o">=</span> <span class="n">solid_loss_mean</span> <span class="o">-</span> <span class="n">winding_loss_mean</span>
+
+
+    <span class="n">data_stator_eddy</span><span class="o">.</span><span class="n">active_variation</span> <span class="o">=</span> <span class="n">data_stator_eddy</span><span class="o">.</span><span class="n">variations</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># load stator EC loss current variation</span>
+    <span class="n">stator_eddy_values</span> <span class="o">=</span> <span class="n">data_stator_eddy</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;magnitude&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># stator EC loss data array</span>
+    <span class="n">stator_eddy_window</span> <span class="o">=</span> <span class="n">stator_eddy_values</span><span class="p">[</span><span class="n">time_frame_index</span><span class="p">:]</span> <span class="c1"># extract the values in the target time window</span>
+    <span class="n">stator_eddy_mean</span> <span class="o">=</span> <span class="n">Quantity</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">stator_eddy_window</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">stator_eddy_window</span><span class="p">),</span> <span class="n">stator_eddy_uom</span><span class="p">)</span> <span class="c1"># compute the average</span>
+    <span class="n">stator_eddy_mean</span> <span class="o">=</span> <span class="n">stator_eddy_mean</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;W&quot;</span><span class="p">)</span> <span class="c1"># convert to the SI unit of measure ([W]).</span>
+
+
+    <span class="n">data_rotor_eddy</span><span class="o">.</span><span class="n">active_variation</span> <span class="o">=</span> <span class="n">data_rotor_eddy</span><span class="o">.</span><span class="n">variations</span><span class="p">[</span><span class="n">op_idx</span><span class="p">]</span> <span class="c1"># load rotor EC loss current variation</span>
+    <span class="n">rotor_eddy_values</span> <span class="o">=</span> <span class="n">data_rotor_eddy</span><span class="o">.</span><span class="n">get_expression_data</span><span class="p">(</span><span class="n">formula</span><span class="o">=</span><span class="s2">&quot;magnitude&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># rotor EC loss data array</span>
+    <span class="n">rotor_eddy_window</span> <span class="o">=</span> <span class="n">rotor_eddy_values</span><span class="p">[</span><span class="n">time_frame_index</span><span class="p">:]</span> <span class="c1"># extract the values in the target time window</span>
+    <span class="n">rotor_eddy_mean</span> <span class="o">=</span> <span class="n">Quantity</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">rotor_eddy_window</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">rotor_eddy_window</span><span class="p">),</span> <span class="n">rotor_eddy_uom</span><span class="p">)</span> <span class="c1"># compute the average</span>
+    <span class="n">rotor_eddy_mean</span> <span class="o">=</span> <span class="n">rotor_eddy_mean</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;W&quot;</span><span class="p">)</span> <span class="c1"># convert to the SI unit of measure ([W]).</span>
+
+
+    <span class="n">pwm_output_row</span> <span class="o">=</span> <span class="p">[</span><span class="n">torque_mean</span><span class="p">,</span> <span class="n">data_torque</span><span class="o">.</span><span class="n">active_variation</span><span class="p">[</span><span class="s2">&quot;MachineRPM&quot;</span><span class="p">],</span> <span class="n">id_mean</span><span class="p">,</span> <span class="n">iq_mean</span><span class="p">,</span> <span class="n">winding_loss_mean</span><span class="p">,</span> <span class="n">active_length_loss</span><span class="p">,</span> <span class="n">magnet_loss_mean</span><span class="p">,</span> <span class="n">stator_eddy_mean</span><span class="p">,</span> <span class="n">rotor_eddy_mean</span><span class="p">]</span>
+    <span class="n">pwm_output_mat</span><span class="p">[</span><span class="n">op_idx</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">pwm_output_row</span><span class="p">)]</span> <span class="o">=</span> <span class="n">pwm_output_row</span> <span class="c1"># store the results in the output array</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="Save-the-output-.csv-file">
+<h3>Save the output .csv file<a class="headerlink" href="#Save-the-output-.csv-file" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[76]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">output_pwm_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">pwm_output_variables</span><span class="p">]</span> <span class="o">+</span> <span class="n">pwm_output_mat</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">write_csv</span><span class="p">(</span><span class="n">OUTPUT_PWM_CSV_PATH</span><span class="p">,</span> <span class="n">output_pwm_list</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[76]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Finish">
+<h2>Finish<a class="headerlink" href="#Finish" title="Link to this heading">#</a></h2>
+<section id="Save-the-project">
+<h3>Save the project<a class="headerlink" href="#Save-the-project" title="Link to this heading">#</a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[77]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m2d</span><span class="o">.</span><span class="n">save_project</span><span class="p">()</span>
+<span class="n">m2d</span><span class="o">.</span><span class="n">release_desktop</span><span class="p">()</span>
+<span class="c1"># Wait 3 seconds to allow AEDT to shut down before cleaning the temporary directory.</span>
+<span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyAEDT INFO: Project model Saved correctly
+PyAEDT INFO: Desktop has been released and closed.
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Clean-up">
+<h2>Clean up<a class="headerlink" href="#Clean-up" title="Link to this heading">#</a></h2>
+<p>All project files are saved in the folder <code class="docutils literal notranslate"><span class="pre">temp_folder.name</span></code>. If you’ve run this example as a Jupyter notebook, you can retrieve those project files. The following cell removes all temporary files, including the project folder.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[78]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">temp_folder</span><span class="o">.</span><span class="n">cleanup</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<div class="admonition-download-this-example admonition">
+<p class="admonition-title">Download this example</p>
+<p>Download this example as a <a class="reference external" href="https://examples.aedt.docs.pyansys.com/version/dev/examples/low_frequency/motor/aedt_motor/motor_pwm_workflow.ipynb">Jupyter Notebook</a>
+or as a <a class="reference external" href="https://examples.aedt.docs.pyansys.com/version/dev/examples/low_frequency/motor/aedt_motor/motor_pwm_workflow.py">Python script</a>.</p>
+</div>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Prerequisites">Prerequisites</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Perform-imports">Perform imports</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Define-Constants">Define Constants</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#AEDT-constants">AEDT constants</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Create-temporary-directory-and-define-filenames">Create temporary directory and define filenames</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Model-preparation">Model preparation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Download-the-example-project-file">Download the example project file</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Model-constants">Model constants</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Define-constants-for-the-current-driven-simulation">Define constants for the current driven simulation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Define-constants-for-the-PWM-voltage-simulation">Define constants for the PWM voltage simulation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Define-common-output-variables-for-both-current-driven-and-PWM-simulations">Define common output variables for both current driven and PWM simulations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Define-The-Operating-Points">Define The Operating Points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Run-the-Current-Driven-Optimetrics">Run the Current Driven Optimetrics</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Write-the-csv-file-containing-the-operating-points-to-define-the-current-driven-Optimetrics.">Write the csv file containing the operating points to define the current driven Optimetrics.</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Launch-Maxwell-2D">Launch Maxwell 2D</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Define-the-variables-in-the-model">Define the variables in the model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Define-the-simulation-setup">Define the simulation setup</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Define-output-variables">Define output variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Import-the-optimetrics-csv-setup-file-and-run-the-Optimetrics-analysis">Import the optimetrics csv setup file and run the Optimetrics analysis</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Execute-the-current-driven-optimetrics-post-processing">Execute the current driven optimetrics post-processing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Load-the-simulation-data-and-results">Load the simulation data and results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#For-each-operating-point,-perform-the-average-in-the-selected-time-window-and-store-the-result">For each operating point, perform the average in the selected time window and store the result</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Compute-the-voltage-first-harmonic-amplitude-and-phase">Compute the voltage first harmonic amplitude and phase</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Write-the-.csv-file-containing-the-points-for-the-PWM-voltage-optimetrics,-including-the-voltage-amplitude-and-phase.">Write the .csv file containing the points for the PWM voltage optimetrics, including the voltage amplitude and phase.</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Run-the-PWM-Optimetrics">Run the PWM Optimetrics</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Define-variables-in-the-model:">Define variables in the model:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Define-the-simulation-setup:">Define the simulation setup:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Import-output-variables">Import output variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Import-and-run-the-optimetrics-analysis">Import and run the optimetrics analysis</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Perform-The-PWM-Optimetrics-Post-Processing">Perform The PWM Optimetrics Post-Processing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#For-each-operating-point,-do-the-necessary-post-processing,-perform-the-average-in-the-selected-time-window-and-store-the-results:">For each operating point, do the necessary post-processing, perform the average in the selected time window and store the results:</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Post-process-torque-data:">Post-process torque data:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Post-process-current-data:">Post-process current data:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Post-process-winding-loss-data:">Post-process winding loss data:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Post-process-solid-loss-data:">Post-process solid loss data:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Compute-the-magnet-loss:">Compute the magnet loss:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Post-process-stator-eddy-current-iron-loss:">Post-process stator eddy-current iron loss:</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#Post-process-rotor-eddy-current-iron-loss:">Post-process rotor eddy-current iron loss:</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Save-the-output-.csv-file">Save the output .csv file</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Finish">Finish</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Save-the-project">Save the project</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Clean-up">Clean up</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+
+  
+  <nav class="tocsection editthispage" aria-label="Edit this page">
+    <a href="https://github.com/ansys/pyaedt-examples/edit/main/doc/source/examples/low_frequency/motor/aedt_motor/motor_pwm_workflow.ipynb" rel="noopener noreferrer">
+      <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </nav>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <ul class="this-page-menu">
+      <li><a href="../../../../_sources/examples/low_frequency/motor/aedt_motor/motor_pwm_workflow.ipynb.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+
+  <!-- Include desired assets -->
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.7/require.min.js"></script>
+
+<script>
+// Passing the search options to the search.js file
+const SEARCH_OPTIONS = JSON.parse('{"includeMatches": true, "includeScore": true, "keys": [{"name": "section", "weight": 3}, {"name": "title", "weight": 3}, {"name": "text", "weight": 1}, {"name": "objectID", "weight": 0.5}], "limit": 10, "threshold": 0.2}');
+const SEARCH_FILE = "../../../../_static/search.json";
+const ADVANCE_SEARCH_PATH = "../../../../search.html";
+const EXTRA_SOURCES = JSON.parse('""');
+</script>
+
+
+<script src="../../../../_static/js/search.js"></script>
+
+  
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<!--
+  Theme Version Footer
+  Displays the Sphinx theme version and the last updated date.
+  Accessibility and semantic improvements included.
+-->
+<footer class="theme-version" aria-label="Theme version and last update">
+  <span>
+    
+      Built with the
+      <a href="https://sphinxdocs.ansys.com/version/stable/index.html" target="_blank" rel="noopener noreferrer">
+        Ansys Sphinx Theme
+      </a>
+      1.12.1.
+    
+  </span>
+  <br />
+  <span>Last updated on <time id="ast_build_date"></time></span>
+</footer>
+<script>
+  // Set the last updated date in a readable format
+  (function() {
+    var options = { day: "numeric", month: "long", year: "numeric" };
+    var ast_lastModifiedDate = new Date(document.lastModified);
+    var ast_build_date = ast_lastModifiedDate.toLocaleDateString("en-US", options);
+    var dateElem = document.getElementById("ast_build_date");
+    if (dateElem) {
+      dateElem.textContent = ast_build_date;
+    }
+  })();
+</script></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
